@@ -1,0 +1,24 @@
+@import "../../../../vendor/filament/filament/resources/css/theme.css";
+@import "@fontsource-variable/montserrat";
+
+@source "../../../../app/Filament/**/*";
+@source "../../../../resources/views/filament/**/*";
+
+:root {
+    --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+.fi-btn {
+    border-radius: 10px;
+}
+
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat {
+    border-radius: 12px;
+}
+
+.fi-sidebar {
+    background-color: #f7f7f7;
+    border-right-color: #bcbcbc;
+}

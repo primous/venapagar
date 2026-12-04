@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "@fontsource-variable/montserrat";
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../views";
+@source "../**/*.js";
+
+@theme {
+    --color-*: initial;
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-bg: #ffffff;
+    --color-surface: #f7f7f7;
+    --color-ink: #120c09;
+    --color-ink-soft: #6e6e6e;
+    --color-muted: #6e6e6e;
+    --color-primary: #c24903;
+    --color-primary-hover: #9f3b01;
+    --color-on-primary: #ffffff;
+    --color-secondary: #f1ae35;
+    --color-accent: #df4b04;
+    --color-line: #bcbcbc;
+    --color-hero: #120c09;
+    --color-success: #156f2f;
+    --color-danger: #c9241b;
+
+    --font-heading: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+
+    --radius-control: 8px;
+    --radius-card: 12px;
+    --radius-banner: 12px;
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.08);
+    --shadow-float: 0 20px 48px rgba(0, 0, 0, 0.18);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-universe="ps5"] {
+    --color-ink: #0a1424;
+    --color-primary: #0b5ed7;
+    --color-primary-hover: #084298;
+    --color-secondary: #38bdf8;
+    --color-accent: #084298;
+    --color-hero: #0a1424;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-body);
+        font-weight: 400;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--color-ink);
+        background-color: var(--color-bg);
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 300ms ease, color 300ms ease;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-heading);
+        font-weight: 800;
+        line-height: 1.12;
+        text-wrap: balance;
+        color: var(--color-ink);
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        body {
+            transition: none;
+        }
+    }
+}
+
+@layer components {
+
+    .heading-section {
+        font-size: clamp(1.5rem, 2.4vw, 2rem);
+        letter-spacing: -0.02em;
+        font-weight: 800;
+        line-height: 1.15;
+    }
+
+    .universe-transition {
+        transition: color 300ms ease, background-color 300ms ease, border-color 300ms ease;
+    }
+
+    /* "Comprar ahora": pulsing ring to draw attention, stops on hover/focus. */
+    .btn-blink {
+        animation: btn-blink 1.4s ease-in-out infinite;
+    }
+
+    .btn-blink:hover,
+    .btn-blink:focus-visible {
+        animation: none;
+    }
+
+    @keyframes btn-blink {
+        0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 55%, transparent); filter: brightness(1); }
+        50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-primary) 0%, transparent); filter: brightness(1.12); }
+    }
+
+    /* Brand row: continuous scroll, paused while hovered or focused. */
+    .brand-marquee__track {
+        animation: brand-marquee 40s linear infinite;
+    }
+
+    .brand-marquee:hover .brand-marquee__track,
+    .brand-marquee:focus-within .brand-marquee__track {
+        animation-play-state: paused;
+    }
+
+    @keyframes brand-marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .universe-transition {
+            transition: none;
+        }
+
+        .brand-marquee {
+            overflow-x: auto;
+        }
+
+        .brand-marquee__track {
+            animation: none;
+        }
+
+        .btn-blink {
+            animation: none;
+        }
+    }
+}
