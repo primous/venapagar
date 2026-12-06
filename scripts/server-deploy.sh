@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs ON the Hostinger server (called by deploy.ps1).
+# Runs ON the Hostinger server (called by deploy.ps1, after it has pulled origin/main).
 # Hostinger disables proc_open/exec, so composer scripts and storage:link are done by hand.
 set -euo pipefail
 
@@ -9,11 +9,6 @@ cd "$APP_DIR"
 echo "==> Maintenance mode"
 php artisan down --retry=15 || true
 trap 'php artisan up' EXIT
-
-echo "==> git pull"
-git fetch --quiet origin main
-git reset --hard --quiet origin/main
-git log -1 --oneline
 
 echo "==> Composer"
 composer install --no-dev --optimize-autoloader --no-interaction --no-scripts --quiet

@@ -33,7 +33,7 @@ if (-not $SkipBuild) {
 
 # 3. Pull, install, migrate and cache on the server.
 Write-Host '==> Deploiement serveur' -ForegroundColor Cyan
-Invoke-Native ssh @('-p', $Port, $Server, "bash $Remote/scripts/server-deploy.sh")
+Invoke-Native ssh @('-p', $Port, $Server, "cd $Remote && git fetch --quiet origin main && git reset --hard --quiet origin/main && git log -1 --oneline && bash scripts/server-deploy.sh")
 
 $code = (Invoke-WebRequest -Uri 'https://venapagar.com/' -UseBasicParsing -MaximumRedirection 0).StatusCode
 Write-Host "==> https://venapagar.com repond $code" -ForegroundColor Green
