@@ -15,10 +15,10 @@ class PackRulesTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')->label('Regla')->searchable(),
-                TextColumn::make('min_items')->label('Artículos mín.'),
-                TextColumn::make('discount_percent')->label('Descuento %'),
-                IconColumn::make('is_active')->label('Activa')->boolean(),
+                TextColumn::make('name')->label('Règle')->searchable(),
+                TextColumn::make('min_items')->label('Articles min.'),
+                TextColumn::make('discount_percent')->label('Réduction %'),
+                IconColumn::make('is_active')->label('Active')->boolean(),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);

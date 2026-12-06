@@ -22,11 +22,11 @@ class BankDetailsSettings extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingLibrary;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Administración';
+    protected static string|UnitEnum|null $navigationGroup = 'Administration';
 
-    protected static ?string $navigationLabel = 'Datos bancarios';
+    protected static ?string $navigationLabel = 'Coordonnées bancaires';
 
-    protected static ?string $title = 'Datos bancarios para transferencias';
+    protected static ?string $title = 'Coordonnées bancaires pour virements';
 
     protected static ?string $slug = 'datos-bancarios';
 
@@ -50,32 +50,32 @@ class BankDetailsSettings extends Page
         return $schema
             ->statePath('data')
             ->components([
-                Section::make('Cuenta de cobro')
-                    ->description('Estos datos se muestran al cliente en el paso «Pago» del pedido para que haga la transferencia.')
+                Section::make('Compte d’encaissement')
+                    ->description('Ces informations sont affichées au client à l’étape « Paiement » de la commande pour effectuer le virement.')
                     ->columns(2)
                     ->schema([
-                        TextInput::make('bank_name')->label('Banco')->required()->maxLength(120),
-                        TextInput::make('bank_beneficiary')->label('Nombre del beneficiario')->required()->maxLength(160),
-                        TextInput::make('bank_account')->label('Número de cuenta (IBAN)')->required()->maxLength(64),
+                        TextInput::make('bank_name')->label('Banque')->required()->maxLength(120),
+                        TextInput::make('bank_beneficiary')->label('Nom du bénéficiaire')->required()->maxLength(160),
+                        TextInput::make('bank_account')->label('Numéro de compte (IBAN)')->required()->maxLength(64),
                         TextInput::make('bank_bic')->label('BIC / SWIFT')->maxLength(20),
                         Textarea::make('bank_instructions')
-                            ->label('Instrucciones para el cliente')
-                            ->helperText('Opcional. Por ejemplo: plazo para realizar la transferencia.')
+                            ->label('Instructions pour le client')
+                            ->helperText('Optionnel. Par exemple : délai pour effectuer le virement.')
                             ->rows(3)
                             ->columnSpanFull(),
                     ]),
-                Section::make('Código de descuento')
-                    ->description('Código que se muestra en el paso «Resumen» para que el cliente lo copie y lo pegue. Déjalo vacío para no ofrecerlo. (El 5 % por pago inmediato del paso «Pago» es automático y no depende de este código.)')
+                Section::make('Code de réduction')
+                    ->description('Code affiché à l’étape « Résumé » pour que le client le copie et l’applique. Laissez vide pour ne pas l’afficher. (Les 5 % de remise immédiate à l’étape « Paiement » sont automatiques.)')
                     ->columns(2)
                     ->schema([
                         TextInput::make('transfer_bonus_code')
-                            ->label('Código de descuento')
+                            ->label('Code de réduction')
                             ->placeholder('PAGOYA5')
                             ->maxLength(32)
                             ->formatStateUsing(fn ($state) => $state ? strtoupper($state) : $state)
                             ->dehydrateStateUsing(fn ($state) => $state ? strtoupper(trim($state)) : null),
                         TextInput::make('transfer_bonus_percent')
-                            ->label('Porcentaje de descuento')
+                            ->label('Pourcentage de réduction')
                             ->numeric()
                             ->minValue(1)
                             ->maxValue(90)
@@ -93,7 +93,7 @@ class BankDetailsSettings extends Page
                 ->livewireSubmitHandler('save')
                 ->footer([
                     Actions::make([
-                        Action::make('save')->label('Guardar datos bancarios')->submit('save'),
+                        Action::make('save')->label('Enregistrer les coordonnées bancaires')->submit('save'),
                     ]),
                 ]),
         ]);
@@ -103,6 +103,6 @@ class BankDetailsSettings extends Page
     {
         BankDetails::save($this->form->getState());
 
-        Notification::make()->title('Datos bancarios guardados')->success()->send();
+        Notification::make()->title('Coordonnées bancaires enregistrées')->success()->send();
     }
 }

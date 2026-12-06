@@ -11,6 +11,15 @@ enum StockMovementType: string
 
     public function label(): string
     {
+        if (app()->isLocale('fr')) {
+            return match ($this) {
+                self::Purchase => 'Entrée de stock',
+                self::Sale => 'Vente',
+                self::Adjustment => 'Ajustement manuel',
+                self::Return => 'Retour',
+            };
+        }
+
         return match ($this) {
             self::Purchase => 'Entrada de stock',
             self::Sale => 'Venta',

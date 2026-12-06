@@ -11,6 +11,15 @@ enum PaymentMethod: string
 
     public function label(): string
     {
+        if (app()->isLocale('fr')) {
+            return match ($this) {
+                self::Transfer => 'Virement bancaire',
+                self::CashOnDelivery => 'Paiement à la livraison',
+                self::Redsys => 'Redsys (Carte / Bizum)',
+                self::Stripe => 'Stripe',
+            };
+        }
+
         return match ($this) {
             self::Transfer => 'Transferencia bancaria',
             self::CashOnDelivery => 'Contrareembolso',

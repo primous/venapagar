@@ -23,13 +23,13 @@ class OrderResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShoppingBag;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Ventas y Logística';
+    protected static string|UnitEnum|null $navigationGroup = 'Ventes et Logistique';
 
-    protected static ?string $navigationLabel = 'Pedidos';
+    protected static ?string $navigationLabel = 'Commandes';
 
-    protected static ?string $modelLabel = 'Pedido';
+    protected static ?string $modelLabel = 'Commande';
 
-    protected static ?string $pluralModelLabel = 'Pedidos';
+    protected static ?string $pluralModelLabel = 'Commandes';
 
     public static function form(Schema $schema): Schema
     {

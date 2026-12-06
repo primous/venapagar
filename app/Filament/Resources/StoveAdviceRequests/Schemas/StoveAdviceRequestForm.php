@@ -12,14 +12,14 @@ class StoveAdviceRequestForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('name')->label('Cliente')->disabled(),
-            TextInput::make('email')->label('Correo')->disabled(),
-            TextInput::make('phone')->label('Teléfono')->disabled(),
-            TextInput::make('surface_m2')->label('Superficie (m²)')->disabled(),
-            TextInput::make('housing_type')->label('Tipo vivienda')->disabled(),
-            TextInput::make('budget_eur')->label('Presupuesto (€)')->disabled(),
-            Toggle::make('is_handled')->label('Atendido'),
-            Textarea::make('notes')->label('Notas del cliente')->disabled()->columnSpanFull(),
+            TextInput::make('name')->label('Client')->disabled(),
+            TextInput::make('email')->label('E-mail')->disabled(),
+            TextInput::make('phone')->label('Téléphone')->disabled(),
+            TextInput::make('surface_m2')->label('Surface (m²)')->disabled(),
+            TextInput::make('housing_type')->label('Type de logement')->disabled(),
+            TextInput::make('budget_eur')->label('Budget (€)')->disabled(),
+            Toggle::make('is_handled')->label('Traité'),
+            Textarea::make('notes')->label('Notes du client')->disabled()->columnSpanFull(),
         ]);
     }
 }

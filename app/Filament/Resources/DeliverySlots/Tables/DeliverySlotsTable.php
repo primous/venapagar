@@ -16,12 +16,12 @@ class DeliverySlotsTable
         return $table
             ->defaultSort('date')
             ->columns([
-                TextColumn::make('date')->label('Fecha')->date('d/m/Y')->sortable(),
-                TextColumn::make('start_time')->label('Inicio'),
+                TextColumn::make('date')->label('Date')->date('d/m/Y')->sortable(),
+                TextColumn::make('start_time')->label('Début'),
                 TextColumn::make('end_time')->label('Fin'),
-                TextColumn::make('booked_count')->label('Reservados')->numeric(),
-                TextColumn::make('capacity')->label('Capacidad')->numeric(),
-                IconColumn::make('is_active')->label('Activa')->boolean(),
+                TextColumn::make('booked_count')->label('Réservés')->numeric(),
+                TextColumn::make('capacity')->label('Capacité')->numeric(),
+                IconColumn::make('is_active')->label('Actif')->boolean(),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);

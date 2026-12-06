@@ -12,15 +12,15 @@ class UserForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('name')->label('Nombre')->required(),
-            TextInput::make('email')->label('Correo')->email()->required()->unique(ignoreRecord: true),
-            TextInput::make('phone')->label('Teléfono'),
+            TextInput::make('name')->label('Nom')->required(),
+            TextInput::make('email')->label('E-mail')->email()->required()->unique(ignoreRecord: true),
+            TextInput::make('phone')->label('Téléphone'),
             Select::make('role')
-                ->label('Rol')
+                ->label('Rôle')
                 ->options(collect(UserRole::cases())->mapWithKeys(fn (UserRole $r) => [$r->value => $r->label()]))
                 ->required(),
             TextInput::make('password')
-                ->label('Contraseña')
+                ->label('Mot de passe')
                 ->password()
                 ->dehydrated(fn (?string $state): bool => filled($state))
                 ->required(fn (string $operation): bool => $operation === 'create'),

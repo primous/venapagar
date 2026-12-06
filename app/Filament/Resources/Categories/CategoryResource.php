@@ -23,13 +23,13 @@ class CategoryResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTag;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Catálogo';
+    protected static string|UnitEnum|null $navigationGroup = 'Catalogue';
 
-    protected static ?string $navigationLabel = 'Categorías';
+    protected static ?string $navigationLabel = 'Catégories';
 
-    protected static ?string $modelLabel = 'Categoría';
+    protected static ?string $modelLabel = 'Catégorie';
 
-    protected static ?string $pluralModelLabel = 'Categorías';
+    protected static ?string $pluralModelLabel = 'Catégories';
 
     public static function form(Schema $schema): Schema
     {

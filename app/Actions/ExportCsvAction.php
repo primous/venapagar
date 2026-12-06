@@ -16,7 +16,7 @@ class ExportCsvAction
         return response()->streamDownload(function () use ($universe): void {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['Pedido', 'Fecha', 'Cliente', 'Email', 'Estado', 'Pago', 'Total EUR', 'Universos'], ';');
+            fputcsv($out, ['Commande', 'Date', 'Client', 'E-mail', 'Statut', 'Paiement', 'Total EUR', 'Univers'], ';');
 
             Order::query()
                 ->with('items')
@@ -49,7 +49,7 @@ class ExportCsvAction
         return response()->streamDownload(function () use ($universe): void {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['ID', 'Nombre', 'Email', 'Teléfono', 'Rol', 'Pedidos'], ';');
+            fputcsv($out, ['ID', 'Nom', 'E-mail', 'Téléphone', 'Rôle', 'Commandes'], ';');
 
             User::query()
                 ->withCount('orders')
@@ -61,7 +61,7 @@ class ExportCsvAction
                             $user->name,
                             $user->email,
                             $user->phone ?? '',
-                            $user->role?->label() ?? 'Cliente',
+                            $user->role?->label() ?? 'Client',
                             $user->orders_count,
                         ], ';');
                     }

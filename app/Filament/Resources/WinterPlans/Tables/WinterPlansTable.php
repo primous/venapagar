@@ -17,18 +17,18 @@ class WinterPlansTable
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
-                TextColumn::make('name')->label('Cliente')->searchable(),
-                TextColumn::make('email')->label('Correo')->searchable(),
-                TextColumn::make('product.name')->label('Producto')->limit(30),
-                TextColumn::make('quantity')->label('Cant.'),
+                TextColumn::make('name')->label('Client')->searchable(),
+                TextColumn::make('email')->label('E-mail')->searchable(),
+                TextColumn::make('product.name')->label('Produit')->limit(30),
+                TextColumn::make('quantity')->label('Qté'),
                 TextColumn::make('status')
-                    ->label('Estado')
+                    ->label('Statut')
                     ->badge()
                     ->formatStateUsing(fn ($state) => $state instanceof SubscriptionStatus ? $state->label() : $state),
             ])
             ->filters([
                 SelectFilter::make('status')
-                    ->label('Estado')
+                    ->label('Statut')
                     ->options(collect(SubscriptionStatus::cases())->mapWithKeys(fn (SubscriptionStatus $s) => [$s->value => $s->label()])),
             ])
             ->recordActions([EditAction::make()])

@@ -21,13 +21,13 @@ class StoveAdviceRequestResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedWrenchScrewdriver;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Contenido y Atención';
+    protected static string|UnitEnum|null $navigationGroup = 'Contenu et Support';
 
-    protected static ?string $navigationLabel = 'Asesoramiento estufas';
+    protected static ?string $navigationLabel = 'Conseils poêles';
 
-    protected static ?string $modelLabel = 'Asesoramiento';
+    protected static ?string $modelLabel = 'Demande de conseil';
 
-    protected static ?string $pluralModelLabel = 'Asesoramientos';
+    protected static ?string $pluralModelLabel = 'Demandes de conseil';
 
     public static function form(Schema $schema): Schema
     {

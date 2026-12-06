@@ -18,21 +18,21 @@ class ProductForm
     {
         return $schema
             ->components([
-                Section::make('Información general')
+                Section::make('Informations générales')
                     ->columns(2)
                     ->schema([
                         Select::make('universe')
-                            ->label('Universo')
+                            ->label('Univers')
                             ->options(collect(Universe::cases())->mapWithKeys(fn (Universe $u) => [$u->value => $u->label()]))
                             ->required(),
                         Select::make('category_id')
-                            ->label('Categoría')
+                            ->label('Catégorie')
                             ->relationship('category', 'name')
                             ->searchable()
                             ->preload()
                             ->required(),
                         TextInput::make('name')
-                            ->label('Nombre del producto')
+                            ->label('Nom du produit')
                             ->required()
                             ->maxLength(200),
                         TextInput::make('slug')
@@ -41,93 +41,93 @@ class ProductForm
                             ->unique(ignoreRecord: true)
                             ->maxLength(220),
                         Select::make('badge_id')
-                            ->label('Insignia / Badge')
+                            ->label('Badge')
                             ->relationship('badge', 'name')
                             ->preload(),
                         TextInput::make('rank_order')
-                            ->label('Posición Top 10 (PS5)')
+                            ->label('Position Top 10 (PS5)')
                             ->numeric()
                             ->minValue(1)
                             ->maxValue(10),
                         Textarea::make('short_description')
-                            ->label('Resumen breve')
+                            ->label('Résumé court')
                             ->rows(2)
                             ->columnSpanFull(),
                         Textarea::make('description')
-                            ->label('Descripción completa')
+                            ->label('Description complète')
                             ->rows(4)
                             ->columnSpanFull(),
                     ]),
 
-                Section::make('Precios y rendimiento')
+                Section::make('Tarifs et performance')
                     ->columns(3)
                     ->schema([
                         TextInput::make('base_price')
-                            ->label('Precio base (€)')
+                            ->label('Prix de base (€)')
                             ->numeric()
                             ->step('0.01')
                             ->required(),
                         TextInput::make('compare_at_price')
-                            ->label('Precio anterior (€)')
+                            ->label('Ancien prix (€)')
                             ->numeric()
                             ->step('0.01'),
                         TextInput::make('price_per_kg')
-                            ->label('Precio por kg (€/kg)')
+                            ->label('Prix au kg (€/kg)')
                             ->numeric()
                             ->step('0.0001'),
                         TextInput::make('cost_per_kwh')
-                            ->label('Coste energético (€/kWh)')
+                            ->label('Coût énergétique (€/kWh)')
                             ->numeric()
                             ->step('0.0001'),
                         TextInput::make('weight_kg')
-                            ->label('Peso (kg)')
+                            ->label('Poids (kg)')
                             ->numeric()
                             ->step('0.01'),
                         TextInput::make('stock')
-                            ->label('Stock base')
+                            ->label('Stock de base')
                             ->numeric()
                             ->required()
                             ->default(25),
                         TextInput::make('low_stock_threshold')
-                            ->label('Umbral últimas unidades')
+                            ->label('Seuil stock faible')
                             ->numeric()
                             ->default(5),
                         Toggle::make('is_featured')
-                            ->label('Destacado'),
+                            ->label('Mis en avant'),
                         Toggle::make('is_active')
-                            ->label('Activo')
+                            ->label('Actif')
                             ->default(true),
                     ]),
 
-                Section::make('Opciones (peso, volumen, longitud)')
+                Section::make('Options (poids, volume, longueur)')
                     ->schema([
                         Repeater::make('options')
                             ->relationship()
                             ->columns(4)
                             ->schema([
-                                TextInput::make('label')->label('Etiqueta')->required(),
-                                TextInput::make('price')->label('Precio €')->numeric()->step('0.01')->required(),
-                                TextInput::make('weight_kg')->label('Peso kg')->numeric()->step('0.01'),
+                                TextInput::make('label')->label('Libellé')->required(),
+                                TextInput::make('price')->label('Prix €')->numeric()->step('0.01')->required(),
+                                TextInput::make('weight_kg')->label('Poids kg')->numeric()->step('0.01'),
                                 TextInput::make('stock')->label('Stock')->numeric()->default(25)->required(),
                             ])
                             ->defaultItems(0),
                     ]),
 
-                Section::make('Imágenes')
+                Section::make('Images')
                     ->schema([
                         Repeater::make('images')
                             ->relationship()
                             ->columns(3)
                             ->schema([
                                 FileUpload::make('path')
-                                    ->label('Archivo')
+                                    ->label('Fichier')
                                     ->disk('public')
                                     ->directory('products')
                                     ->image()
                                     ->maxSize(3072)
                                     ->required(),
-                                TextInput::make('alt')->label('Texto alt'),
-                                Toggle::make('is_primary')->label('Principal'),
+                                TextInput::make('alt')->label('Texte alternatif'),
+                                Toggle::make('is_primary')->label('Principale'),
                             ])
                             ->defaultItems(0),
                     ]),

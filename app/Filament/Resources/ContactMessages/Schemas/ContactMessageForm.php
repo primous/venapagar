@@ -12,11 +12,11 @@ class ContactMessageForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('name')->label('Nombre')->disabled(),
-            TextInput::make('email')->label('Correo')->disabled(),
-            TextInput::make('universe')->label('Tema')->disabled(),
-            Toggle::make('is_read')->label('Leído'),
-            Textarea::make('message')->label('Mensaje')->rows(5)->disabled()->columnSpanFull(),
+            TextInput::make('name')->label('Nom')->disabled(),
+            TextInput::make('email')->label('E-mail')->disabled(),
+            TextInput::make('universe')->label('Sujet')->disabled(),
+            Toggle::make('is_read')->label('Lu'),
+            Textarea::make('message')->label('Message')->rows(5)->disabled()->columnSpanFull(),
         ]);
     }
 }

@@ -21,13 +21,13 @@ class DeliverySlotResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Ventas y Logística';
+    protected static string|UnitEnum|null $navigationGroup = 'Ventes et Logistique';
 
-    protected static ?string $navigationLabel = 'Franjas de entrega';
+    protected static ?string $navigationLabel = 'Créneaux de livraison';
 
-    protected static ?string $modelLabel = 'Franja de entrega';
+    protected static ?string $modelLabel = 'Créneau de livraison';
 
-    protected static ?string $pluralModelLabel = 'Franjas de entrega';
+    protected static ?string $pluralModelLabel = 'Créneaux de livraison';
 
     public static function form(Schema $schema): Schema
     {

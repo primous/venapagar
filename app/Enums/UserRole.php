@@ -11,6 +11,15 @@ enum UserRole: string
 
     public function label(): string
     {
+        if (app()->isLocale('fr')) {
+            return match ($this) {
+                self::Customer => 'Client',
+                self::Admin => 'Administrateur',
+                self::Gestionnaire => 'Gestionnaire',
+                self::Preparateur => 'Préparateur',
+            };
+        }
+
         return match ($this) {
             self::Customer => 'Cliente',
             self::Admin => 'Administrador',

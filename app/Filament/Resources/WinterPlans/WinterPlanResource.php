@@ -21,13 +21,13 @@ class WinterPlanResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFire;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Suscripciones y Promos';
+    protected static string|UnitEnum|null $navigationGroup = 'Abonnements et Promos';
 
-    protected static ?string $navigationLabel = 'Plan Invierno';
+    protected static ?string $navigationLabel = 'Plan Hiver';
 
-    protected static ?string $modelLabel = 'Plan Invierno';
+    protected static ?string $modelLabel = 'Plan Hiver';
 
-    protected static ?string $pluralModelLabel = 'Planes Invierno';
+    protected static ?string $pluralModelLabel = 'Plans Hiver';
 
     public static function form(Schema $schema): Schema
     {

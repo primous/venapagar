@@ -12,11 +12,11 @@ class PageForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('title')->label('Título')->required(),
+            TextInput::make('title')->label('Titre')->required(),
             TextInput::make('slug')->label('Slug URL')->required()->unique(ignoreRecord: true),
-            TextInput::make('meta_description')->label('Meta descripción')->maxLength(320)->columnSpanFull(),
-            Toggle::make('is_published')->label('Publicada')->default(true),
-            Textarea::make('content')->label('Contenido')->rows(10)->required()->columnSpanFull(),
+            TextInput::make('meta_description')->label('Méta description')->maxLength(320)->columnSpanFull(),
+            Toggle::make('is_published')->label('Publiée')->default(true),
+            Textarea::make('content')->label('Contenu')->rows(10)->required()->columnSpanFull(),
         ]);
     }
 }

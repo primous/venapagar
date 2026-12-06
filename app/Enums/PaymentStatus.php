@@ -12,6 +12,16 @@ enum PaymentStatus: string
 
     public function label(): string
     {
+        if (app()->isLocale('fr')) {
+            return match ($this) {
+                self::Pending => 'En attente',
+                self::Review => 'À vérifier',
+                self::Paid => 'Payé',
+                self::Failed => 'Échoué',
+                self::Refunded => 'Remboursé',
+            };
+        }
+
         return match ($this) {
             self::Pending => 'Pendiente',
             self::Review => 'Por verificar',

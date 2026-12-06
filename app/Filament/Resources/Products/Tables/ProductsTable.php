@@ -26,19 +26,19 @@ class ProductsTable
             ->defaultSort('position')
             ->columns([
                 TextColumn::make('name')
-                    ->label('Producto')
+                    ->label('Produit')
                     ->searchable()
                     ->sortable()
                     ->limit(40),
                 TextColumn::make('universe')
-                    ->label('Universo')
+                    ->label('Univers')
                     ->badge()
                     ->formatStateUsing(fn ($state) => $state instanceof Universe ? $state->label() : $state),
                 TextColumn::make('category.name')
-                    ->label('Categoría')
+                    ->label('Catégorie')
                     ->sortable(),
                 TextColumn::make('base_price')
-                    ->label('Precio')
+                    ->label('Prix')
                     ->money('EUR')
                     ->sortable(),
                 TextColumn::make('stock')
@@ -48,20 +48,20 @@ class ProductsTable
                     ->badge()
                     ->color(fn (int $state): string => $state <= 0 ? 'danger' : ($state <= 5 ? 'warning' : 'success')),
                 IconColumn::make('is_featured')
-                    ->label('Destacado')
+                    ->label('Mis en avant')
                     ->boolean(),
                 IconColumn::make('is_active')
-                    ->label('Activo')
+                    ->label('Actif')
                     ->boolean(),
             ])
             ->filters([
                 SelectFilter::make('universe')
-                    ->label('Universo')
+                    ->label('Univers')
                     ->options(collect(Universe::cases())->mapWithKeys(fn (Universe $u) => [$u->value => $u->label()])),
                 SelectFilter::make('category_id')
-                    ->label('Categoría')
+                    ->label('Catégorie')
                     ->relationship('category', 'name'),
-                TernaryFilter::make('is_active')->label('Estado activo'),
+                TernaryFilter::make('is_active')->label('Statut actif'),
                 TrashedFilter::make(),
             ])
             ->recordActions([
@@ -70,10 +70,10 @@ class ProductsTable
             ->toolbarActions([
                 BulkActionGroup::make([
                     BulkAction::make('activate')
-                        ->label('Activar seleccionados')
+                        ->label('Activer la sélection')
                         ->action(fn (Collection $records) => $records->each->update(['is_active' => true])),
                     BulkAction::make('deactivate')
-                        ->label('Desactivar seleccionados')
+                        ->label('Désactiver la sélection')
                         ->action(fn (Collection $records) => $records->each->update(['is_active' => false])),
                     DeleteBulkAction::make(),
                     ForceDeleteBulkAction::make(),

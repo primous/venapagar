@@ -15,12 +15,12 @@ class FaqForm
     {
         return $schema->components([
             Select::make('universe')
-                ->label('Universo (vacío = ambos)')
+                ->label('Univers (vide = les deux)')
                 ->options(collect(Universe::cases())->mapWithKeys(fn (Universe $u) => [$u->value => $u->label()])),
-            TextInput::make('position')->label('Posición')->numeric()->default(0),
-            Toggle::make('is_active')->label('Activa')->default(true),
-            TextInput::make('question')->label('Pregunta')->required()->columnSpanFull(),
-            Textarea::make('answer')->label('Respuesta')->rows(4)->required()->columnSpanFull(),
+            TextInput::make('position')->label('Position')->numeric()->default(0),
+            Toggle::make('is_active')->label('Active')->default(true),
+            TextInput::make('question')->label('Question')->required()->columnSpanFull(),
+            Textarea::make('answer')->label('Réponse')->rows(4)->required()->columnSpanFull(),
         ]);
     }
 }

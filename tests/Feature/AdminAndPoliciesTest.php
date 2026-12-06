@@ -37,8 +37,12 @@ class AdminAndPoliciesTest extends TestCase
 
         $product = Product::query()->firstOrFail();
 
-        // Admin can access admin panel & manage users & products
-        $this->actingAs($admin)->get('/admin')->assertOk();
+        // Admin can access admin panel & manage users & products (in French)
+        $this->actingAs($admin)->get('/admin')
+            ->assertOk()
+            ->assertSee('lang="fr"', false)
+            ->assertSee('Tableau de bord')
+            ->assertSee('Ventes et Logistique');
         $this->assertTrue($admin->can('viewAny', User::class));
         $this->assertTrue($admin->can('create', Product::class));
 

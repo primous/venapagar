@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Http\Middleware\SetAdminLocale;
+use Carbon\Carbon;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -41,12 +43,16 @@ class AdminPanelProvider extends PanelProvider
                 'primary' => Color::hex('#C24903'),
             ])
             ->navigationGroups([
-                'Catálogo',
-                'Ventas y Logística',
-                'Suscripciones y Promos',
-                'Contenido y Atención',
-                'Administración',
+                'Catalogue',
+                'Ventes et Logistique',
+                'Abonnements et Promos',
+                'Contenu et Support',
+                'Administration',
             ])
+            ->bootUsing(function (): void {
+                app()->setLocale('fr');
+                Carbon::setLocale('fr');
+            })
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
@@ -60,6 +66,7 @@ class AdminPanelProvider extends PanelProvider
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
+                SetAdminLocale::class,
                 AuthenticateSession::class,
                 ShareErrorsFromSession::class,
                 VerifyCsrfToken::class,

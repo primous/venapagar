@@ -17,11 +17,11 @@ class CategoryForm
         return $schema
             ->components([
                 Select::make('universe')
-                    ->label('Universo')
+                    ->label('Univers')
                     ->options(collect(Universe::cases())->mapWithKeys(fn (Universe $u) => [$u->value => $u->label()]))
                     ->required(),
                 TextInput::make('name')
-                    ->label('Nombre')
+                    ->label('Nom')
                     ->required()
                     ->maxLength(120),
                 TextInput::make('slug')
@@ -30,23 +30,23 @@ class CategoryForm
                     ->unique(ignoreRecord: true)
                     ->maxLength(140),
                 TextInput::make('icon')
-                    ->label('Icono (flame, gamepad, zap, package...)')
+                    ->label('Icône (flame, gamepad, zap, package...)')
                     ->maxLength(50),
                 TextInput::make('position')
-                    ->label('Posición')
+                    ->label('Position')
                     ->numeric()
                     ->default(0),
                 Toggle::make('is_active')
-                    ->label('Activa')
+                    ->label('Active')
                     ->default(true),
                 FileUpload::make('image')
-                    ->label('Imagen')
+                    ->label('Image')
                     ->disk('public')
                     ->directory('categories')
                     ->image()
                     ->maxSize(2048),
                 Textarea::make('description')
-                    ->label('Descripción')
+                    ->label('Description')
                     ->rows(3)
                     ->columnSpanFull(),
             ]);

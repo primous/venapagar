@@ -17,9 +17,9 @@ class FaqsTable
             ->reorderable('position')
             ->defaultSort('position')
             ->columns([
-                TextColumn::make('question')->label('Pregunta')->searchable()->limit(55),
-                TextColumn::make('position')->label('Posición')->sortable(),
-                IconColumn::make('is_active')->label('Activa')->boolean(),
+                TextColumn::make('question')->label('Question')->searchable()->limit(55),
+                TextColumn::make('position')->label('Position')->sortable(),
+                IconColumn::make('is_active')->label('Active')->boolean(),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);

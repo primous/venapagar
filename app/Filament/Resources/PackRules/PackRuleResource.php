@@ -21,13 +21,13 @@ class PackRuleResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSquaresPlus;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Suscripciones y Promos';
+    protected static string|UnitEnum|null $navigationGroup = 'Abonnements et Promos';
 
-    protected static ?string $navigationLabel = 'Reglas Pack PS5';
+    protected static ?string $navigationLabel = 'Règles Pack PS5';
 
-    protected static ?string $modelLabel = 'Regla Pack';
+    protected static ?string $modelLabel = 'Règle Pack';
 
-    protected static ?string $pluralModelLabel = 'Reglas Pack';
+    protected static ?string $pluralModelLabel = 'Règles Pack';
 
     public static function form(Schema $schema): Schema
     {

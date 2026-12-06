@@ -13,17 +13,17 @@ class PackRuleForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('name')->label('Nombre de regla')->required(),
+            TextInput::make('name')->label('Nom de la règle')->required(),
             Select::make('universe')
-                ->label('Universo')
+                ->label('Univers')
                 ->options(collect(Universe::cases())->mapWithKeys(fn (Universe $u) => [$u->value => $u->label()]))
                 ->default('ps5')
                 ->required(),
-            TextInput::make('min_items')->label('Mínimo de artículos')->numeric()->default(3)->required(),
-            TextInput::make('discount_percent')->label('Descuento (%)')->numeric()->step('0.01')->default(10)->required(),
-            Toggle::make('requires_console')->label('Requiere consola')->default(true),
-            Toggle::make('requires_controller')->label('Requiere mando adicional')->default(false),
-            Toggle::make('is_active')->label('Activa')->default(true),
+            TextInput::make('min_items')->label('Minimum d’articles')->numeric()->default(3)->required(),
+            TextInput::make('discount_percent')->label('Réduction (%)')->numeric()->step('0.01')->default(10)->required(),
+            Toggle::make('requires_console')->label('Console requise')->default(true),
+            Toggle::make('requires_controller')->label('Manette supplémentaire requise')->default(false),
+            Toggle::make('is_active')->label('Active')->default(true),
         ]);
     }
 }

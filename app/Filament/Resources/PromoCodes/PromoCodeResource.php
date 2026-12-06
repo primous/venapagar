@@ -21,13 +21,13 @@ class PromoCodeResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTicket;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Suscripciones y Promos';
+    protected static string|UnitEnum|null $navigationGroup = 'Abonnements et Promos';
 
-    protected static ?string $navigationLabel = 'Códigos promo';
+    protected static ?string $navigationLabel = 'Codes promo';
 
-    protected static ?string $modelLabel = 'Código promo';
+    protected static ?string $modelLabel = 'Code promo';
 
-    protected static ?string $pluralModelLabel = 'Códigos promo';
+    protected static ?string $pluralModelLabel = 'Codes promo';
 
     public static function form(Schema $schema): Schema
     {

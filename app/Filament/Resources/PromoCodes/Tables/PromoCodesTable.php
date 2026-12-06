@@ -15,11 +15,11 @@ class PromoCodesTable
     {
         return $table
             ->columns([
-                TextColumn::make('code')->label('Código')->searchable()->sortable(),
-                TextColumn::make('discount_type')->label('Tipo'),
-                TextColumn::make('discount_value')->label('Descuento'),
-                TextColumn::make('uses_count')->label('Usos'),
-                IconColumn::make('is_active')->label('Activo')->boolean(),
+                TextColumn::make('code')->label('Code')->searchable()->sortable(),
+                TextColumn::make('discount_type')->label('Type'),
+                TextColumn::make('discount_value')->label('Réduction'),
+                TextColumn::make('uses_count')->label('Utilisations'),
+                IconColumn::make('is_active')->label('Actif')->boolean(),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);

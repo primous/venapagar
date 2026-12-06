@@ -24,31 +24,31 @@ class CategoriesTable
             ->defaultSort('position')
             ->columns([
                 ImageColumn::make('image')
-                    ->label('Imagen')
+                    ->label('Image')
                     ->disk('public')
                     ->circular(),
                 TextColumn::make('name')
-                    ->label('Categoría')
+                    ->label('Catégorie')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('universe')
-                    ->label('Universo')
+                    ->label('Univers')
                     ->badge()
                     ->formatStateUsing(fn ($state) => $state instanceof Universe ? $state->label() : $state),
                 TextColumn::make('products_count')
-                    ->label('Productos')
+                    ->label('Produits')
                     ->counts('products')
                     ->sortable(),
                 TextColumn::make('position')
-                    ->label('Posición')
+                    ->label('Position')
                     ->sortable(),
                 IconColumn::make('is_active')
-                    ->label('Activa')
+                    ->label('Active')
                     ->boolean(),
             ])
             ->filters([
                 SelectFilter::make('universe')
-                    ->label('Universo')
+                    ->label('Univers')
                     ->options(collect(Universe::cases())->mapWithKeys(fn (Universe $u) => [$u->value => $u->label()])),
                 TrashedFilter::make(),
             ])

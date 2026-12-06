@@ -25,17 +25,17 @@ class VenaPagarStatsOverview extends StatsOverviewWidget
         $winterPlans = WinterPlan::query()->count();
 
         return [
-            Stat::make('Pedidos pendientes', (string) $pendingOrders)
-                ->description('Pendientes de preparación o pago')
+            Stat::make('Commandes en attente', (string) $pendingOrders)
+                ->description('En attente de préparation ou de paiement')
                 ->color($pendingOrders > 0 ? 'warning' : 'success'),
-            Stat::make('Ventas totales', number_format($totalRevenue, 2, ',', '.').' €')
-                ->description('Leña & PS5 combinados')
+            Stat::make('Chiffre d’affaires total', number_format($totalRevenue, 2, ',', '.').' €')
+                ->description('Bois & PS5 cumulés')
                 ->color('primary'),
-            Stat::make('Productos en stock bajo', (string) $lowStock)
-                ->description('Por debajo del umbral mínimo')
+            Stat::make('Produits en stock faible', (string) $lowStock)
+                ->description('Sous le seuil d’alerte')
                 ->color($lowStock > 0 ? 'danger' : 'success'),
-            Stat::make('Consultas por atender', (string) $unreadInbox)
-                ->description("Mensajes + asesoramientos · {$winterPlans} Plan Invierno"),
+            Stat::make('Demandes à traiter', (string) $unreadInbox)
+                ->description("Messages + conseils · {$winterPlans} Plan Hiver"),
         ];
     }
 }

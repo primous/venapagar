@@ -18,28 +18,28 @@ class UsersTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')->label('Nombre')->searchable()->sortable(),
-                TextColumn::make('email')->label('Correo')->searchable(),
+                TextColumn::make('name')->label('Nom')->searchable()->sortable(),
+                TextColumn::make('email')->label('E-mail')->searchable(),
                 TextColumn::make('role')
-                    ->label('Rol')
+                    ->label('Rôle')
                     ->badge()
                     ->formatStateUsing(fn ($state) => $state instanceof UserRole ? $state->label() : $state),
-                TextColumn::make('orders_count')->label('Pedidos')->counts('orders'),
+                TextColumn::make('orders_count')->label('Commandes')->counts('orders'),
             ])
             ->filters([
                 SelectFilter::make('role')
-                    ->label('Rol')
+                    ->label('Rôle')
                     ->options(collect(UserRole::cases())->mapWithKeys(fn (UserRole $r) => [$r->value => $r->label()])),
             ])
             ->headerActions([
                 Action::make('export_customers')
-                    ->label('Exportar clientes CSV')
+                    ->label('Exporter clients CSV')
                     ->action(fn (ExportCsvAction $csv) => $csv->exportCustomers()),
                 Action::make('export_customers_lena')
-                    ->label('Clientes Leña CSV')
+                    ->label('Clients Bois (Leña) CSV')
                     ->action(fn (ExportCsvAction $csv) => $csv->exportCustomers('lena')),
                 Action::make('export_customers_ps5')
-                    ->label('Clientes PS5 CSV')
+                    ->label('Clients PS5 CSV')
                     ->action(fn (ExportCsvAction $csv) => $csv->exportCustomers('ps5')),
             ])
             ->recordActions([EditAction::make()])

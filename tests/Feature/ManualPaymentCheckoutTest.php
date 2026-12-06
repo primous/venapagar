@@ -112,8 +112,8 @@ class ManualPaymentCheckoutTest extends TestCase
         // Staff can open the proof, see it in the order screen and manage bank details.
         $admin = User::factory()->create(['role' => UserRole::Admin]);
         $this->actingAs($admin)->get(route('admin.payment-proof', $payment))->assertOk();
-        $this->actingAs($admin)->get('/admin/orders/'.$order->id.'/edit')->assertOk()->assertSee('Pago por transferencia')->assertSee('Validar pago');
-        $this->actingAs($admin)->get('/admin/datos-bancarios')->assertOk()->assertSee('Datos bancarios');
+        $this->actingAs($admin)->get('/admin/orders/'.$order->id.'/edit')->assertOk()->assertSee('Paiement par virement')->assertSee('Valider le paiement');
+        $this->actingAs($admin)->get('/admin/datos-bancarios')->assertOk()->assertSee('Coordonnées bancaires');
     }
 
     public function test_order_requires_payment_confirmation(): void

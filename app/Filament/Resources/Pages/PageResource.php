@@ -23,13 +23,13 @@ class PageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Contenido y Atención';
+    protected static string|UnitEnum|null $navigationGroup = 'Contenu et Support';
 
-    protected static ?string $navigationLabel = 'Páginas legales';
+    protected static ?string $navigationLabel = 'Pages légales';
 
-    protected static ?string $modelLabel = 'Página';
+    protected static ?string $modelLabel = 'Page';
 
-    protected static ?string $pluralModelLabel = 'Páginas';
+    protected static ?string $pluralModelLabel = 'Pages';
 
     public static function form(Schema $schema): Schema
     {

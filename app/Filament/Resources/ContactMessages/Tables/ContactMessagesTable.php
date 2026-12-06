@@ -17,14 +17,14 @@ class ContactMessagesTable
         return $table
             ->defaultSort('created_at', 'desc')
             ->columns([
-                TextColumn::make('name')->label('Nombre')->searchable(),
-                TextColumn::make('email')->label('Correo')->searchable(),
-                TextColumn::make('universe')->label('Tema')->badge(),
-                IconColumn::make('is_read')->label('Leído')->boolean(),
-                TextColumn::make('created_at')->label('Fecha')->dateTime('d/m/Y H:i')->sortable(),
+                TextColumn::make('name')->label('Nom')->searchable(),
+                TextColumn::make('email')->label('E-mail')->searchable(),
+                TextColumn::make('universe')->label('Sujet')->badge(),
+                IconColumn::make('is_read')->label('Lu')->boolean(),
+                TextColumn::make('created_at')->label('Date')->dateTime('d/m/Y H:i')->sortable(),
             ])
             ->filters([
-                TernaryFilter::make('is_read')->label('Leído'),
+                TernaryFilter::make('is_read')->label('Lu'),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);

@@ -20,18 +20,18 @@ class OrderForm
 
         return $schema
             ->components([
-                Section::make('Estado del pedido')
+                Section::make('État de la commande')
                     ->columns(2)
                     ->schema([
                         TextInput::make('order_number')
-                            ->label('Número')
+                            ->label('Numéro')
                             ->disabled(),
                         Select::make('status')
-                            ->label('Estado de preparación')
+                            ->label('Statut de préparation')
                             ->options(collect(OrderStatus::cases())->mapWithKeys(fn (OrderStatus $s) => [$s->value => $s->label()]))
                             ->required(),
                         Select::make('payment_status')
-                            ->label('Estado de pago')
+                            ->label('Statut de paiement')
                             ->options(collect(PaymentStatus::cases())->mapWithKeys(fn (PaymentStatus $s) => [$s->value => $s->label()]))
                             ->disabled($isPreparateur),
                         TextInput::make('total')
@@ -39,20 +39,20 @@ class OrderForm
                             ->disabled(),
                     ]),
 
-                Section::make('Pago por transferencia')
-                    ->description('Datos declarados por el cliente y justificante adjunto.')
+                Section::make('Paiement par virement')
+                    ->description('Informations déclarées par le client et justificatif joint.')
                     ->schema([
                         View::make('filament.orders.payment-proof'),
                     ])
                     ->visibleOn('edit'),
 
-                Section::make('Cliente y notas')
+                Section::make('Client et notes')
                     ->columns(2)
                     ->schema([
-                        TextInput::make('customer_name')->label('Cliente')->disabled($isPreparateur),
-                        TextInput::make('customer_email')->label('Correo')->disabled($isPreparateur),
-                        TextInput::make('customer_phone')->label('Teléfono')->disabled($isPreparateur),
-                        Textarea::make('notes')->label('Notas internas')->disabled($isPreparateur)->columnSpanFull(),
+                        TextInput::make('customer_name')->label('Client')->disabled($isPreparateur),
+                        TextInput::make('customer_email')->label('E-mail')->disabled($isPreparateur),
+                        TextInput::make('customer_phone')->label('Téléphone')->disabled($isPreparateur),
+                        Textarea::make('notes')->label('Notes internes')->disabled($isPreparateur)->columnSpanFull(),
                     ]),
             ]);
     }

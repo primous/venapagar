@@ -15,9 +15,9 @@ class PagesTable
     {
         return $table
             ->columns([
-                TextColumn::make('title')->label('Título')->searchable(),
+                TextColumn::make('title')->label('Titre')->searchable(),
                 TextColumn::make('slug')->label('Slug'),
-                IconColumn::make('is_published')->label('Publicada')->boolean(),
+                IconColumn::make('is_published')->label('Publiée')->boolean(),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);

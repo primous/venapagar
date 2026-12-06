@@ -2,15 +2,15 @@
 
 namespace App\Filament\Resources\Orders\Pages;
 
-use App\Filament\Resources\Orders\OrderResource;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Enums\UserRole;
+use App\Filament\Resources\Orders\OrderResource;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
-use Filament\Notifications\Notification;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 
 class EditOrder extends EditRecord
@@ -24,12 +24,12 @@ class EditOrder extends EditRecord
 
         return [
             Action::make('approve_payment')
-                ->label('Validar pago')
+                ->label('Valider le paiement')
                 ->color('success')
                 ->icon('heroicon-o-check-circle')
                 ->visible($canReview)
                 ->requiresConfirmation()
-                ->modalDescription('Confirma que la transferencia ha llegado a la cuenta con el importe y la referencia correctos.')
+                ->modalDescription('Confirmez que le virement est bien arrivé sur le compte avec le montant et la référence exacts.')
                 ->action(function () {
                     $this->record->payments()->latest()->first()?->update([
                         'status' => PaymentStatus::Paid,
@@ -42,15 +42,15 @@ class EditOrder extends EditRecord
                         'status' => $this->record->status === OrderStatus::Pending ? OrderStatus::Paid : $this->record->status,
                     ]);
                     $this->refreshFormData(['payment_status', 'status']);
-                    Notification::make()->title('Pago validado')->success()->send();
+                    Notification::make()->title('Paiement validé')->success()->send();
                 }),
             Action::make('reject_payment')
-                ->label('Rechazar pago')
+                ->label('Refuser le paiement')
                 ->color('danger')
                 ->icon('heroicon-o-x-circle')
                 ->visible($canReview)
                 ->requiresConfirmation()
-                ->modalDescription('Marca el pago como no recibido. Contacta con el cliente para resolverlo.')
+                ->modalDescription('Marque le paiement comme non reçu. Contactez le client pour régulariser la situation.')
                 ->action(function () {
                     $this->record->payments()->latest()->first()?->update([
                         'status' => PaymentStatus::Failed,
@@ -59,7 +59,7 @@ class EditOrder extends EditRecord
                     ]);
                     $this->record->update(['payment_status' => PaymentStatus::Failed]);
                     $this->refreshFormData(['payment_status']);
-                    Notification::make()->title('Pago rechazado')->warning()->send();
+                    Notification::make()->title('Paiement refusé')->warning()->send();
                 }),
             DeleteAction::make(),
             ForceDeleteAction::make(),

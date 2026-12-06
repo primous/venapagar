@@ -21,13 +21,13 @@ class FaqResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedQuestionMarkCircle;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Contenido y Atención';
+    protected static string|UnitEnum|null $navigationGroup = 'Contenu et Support';
 
-    protected static ?string $navigationLabel = 'Preguntas frecuentes';
+    protected static ?string $navigationLabel = 'Questions fréquentes';
 
-    protected static ?string $modelLabel = 'Pregunta frecuente';
+    protected static ?string $modelLabel = 'Question fréquente';
 
-    protected static ?string $pluralModelLabel = 'Preguntas frecuentes';
+    protected static ?string $pluralModelLabel = 'Questions fréquentes';
 
     public static function form(Schema $schema): Schema
     {

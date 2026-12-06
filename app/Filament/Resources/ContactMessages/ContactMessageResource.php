@@ -21,13 +21,13 @@ class ContactMessageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedEnvelope;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Contenido y Atención';
+    protected static string|UnitEnum|null $navigationGroup = 'Contenu et Support';
 
-    protected static ?string $navigationLabel = 'Mensajes';
+    protected static ?string $navigationLabel = 'Messages';
 
-    protected static ?string $modelLabel = 'Mensaje';
+    protected static ?string $modelLabel = 'Message';
 
-    protected static ?string $pluralModelLabel = 'Mensajes';
+    protected static ?string $pluralModelLabel = 'Messages';
 
     public static function form(Schema $schema): Schema
     {

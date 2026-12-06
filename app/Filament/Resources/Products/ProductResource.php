@@ -23,13 +23,13 @@ class ProductResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCube;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Catálogo';
+    protected static string|UnitEnum|null $navigationGroup = 'Catalogue';
 
-    protected static ?string $navigationLabel = 'Productos';
+    protected static ?string $navigationLabel = 'Produits';
 
-    protected static ?string $modelLabel = 'Producto';
+    protected static ?string $modelLabel = 'Produit';
 
-    protected static ?string $pluralModelLabel = 'Productos';
+    protected static ?string $pluralModelLabel = 'Produits';
 
     public static function form(Schema $schema): Schema
     {
