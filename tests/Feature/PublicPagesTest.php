@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\Universe;
 use App\Models\Product;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\RealWoodCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -101,5 +102,21 @@ class PublicPagesTest extends TestCase
             'author_name' => 'Lucía Prueba',
             'rating' => 5,
         ]);
+    }
+
+    public function test_real_wood_catalog_seeder_replaces_demo_wood_products_with_discounted_real_items(): void
+    {
+        $this->seed(RealWoodCatalogSeeder::class);
+
+        $this->assertSame(1, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
+
+        $product = Product::query()->where('slug', 'lena-de-encina-a-granel-paletizada')->with('options', 'images')->firstOrFail();
+        $this->assertSame(215.99, (float) $product->base_price);
+        $this->assertSame(2, $product->options->count());
+        $this->assertSame(5, $product->images->count());
+
+        $this->get('/')->assertOk()->assertSee('Leña de encina a granel paletizada');
+        $this->get('/p/'.$product->slug)->assertOk()->assertSee('215,99 €')->assertSee('Certificado PEFC');
     }
 }

@@ -8,6 +8,7 @@ use App\Models\Faq;
 use App\Models\PackRule;
 use App\Models\Product;
 use App\Models\PromoCode;
+use App\Support\MediaPath;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -22,7 +23,7 @@ class HomeController extends Controller
             ->map(fn (Category $cat) => [
                 'name' => $cat->name,
                 'href' => url('/c/'.$cat->slug),
-                'image' => $cat->image,
+                'image' => MediaPath::resolve($cat->image),
                 'icon' => $cat->icon ?? 'flame',
                 'count' => $cat->products_count,
             ])->all();
@@ -148,7 +149,7 @@ class HomeController extends Controller
             ->map(fn (Category $cat) => [
                 'name' => $cat->name,
                 'href' => url('/ps5/c/'.$cat->slug),
-                'image' => $cat->image,
+                'image' => MediaPath::resolve($cat->image),
                 'icon' => $cat->icon ?? 'gamepad',
                 'count' => $cat->products_count,
             ])->all();
@@ -251,7 +252,7 @@ class HomeController extends Controller
             'price' => $p->effectiveFromPrice(),
             'compare_at_price' => $p->compare_at_price ? (float) $p->compare_at_price : null,
             'is_from_price' => $p->options->count() > 1 || str_contains(strtolower($p->short_description ?? ''), 'desde'),
-            'image' => $primaryImg?->path,
+            'image' => MediaPath::resolve($primaryImg?->path),
             'badge' => $p->badge?->name,
             'badge_variant' => $p->badge?->variant ?? 'default',
             'spec' => $p->cost_per_kwh ? number_format((float) $p->cost_per_kwh, 3, ',', '.').' €/kWh' : null,

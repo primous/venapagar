@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Faq;
 use App\Models\Product;
 use App\Models\ProductReview;
+use App\Support\MediaPath;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -53,7 +54,7 @@ class CatalogController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        $primaryImage = ($product->images->firstWhere('is_primary', true) ?? $product->images->first())?->path;
+        $primaryImage = MediaPath::resolve(($product->images->firstWhere('is_primary', true) ?? $product->images->first())?->path);
 
         $reviews = $product->reviews;
         $reviewsCount = $reviews->count();
@@ -111,7 +112,7 @@ class CatalogController extends Controller
                     'href' => $p->publicUrl(),
                     'price' => $p->effectiveFromPrice(),
                     'is_from_price' => $p->options->count() > 1,
-                    'image' => $img?->path,
+                    'image' => MediaPath::resolve($img?->path),
                     'badge' => $p->badge?->name,
                     'spec' => $p->cost_per_kwh ? number_format((float) $p->cost_per_kwh, 3, ',', '.').' €/kWh' : null,
                     'icon' => $universe === Universe::Ps5 ? 'gamepad' : 'flame',
@@ -144,7 +145,7 @@ class CatalogController extends Controller
                 'current' => $p->is($product),
                 'name' => $p->name,
                 'href' => $p->publicUrl(),
-                'image' => ($p->images->firstWhere('is_primary', true) ?? $p->images->first())?->path,
+                'image' => MediaPath::resolve(($p->images->firstWhere('is_primary', true) ?? $p->images->first())?->path),
                 'price' => $p->effectiveFromPrice(),
                 'from' => $p->options->count() > 1,
                 'price_per_kg' => $p->price_per_kg ? (float) $p->price_per_kg : null,
@@ -235,7 +236,7 @@ class CatalogController extends Controller
                 'price' => $p->effectiveFromPrice(),
                 'compare_at_price' => $p->compare_at_price ? (float) $p->compare_at_price : null,
                 'is_from_price' => $p->options->count() > 1,
-                'image' => $primaryImg?->path,
+                'image' => MediaPath::resolve($primaryImg?->path),
                 'badge' => $p->badge?->name,
                 'spec' => $p->cost_per_kwh ? number_format((float) $p->cost_per_kwh, 3, ',', '.').' €/kWh' : null,
                 'icon' => $universe === Universe::Ps5 ? 'gamepad' : 'flame',
@@ -254,7 +255,7 @@ class CatalogController extends Controller
                 'name' => $cat->name,
                 'slug' => $cat->slug,
                 'count' => $cat->products_count,
-                'image' => $cat->image,
+                'image' => MediaPath::resolve($cat->image),
                 'href' => $universe === Universe::Ps5 ? url('/ps5/c/'.$cat->slug) : url('/c/'.$cat->slug),
                 'active' => $cat->id === $categoryId,
             ])->all();

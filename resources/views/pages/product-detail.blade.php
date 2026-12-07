@@ -14,7 +14,7 @@
     $isPs5 = $universe === 'ps5';
     $home = $isPs5 ? url('/ps5') : url('/');
     $c = \App\Support\ProductPageContent::for($product);
-    $img = fn ($p) => $p && file_exists(public_path($p)) ? $p : $primaryImage;
+    $img = fn ($p) => ($resolved = \App\Support\MediaPath::resolve($p)) && file_exists(public_path($resolved)) ? $resolved : $primaryImage;
     $faqItems = collect($faqs ?? [])->concat($c['faq_extra'])->values();
     $descLower = mb_strtolower((string) $product->name.' '.(string) $product->description.' '.(string) $product->short_description);
     $hasPefc = str_contains($descLower, 'pefc');
@@ -27,6 +27,7 @@
         ->merge($product->images->pluck('path'))
         ->merge(collect($c['cards'] ?? [])->pluck(0))
         ->merge(collect($c['uses'] ?? [])->pluck(0))
+        ->map(fn ($p) => \App\Support\MediaPath::resolve($p))
         ->filter(fn ($p) => $p && file_exists(public_path($p)))
         ->unique()
         ->take(5)

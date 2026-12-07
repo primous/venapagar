@@ -5,13 +5,14 @@
 @php
     $p = $product;
     $stock = $p['stock_status'] ?? 'in_stock';
+    $cardImage = \App\Support\MediaPath::resolve($p['image'] ?? null);
 @endphp
 
 {{-- Single-layer product card: 12px card, 8px image, no badges or decorative icons. --}}
 <article class="group relative flex flex-col h-full rounded-xl border border-line/50 bg-bg p-3 transition-colors duration-200 hover:border-ink/40">
     <div class="aspect-[4/3] rounded-lg overflow-hidden bg-surface">
-        @if (! empty($p['image']))
-            <img src="{{ asset($p['image']) }}" alt="{{ $p['title'] }}" width="400" height="300" loading="lazy" class="w-full h-full object-cover">
+        @if (! empty($cardImage))
+            <img src="{{ asset($cardImage) }}" alt="{{ $p['title'] }}" width="400" height="300" loading="lazy" class="w-full h-full object-cover">
         @endif
     </div>
 
