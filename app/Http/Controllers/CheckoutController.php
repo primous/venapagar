@@ -96,11 +96,25 @@ class CheckoutController extends Controller
     public function confirmation(string $order): View
     {
         $record = Order::query()
-            ->with(['items', 'invoice'])
+            ->with(['items', 'invoice', 'deliverySlot'])
             ->where('order_number', $order)
             ->firstOrFail();
 
+        $record->trackingUrl();
+
         return view('pages.order-confirmation', [
+            'order' => $record,
+        ]);
+    }
+
+    public function track(string $token): View
+    {
+        $record = Order::query()
+            ->with(['items', 'invoice', 'deliverySlot', 'payments'])
+            ->where('tracking_token', $token)
+            ->firstOrFail();
+
+        return view('pages.order-tracking', [
             'order' => $record,
         ]);
     }

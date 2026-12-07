@@ -24,12 +24,14 @@ use App\Models\StoveAdviceRequest;
 use App\Models\User;
 use App\Models\WinterPlan;
 use App\Observers\CategoryObserver;
+use App\Observers\OrderObserver;
 use App\Observers\SettingObserver;
 use App\Policies\AdminOnlyPolicy;
 use App\Policies\CatalogPolicy;
 use App\Policies\ContentPolicy;
 use App\Policies\InvoicePolicy;
 use App\Policies\OrderPolicy;
+use App\Support\CurrentUniverse;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -52,6 +54,7 @@ class AppServiceProvider extends ServiceProvider
         Model::shouldBeStrict(! app()->isProduction());
 
         Category::observe(CategoryObserver::class);
+        Order::observe(OrderObserver::class);
         Setting::observe(SettingObserver::class);
 
         Gate::policy(Category::class, CatalogPolicy::class);
@@ -87,7 +90,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         View::composer('components.layout.app', function ($view): void {
-            $universe = \App\Support\CurrentUniverse::get();
+            $universe = CurrentUniverse::get();
 
             $navCategories = [];
             if (Schema::hasTable('categories')) {

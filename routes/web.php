@@ -40,6 +40,7 @@ Route::post('/checkout', [CheckoutController::class, 'store'])
     ->middleware('throttle:checkout')
     ->name('checkout.store');
 Route::get('/pedido/{order}/confirmacion', [CheckoutController::class, 'confirmation'])->name('orders.confirmation');
+Route::get('/seguimiento/{token}', [CheckoutController::class, 'track'])->name('orders.track');
 Route::get('/admin-comprobantes/{payment}', [PaymentProofController::class, 'show'])
     ->middleware('auth')
     ->name('admin.payment-proof');

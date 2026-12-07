@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Enums\Universe;
 use App\Enums\UserRole;
 use App\Mail\OrderConfirmedMail;
+use App\Mail\OrderStatusUpdatedMail;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\ShippingZone;
@@ -94,7 +96,15 @@ class ManualPaymentCheckoutTest extends TestCase
         $order = Order::query()->with('payments')->where('order_number', $reference)->firstOrFail();
         $payment = $order->payments->first();
 
-        Mail::assertSent(OrderConfirmedMail::class, fn ($mail) => $mail->hasTo('ana@example.es'));
+        Mail::assertSent(OrderConfirmedMail::class, function (OrderConfirmedMail $mail) use ($order): bool {
+            $mail->assertSeeInHtml($order->trackingUrl());
+            $mail->assertSeeInText($order->trackingUrl());
+            $mail->assertSeeInHtml('totalmente gratuita');
+            $mail->assertSeeInHtml('llamada del repartidor');
+
+            return $mail->hasTo('ana@example.es');
+        });
+        $this->assertNotEmpty($order->tracking_token);
         $this->assertEquals($expected, (float) $order->total, 'Admin code and automatic code stack; delivery is free.');
         $this->assertEquals(0.0, (float) $order->shipping_cost);
         $this->assertSame(PaymentStatus::Review, $order->payment_status);
@@ -107,12 +117,29 @@ class ManualPaymentCheckoutTest extends TestCase
 
         $this->get(route('orders.confirmation', ['order' => $reference]))
             ->assertOk()
-            ->assertSee('Estamos verificando tu transferencia');
+            ->assertSee('Estamos verificando tu transferencia')
+            ->assertSee('totalmente gratuita')
+            ->assertSee('llamada del repartidor')
+            ->assertSee($order->trackingUrl());
+
+        // Guest can open live tracking link without account and see status updates in real time.
+        $this->get($order->trackingUrl())
+            ->assertOk()
+            ->assertSee($order->order_number)
+            ->assertSee('Pendiente');
+
+        $order->update(['status' => OrderStatus::Shipped]);
+
+        Mail::assertSent(OrderStatusUpdatedMail::class, fn (OrderStatusUpdatedMail $mail) => $mail->hasTo('ana@example.es'));
+
+        $this->get($order->trackingUrl())
+            ->assertOk()
+            ->assertSee('En reparto');
 
         // Staff can open the proof, see it in the order screen and manage bank details.
         $admin = User::factory()->create(['role' => UserRole::Admin]);
         $this->actingAs($admin)->get(route('admin.payment-proof', $payment))->assertOk();
-        $this->actingAs($admin)->get('/admin/orders/'.$order->id.'/edit')->assertOk()->assertSee('Paiement par virement')->assertSee('Valider le paiement');
+        $this->actingAs($admin)->get('/admin/orders/'.$order->id.'/edit')->assertOk()->assertSee('Paiement par virement')->assertSee('Valider le paiement')->assertSee('Suivi client');
         $this->actingAs($admin)->get('/admin/datos-bancarios')->assertOk()->assertSee('Coordonnées bancaires');
     }
 

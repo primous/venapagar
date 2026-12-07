@@ -23,6 +23,11 @@ class EditOrder extends EditRecord
             && in_array($this->record->payment_status, [PaymentStatus::Pending, PaymentStatus::Review], true);
 
         return [
+            Action::make('customer_tracking')
+                ->label('Suivi client')
+                ->color('gray')
+                ->icon('heroicon-o-truck')
+                ->url(fn (): string => $this->record->trackingUrl(), shouldOpenInNewTab: true),
             Action::make('approve_payment')
                 ->label('Valider le paiement')
                 ->color('success')

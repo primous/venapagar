@@ -11,9 +11,9 @@ enum OrderStatus: string
     case Delivered = 'delivered';
     case Cancelled = 'cancelled';
 
-    public function label(): string
+    public function label(?string $locale = null): string
     {
-        if (app()->isLocale('fr')) {
+        if (($locale ?? app()->getLocale()) === 'fr') {
             return match ($this) {
                 self::Pending => 'En attente',
                 self::Paid => 'Payé',

@@ -3,6 +3,7 @@
     $payment = $order->payments->first();
     $inReview = $order->payment_status === \App\Enums\PaymentStatus::Review;
     $bank = \App\Support\BankDetails::get();
+    $trackingUrl = $order->trackingUrl();
 @endphp
 <!DOCTYPE html>
 <html lang="es">
@@ -23,8 +24,16 @@
                 </tr>
                 <tr>
                     <td style="padding:28px;">
-                        <p style="margin:0;font-size:22px;font-weight:800;">¡Gracias, {{ $order->customer_name }}!</p>
-                        <p style="margin:8px 0 0;font-size:15px;line-height:1.5;color:#3a3330;">Hemos recibido tu pedido <strong>{{ $order->order_number }}</strong>.</p>
+                        <p style="margin:0;font-size:22px;font-weight:800;">¡Gracias por tu pedido, {{ $order->customer_name }}!</p>
+                        <p style="margin:10px 0 0;font-size:15px;line-height:1.6;color:#3a3330;">
+                            Hemos recibido tu pedido <strong>{{ $order->order_number }}</strong>. Como ya sabes, la entrega es <strong>totalmente gratuita</strong> y ya disponemos de todos los datos necesarios para realizar el envío; recibirás la llamada del repartidor en cuanto esté listo.
+                        </p>
+
+                        <p style="margin:18px 0 0;padding:14px 16px;background:#fff7f2;border:1px solid #f0d4c2;border-radius:8px;font-size:14px;line-height:1.55;">
+                            <strong>Sigue tu pedido en cualquier momento (sin cuenta):</strong><br>
+                            Cada actualización que realice nuestro equipo (pendiente, pago validado, en preparación, en reparto o entregado) aparecerá al instante en este enlace:<br>
+                            <a href="{{ $trackingUrl }}" style="color:#c24903;font-weight:700;word-break:break-all;">{{ $trackingUrl }}</a>
+                        </p>
 
                         @if ($inReview)
                             <p style="margin:18px 0 0;padding:14px 16px;background:#f7f7f7;border-radius:8px;font-size:14px;line-height:1.5;">
@@ -82,7 +91,10 @@
                         </ol>
 
                         <p style="margin:28px 0 0;">
-                            <a href="{{ route('orders.confirmation', ['order' => $order->order_number]) }}" style="display:inline-block;background:#c24903;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 20px;border-radius:8px;">Ver mi pedido</a>
+                            <a href="{{ $trackingUrl }}" style="display:inline-block;background:#c24903;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 20px;border-radius:8px;">Seguir mi pedido en vivo</a>
+                            @if ($order->invoice)
+                                <a href="{{ url('/facturas/' . $order->invoice->uuid . '/pdf') }}" style="display:inline-block;margin-left:8px;background:#120c09;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:8px;">Descargar factura PDF</a>
+                            @endif
                         </p>
                     </td>
                 </tr>

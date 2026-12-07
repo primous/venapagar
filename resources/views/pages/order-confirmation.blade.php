@@ -3,6 +3,7 @@
     $inReview = $order->payment_status === \App\Enums\PaymentStatus::Review;
     $isPaid = $order->payment_status === \App\Enums\PaymentStatus::Paid;
     $firstName = \Illuminate\Support\Str::of($order->customer_name)->before(' ');
+    $trackingUrl = $order->trackingUrl();
 @endphp
 
 <x-layout.app title="Pedido recibido — VenaPagar" description="Hemos recibido tu pedido en VenaPagar.">
@@ -10,11 +11,22 @@
         <x-layout.container>
             <div class="max-w-2xl mx-auto">
                 <x-ui.icon name="check-circle" class="w-10 h-10 text-primary" />
-                <h1 class="mt-4 text-[1.75rem] sm:text-[2rem] font-extrabold leading-tight tracking-tight text-ink">¡Gracias, {{ $firstName }}! Hemos recibido tu pedido</h1>
+                <h1 class="mt-4 text-[1.75rem] sm:text-[2.125rem] font-extrabold leading-tight tracking-tight text-ink">¡Gracias por tu pedido, {{ $firstName }}!</h1>
 
-                @if ($order->customer_email)
-                    <p class="mt-2 text-sm text-muted">Te hemos enviado un correo de confirmación a <span class="font-semibold text-ink">{{ $order->customer_email }}</span>. Si no lo ves, revisa la carpeta de correo no deseado.</p>
-                @endif
+                <div class="mt-4 rounded-xl border border-primary/25 bg-surface/80 p-5 text-sm leading-relaxed text-ink space-y-2">
+                    <p>
+                        Como ya sabes, la entrega es <strong>totalmente gratuita</strong> y ya disponemos de toda la información necesaria para realizar el envío. Recibirás la llamada del repartidor en cuanto tu pedido esté listo.
+                    </p>
+                    @if ($order->customer_email)
+                        <p>
+                            Por favor, revisa ahora tu correo electrónico (<span class="font-bold text-ink">{{ $order->customer_email }}</span>): te hemos enviado tu enlace personal de seguimiento del pedido (si no lo ves, revisa la carpeta de correo no deseado).
+                        </p>
+                    @else
+                        <p>
+                            Guarda tu enlace personal de seguimiento para consultar en cualquier momento el estado de tu pedido sin necesidad de cuenta.
+                        </p>
+                    @endif
+                </div>
 
                 <div class="mt-6 rounded-xl bg-surface p-5">
                     @if ($isPaid)
@@ -50,11 +62,17 @@
                     @endforeach
                 </ol>
 
-                <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                    <x-ui.button :href="url(\App\Support\CurrentUniverse::isPs5() ? '/ps5' : '/')" variant="primary">Seguir comprando</x-ui.button>
+                <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+                    <x-ui.button :href="$trackingUrl" variant="primary" icon="truck">Seguir mi pedido</x-ui.button>
                     @if ($order->invoice)
                         <x-ui.button :href="url('/facturas/' . $order->invoice->uuid . '/pdf')" variant="secondary" icon="download">Descargar factura</x-ui.button>
                     @endif
+                    <x-ui.button :href="url(\App\Support\CurrentUniverse::isPs5() ? '/ps5' : '/')" variant="secondary">Seguir comprando</x-ui.button>
+                </div>
+
+                <div class="mt-4 rounded-lg border border-line/50 bg-bg px-4 py-3 text-xs text-muted break-all">
+                    <span class="font-bold text-ink">Enlace directo de seguimiento:</span>
+                    <a href="{{ $trackingUrl }}" class="text-primary hover:underline ml-1">{{ $trackingUrl }}</a>
                 </div>
             </div>
         </x-layout.container>

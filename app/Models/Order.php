@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Order extends Model
 {
@@ -18,6 +19,7 @@ class Order extends Model
 
     protected $fillable = [
         'order_number',
+        'tracking_token',
         'user_id',
         'customer_name',
         'customer_email',
@@ -50,6 +52,24 @@ class Order extends Model
             'vat_amount' => 'decimal:2',
             'total' => 'decimal:2',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Order $order): void {
+            if (blank($order->tracking_token)) {
+                $order->tracking_token = Str::random(40);
+            }
+        });
+    }
+
+    public function trackingUrl(): string
+    {
+        if (blank($this->tracking_token)) {
+            $this->forceFill(['tracking_token' => Str::random(40)])->saveQuietly();
+        }
+
+        return route('orders.track', ['token' => $this->tracking_token]);
     }
 
     public function user(): BelongsTo

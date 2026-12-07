@@ -10,9 +10,9 @@ enum PaymentStatus: string
     case Failed = 'failed';
     case Refunded = 'refunded';
 
-    public function label(): string
+    public function label(?string $locale = null): string
     {
-        if (app()->isLocale('fr')) {
+        if (($locale ?? app()->getLocale()) === 'fr') {
             return match ($this) {
                 self::Pending => 'En attente',
                 self::Review => 'À vérifier',
