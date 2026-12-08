@@ -108,7 +108,7 @@ class PublicPagesTest extends TestCase
     {
         $this->seed(RealWoodCatalogSeeder::class);
 
-        $this->assertSame(15, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(28, Product::query()->where('universe', Universe::Lena->value)->count());
         $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
@@ -127,6 +127,19 @@ class PublicPagesTest extends TestCase
             'lena-de-haya-seleccionada-secada-en-horno' => [82.50, 1, 6],
             'lena-mixta-bosque-autoctono-33-cm' => [48.75, 1, 6],
             'lena-de-abeto-seca-33-cm-encendido-rapido' => [111.75, 1, 6],
+            'lena-de-haya-30-cm-palet-1-7-estereos' => [181.19, 1, 6],
+            'lena-de-haya-malla-ventilada-1-65-m3' => [96.56, 1, 6],
+            'lena-de-roble-estandar-saca-90x90x90' => [51.09, 1, 6],
+            'lena-de-roble-y-haya-secada-en-horno' => [52.50, 1, 6],
+            'paquete-lena-encina-y-roble-36-cm' => [4.35, 4, 7],
+            'lena-de-roble-taco-troceado-saca-90x90x90' => [58.81, 1, 6],
+            'troncos-de-haya-o-carpe-50-cm-1-5-estereos' => [93.75, 1, 6],
+            'big-bag-lena-de-haya-astillada-pequena-35-cm' => [109.50, 1, 6],
+            'big-bag-lena-de-haya-500-kg' => [101.25, 3, 6],
+            'lena-de-haya-en-palet-1-2-m3' => [205.50, 2, 7],
+            'lena-de-haya-30-cm-big-bag-1-9-estereos' => [202.37, 1, 6],
+            'lena-de-haya-saco-12-kg' => [7.55, 4, 6],
+            'fajos-de-astillas-de-haya-6-kg' => [4.96, 1, 6],
         ];
 
         foreach ($expected as $slug => [$price, $optionsCount, $imagesCount]) {
@@ -172,6 +185,6 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertDatabaseHas('products', ['id' => $adminProduct->id, 'deleted_at' => null]);
-        $this->assertSame(16, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(29, Product::query()->where('universe', Universe::Lena->value)->count());
     }
 }
