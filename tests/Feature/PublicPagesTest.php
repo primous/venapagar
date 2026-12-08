@@ -108,7 +108,7 @@ class PublicPagesTest extends TestCase
     {
         $this->seed(RealWoodCatalogSeeder::class);
 
-        $this->assertSame(37, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(60, Product::query()->where('universe', Universe::Lena->value)->count());
         $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
@@ -149,6 +149,29 @@ class PublicPagesTest extends TestCase
             'saco-pellets-enplus-a1-15-kg-carbon-verde' => [3.75, 2, 7],
             'pellet-saco-15-kg-bajo-en-cenizas' => [4.50, 1, 6],
             'saco-15-kg-pellet-de-madera-de-haya' => [18.71, 1, 6],
+            'estufa-de-lena-panadero-suerte-8kw' => [1256.25, 1, 7],
+            'estufa-de-lena-panadero-iris-8-3kw' => [1125.75, 1, 7],
+            'estufa-de-lena-panadero-fenix-7kw' => [948.75, 1, 7],
+            'estufa-de-lena-panadero-onix-3v-7-8kw' => [696.75, 1, 7],
+            'estufa-de-lena-panadero-coral-3v-6-8kw' => [659.25, 1, 7],
+            'estufa-de-lena-panadero-tahoe-6-7kw' => [1038.75, 1, 6],
+            'estufa-de-lena-panadero-allegro-8kw' => [1316.25, 1, 6],
+            'estufa-de-lena-panadero-maja-7kw' => [1086.75, 1, 6],
+            'estufa-de-lena-panadero-zinc-8-5kw' => [1161.75, 1, 6],
+            'estufa-de-lena-panadero-osaka-8kw' => [1056.75, 1, 6],
+            'estufa-de-lena-panadero-luna-9-7kw' => [1867.50, 1, 6],
+            'estufa-de-pellets-california-8-10-kw' => [498.75, 6, 7],
+            'estufa-de-pellets-qubo-9-kw' => [524.25, 6, 7],
+            'estufa-de-pellets-alaska-10-kw' => [546.75, 3, 7],
+            'estufa-de-pellets-boston-9-kw' => [582.75, 6, 7],
+            'estufa-de-pellets-canada-12-kw' => [651.75, 6, 7],
+            'estufa-de-pellets-niagara-9-kw' => [672.75, 6, 7],
+            'estufa-de-pellets-colonna-8-kw' => [711.75, 3, 7],
+            'estufa-de-pellets-super-slim-7-kw' => [899.25, 4, 7],
+            'hidroestufa-de-pellets-siberia-15-kw' => [965.25, 3, 7],
+            'estufa-de-pellets-ecoforest-bolonia-10-kw-canalizable' => [2713.50, 2, 7],
+            'estufa-de-pellets-slim-ekallor-10-kw-canalizable' => [911.25, 2, 7],
+            'estufa-de-pellets-eider-biomasa-king-10-kw-canalizable' => [798.00, 3, 6],
         ];
 
         foreach ($expected as $slug => [$price, $optionsCount, $imagesCount]) {
@@ -194,6 +217,6 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertDatabaseHas('products', ['id' => $adminProduct->id, 'deleted_at' => null]);
-        $this->assertSame(38, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(61, Product::query()->where('universe', Universe::Lena->value)->count());
     }
 }

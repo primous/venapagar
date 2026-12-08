@@ -32,8 +32,12 @@ def load(name):
         im = im.convert('RGBA')
         bg = Image.new('RGBA', im.size, (255, 255, 255, 255))
         bg.alpha_composite(im)
-        return bg.convert('RGB')
-    return im.convert('RGB')
+        im = bg.convert('RGB')
+    im = im.convert('RGB')
+    if max(im.size) < 700:  # small supplier shots: upscale cleanly before compositing
+        f = 1100 / max(im.size)
+        im = im.resize((int(im.width * f), int(im.height * f)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 70, 2))
+    return im
 
 
 def cover(im, w, h, focus=(0.5, 0.5)):
@@ -228,7 +232,7 @@ def t_hero(p, src):
 def t_detail(p, src):
     im = warm(load(src), 1.25, 1.15, 1.04)
     fx, fy, z = p.get('zoom', (0.5, 0.5, 1.9))
-    w, h = int(im.width / z), int(im.height / z)
+    w = h = int(min(im.width, im.height) / z)
     x = max(0, min(im.width - w, int(im.width * fx - w / 2)))
     y = max(0, min(im.height - h, int(im.height * fy - h / 2)))
     crop = im.crop((x, y, x + w, y + h)).resize((S, S), Image.LANCZOS).filter(ImageFilter.UnsharpMask(3, 90, 2))
@@ -274,8 +278,12 @@ def t_measure(p, src):
     d.text((S // 2, 110), p['measure_title'], font=font(56, 800), fill=INK, anchor='mm')
     d.text((S // 2, 180), p['measure_sub'], font=font(30, 500), fill=(110, 110, 110), anchor='mm')
     # photo strip
-    strip = cover(warm(load(src)), 1060, 470, p.get('measure_focus', (0.5, 0.5)))
-    c.paste(rounded(strip, 30), (70, 240), rounded(strip, 30))
+    src_im = warm(load(src))
+    if has_white_bg(src_im):  # packshot: show the whole product, never crop it
+        paste_product(c, src_im, (120, 225, 960, 540))
+    else:
+        strip = cover(src_im, 1060, 470, p.get('measure_focus', (0.5, 0.5)))
+        c.paste(rounded(strip, 30), (70, 240), rounded(strip, 30))
     # measurement band
     y = 790
     d.rounded_rectangle((70, y, S - 70, y + 330), 30, fill=WHITE, outline=(225, 215, 200), width=3)
