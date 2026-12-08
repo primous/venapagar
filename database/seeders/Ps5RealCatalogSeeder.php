@@ -18,13 +18,53 @@ use Illuminate\Support\Facades\DB;
  */
 class Ps5RealCatalogSeeder extends Seeder
 {
-    /** Demo consoles replaced by the real catalogue (user request, 2026-12-08). */
+    /** Demo consoles and games replaced by the real catalogue (user request, 2026-12-08). */
     private const RETIRED = [
         'ps5-slim-standard-con-lector',
         'ps5-slim-digital',
         'ps5-pro',
         'playstation-portal',
         'playstation-portal-negro-medianoche',
+        // Demo games replaced by the real games below (user request, 2026-12-08).
+        'ea-sports-fc-27',
+        'call-of-duty-modern-warfare-4',
+        'castlevania-belmonts-curse',
+        'control-resonant',
+        'final-fantasy-resonance',
+        'kingdom-hearts-collection-i-iii',
+        'hellraiser-revival-day-one-edition',
+        'silent-hill-townfall',
+        'star-wars-galactic-racer',
+        'marvels-wolverine',
+        'the-blood-of-dawnwalker',
+        'gta-vi',
+        'gta-v',
+        'minecraft',
+        'red-dead-redemption-2',
+        'assassins-creed-shadows',
+        'god-of-war-laufey',
+        'tomb-raider-legacy-of-atlantis',
+        'tomb-raider-legacy-of-atlantis-deluxe-edition',
+        'forza-horizon-6',
+        'fable',
+        'until-dawn-2',
+        'metro-2039-day-one-edition',
+        'metro-2039-deluxe-edition',
+        'aot-3',
+        'aot-3-edicion-steelbook',
+        'persona-4-revival-edicion-steelbook',
+        'edge-of-memories',
+        'edge-of-memories-deluxe-edition',
+        'dragon-quest-monsters-le-royaume-de-boisfletri',
+        'rayman-legends-retold-launch-edition',
+        'hela-harmony-edition',
+        'oh-demon-fix-my-tv',
+        'carmageddon-rogue-shift',
+        'moonlighter-2-the-endless-vault',
+        'hollow-knight-silksong',
+        'hollow-knight',
+        'marvel-maximum-collection',
+        'fallen-city-brawl',
     ];
 
     public function run(): void

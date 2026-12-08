@@ -88,7 +88,7 @@ class Ps5CatalogSeeder extends Seeder
                 ? "Puesto #{$rank} en el Top 10 de ventas PS5 en España."
                 : ($isUbisoft ? 'Aventura de acción oficial de Ubisoft para PlayStation 5.' : 'Éxito imprescindible del catálogo PS5 en España.');
 
-            $product = Product::query()->updateOrCreate(
+            $product = Product::withTrashed()->updateOrCreate(
                 ['slug' => Str::slug($name)],
                 [
                     'universe' => Universe::Ps5,
