@@ -73,7 +73,7 @@ class PublicPagesTest extends TestCase
     public function test_seeded_product_counts_match_brief(): void
     {
         $this->assertSame(110, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(56, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(62, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $this->get('/buscar?q=PEFC')->assertOk()->assertSee('Leña de Encina');
         $this->get('/ps5/buscar?q=Ubisoft')->assertOk()->assertSee('Shadows');
@@ -93,6 +93,23 @@ class PublicPagesTest extends TestCase
         $this->get('/ps5/p/consola-playstation-5-pro-2-tb')->assertOk()->assertSee('se venden por separado');
         $this->get('/ps5/p/playstation-portal-reproductor-remoto-negro-medianoche')->assertOk()->assertSee('PlayStation Portal reproductor remoto (negro medianoche)');
         $this->get('/ps5/c/consolas')->assertOk()->assertSee('PlayStation Portal reproductor remoto (blanco)')->assertDontSee('PS5 Slim Standard');
+
+        // Batch 10: xtralife PS5 Pro packs and Fnac PS5 Slim (supplier price -25 %, 9 photos each).
+        foreach ([
+            'pack-ps5-pro-2-tb-final-fantasy-xvi-auriculares-victrix-gambit' => ['652.49', '869.99'],
+            'pack-ps5-pro-2-tb-elden-ring-shadow-of-the-erdtree' => ['637.49', '849.99'],
+            'pack-ps5-pro-2-tb-dragon-ball-sparking-zero' => ['637.49', '849.99'],
+            'pack-ps5-pro-2-tb-auriculares-victrix-gambit' => ['637.49', '849.99'],
+            'consola-ps5-slim-1-tb-lector-chassis-e' => ['487.49', '649.99'],
+            'consola-ps5-slim-1-tb-lector-chassis-d' => ['412.49', '549.99'],
+        ] as $slug => [$price, $compare]) {
+            $item = Product::query()->where('slug', $slug)->firstOrFail();
+            $this->assertSame($price, (string) $item->base_price, $slug);
+            $this->assertSame($compare, (string) $item->compare_at_price, $slug);
+            $this->assertSame(9, $item->images()->count(), $slug);
+            $this->get('/ps5/p/'.$slug)->assertOk()->assertSee($item->name);
+        }
+        $this->get('/ps5/p/pack-ps5-pro-2-tb-elden-ring-shadow-of-the-erdtree')->assertSee('se vende por separado');
     }
 
     public function test_product_detail_displays_stars_and_customer_reviews_and_accepts_submission(): void
@@ -125,7 +142,7 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertSame(100, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(56, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(62, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
             'lena-de-encina-a-granel-paletizada' => [215.99, 2, 8],
