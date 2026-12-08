@@ -108,7 +108,7 @@ class PublicPagesTest extends TestCase
     {
         $this->seed(RealWoodCatalogSeeder::class);
 
-        $this->assertSame(5, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(15, Product::query()->where('universe', Universe::Lena->value)->count());
         $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
@@ -117,17 +117,39 @@ class PublicPagesTest extends TestCase
             'lena-de-almendro' => [30.00, 4, 6],
             'palet-lena-de-olivo-2-metros-cubicos' => [266.25, 1, 6],
             'big-bags-lena-de-roble' => [101.25, 3, 7],
+            'mezcla-madera-dura-25-cm-palet-3-3-estereos' => [138.94, 1, 6],
+            'mezcla-madera-dura-33-cm-palet-2-9-estereos' => [135.00, 1, 6],
+            'mezcla-madera-dura-40-cm-palet-2-7-estereos' => [131.25, 1, 6],
+            'mezcla-madera-dura-50-cm-palet-2-5-estereos' => [112.50, 1, 6],
+            'mezcla-madera-dura-1-m-palet-2-estereos' => [81.75, 1, 6],
+            'lena-de-haya-palet-caja-carton-300-600-litros' => [123.68, 2, 8],
+            'lena-de-abedul-secada-en-horno' => [120.00, 5, 6],
+            'lena-de-haya-seleccionada-secada-en-horno' => [82.50, 1, 6],
+            'lena-mixta-bosque-autoctono-33-cm' => [48.75, 1, 6],
+            'lena-de-abeto-seca-33-cm-encendido-rapido' => [111.75, 1, 6],
         ];
 
         foreach ($expected as $slug => [$price, $optionsCount, $imagesCount]) {
             $product = Product::query()->where('slug', $slug)->with('options', 'images')->firstOrFail();
             $this->assertSame($price, (float) $product->base_price);
+            // Every article is listed at the supplier's current price minus 25 %.
+            $this->assertEqualsWithDelta(round((float) $product->compare_at_price * 0.75, 2), $price, 0.01);
             $this->assertSame($optionsCount, $product->options->count());
             $this->assertGreaterThanOrEqual(5, $imagesCount);
             $this->assertSame($imagesCount, $product->images->count());
+            foreach ($product->images as $image) {
+                $this->assertFileExists(public_path($image->path));
+            }
 
-            $this->get('/p/'.$slug)->assertOk()->assertSee('Certificado PEFC');
+            $this->get('/p/'.$slug)->assertOk()->assertSee($product->name);
         }
+
+        $this->get('/p/lena-de-encina-a-granel-paletizada')->assertSee('Certificado PEFC');
+
+        // New articles carry no reviews: no invented score is displayed.
+        $this->get('/p/lena-de-abeto-seca-33-cm-encendido-rapido')
+            ->assertSee('Sin opiniones todavía')
+            ->assertDontSee('opiniones verificadas');
 
         $this->get('/')->assertOk()->assertSee('Leña de encina a granel paletizada')->assertSee('Leña de haya a granel');
     }
@@ -149,6 +171,6 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertDatabaseHas('products', ['id' => $adminProduct->id, 'deleted_at' => null]);
-        $this->assertSame(6, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(16, Product::query()->where('universe', Universe::Lena->value)->count());
     }
 }

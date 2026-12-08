@@ -58,13 +58,14 @@ class CatalogController extends Controller
 
         $reviews = $product->reviews;
         $reviewsCount = $reviews->count();
-        $averageRating = $reviewsCount > 0 ? round((float) $reviews->avg('rating'), 1) : 4.8;
+        // No invented score or breakdown when a product has no approved reviews yet.
+        $averageRating = $reviewsCount > 0 ? round((float) $reviews->avg('rating'), 1) : 0.0;
         $breakdown = [];
         foreach ([5, 4, 3, 2, 1] as $star) {
             $starCount = $reviews->where('rating', $star)->count();
             $breakdown[$star] = [
                 'count' => $starCount,
-                'percent' => $reviewsCount > 0 ? (int) round(($starCount / $reviewsCount) * 100) : ($star === 5 ? 85 : ($star === 4 ? 15 : 0)),
+                'percent' => $reviewsCount > 0 ? (int) round(($starCount / $reviewsCount) * 100) : 0,
             ];
         }
 

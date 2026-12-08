@@ -19,8 +19,9 @@
     $descLower = mb_strtolower((string) $product->name.' '.(string) $product->description.' '.(string) $product->short_description);
     $hasPefc = str_contains($descLower, 'pefc');
     $hasUbisoft = str_contains($descLower, 'assassin') || str_contains($descLower, 'ubisoft');
-    $avgScore = $reviewSummary['average'] ?? 4.8;
     $totalReviews = (int) ($reviewSummary['count'] ?? $reviews->count());
+    // No invented rating: a product without approved reviews shows no score.
+    $avgScore = $totalReviews > 0 ? (float) ($reviewSummary['average'] ?? $reviews->avg('rating')) : 0.0;
     $breakdown = $reviewSummary['breakdown'] ?? [];
 
     $galleryPaths = collect([$primaryImage])
@@ -101,6 +102,7 @@
                 <div>
                     {{-- Stars & social proof summary --}}
                     <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                        @if ($totalReviews > 0)
                         <a href="#opiniones" class="inline-flex items-center gap-2 group">
                             <span class="inline-flex items-center gap-0.5 text-primary" aria-label="Valoración {{ $eur($avgScore, 1) }} sobre 5">
                                 @for ($s = 1; $s <= 5; $s++)
@@ -108,8 +110,11 @@
                                 @endfor
                             </span>
                             <span class="text-xs font-extrabold text-ink tabular-nums">{{ $eur($avgScore, 1) }}/5</span>
-                            <span class="text-xs text-muted group-hover:text-primary underline-offset-2 group-hover:underline">({{ max(1, $totalReviews) }} opiniones verificadas)</span>
+                            <span class="text-xs text-muted group-hover:text-primary underline-offset-2 group-hover:underline">({{ $totalReviews }} {{ $totalReviews === 1 ? 'opinión verificada' : 'opiniones verificadas' }})</span>
                         </a>
+                        @else
+                        <a href="#opiniones" class="text-xs text-muted hover:text-primary underline-offset-2 hover:underline">Sin opiniones todavía · Sé el primero en opinar</a>
+                        @endif
                         @if ($hasPefc)
                             <span class="inline-flex items-center gap-1.5 rounded-full border border-line/60 bg-surface px-2.5 py-0.5 text-[11px] font-bold text-ink">
                                 <img src="{{ asset('images/brands/pefc.svg') }}" alt="PEFC" class="h-3.5 w-auto"> Certificado PEFC
@@ -584,7 +589,7 @@
                 <div class="mt-8 grid md:grid-cols-[auto_1fr_auto] gap-6 md:gap-10 items-center rounded-2xl border border-line/50 bg-surface/50 p-6">
                     <div class="text-center md:text-left">
                         <div class="flex items-baseline justify-center md:justify-start gap-2">
-                            <span class="text-[2.5rem] font-extrabold leading-none text-ink tabular-nums">{{ $eur($avgScore, 1) }}</span>
+                            <span class="text-[2.5rem] font-extrabold leading-none text-ink tabular-nums">{{ $totalReviews > 0 ? $eur($avgScore, 1) : '–' }}</span>
                             <span class="text-sm font-semibold text-muted">/ 5</span>
                         </div>
                         <div class="mt-2 inline-flex items-center gap-0.5 text-primary" aria-label="{{ $eur($avgScore, 1) }} sobre 5 estrellas">
@@ -592,7 +597,7 @@
                                 <x-ui.icon name="{{ $s <= round($avgScore) ? 'star-filled' : 'star' }}" class="w-4 h-4" />
                             @endfor
                         </div>
-                        <p class="mt-1.5 text-xs text-muted">Basado en {{ max(1, $totalReviews) }} opiniones</p>
+                        <p class="mt-1.5 text-xs text-muted">{{ $totalReviews > 0 ? 'Basado en '.$totalReviews.' '.($totalReviews === 1 ? 'opinión' : 'opiniones') : 'Aún no hay opiniones' }}</p>
                     </div>
 
                     <div class="space-y-1.5">
