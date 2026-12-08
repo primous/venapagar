@@ -31,7 +31,7 @@
         ->map(fn ($p) => \App\Support\MediaPath::resolve($p))
         ->filter(fn ($p) => $p && file_exists(public_path($p)))
         ->unique()
-        ->take(5)
+        ->take(max(5, $product->images->count()))
         ->values();
 @endphp
 
