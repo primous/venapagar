@@ -73,7 +73,7 @@ class PublicPagesTest extends TestCase
     public function test_seeded_product_counts_match_brief(): void
     {
         $this->assertSame(110, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(44, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(30, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $this->get('/buscar?q=PEFC')->assertOk()->assertSee('Leña de Encina');
         $this->get('/ps5/buscar?q=Lobezno')->assertOk()->assertSee('Marvel: Lobezno PS5');
@@ -154,6 +154,14 @@ class PublicPagesTest extends TestCase
             $this->get('/ps5/p/'.$slug)->assertOk();
         }
 
+        // Demo accessories are retired (soft delete, reviews kept).
+        $demoAcc = Product::withTrashed()->where('slug', 'casco-playstation-vr2')->firstOrFail();
+        $this->assertTrue($demoAcc->trashed());
+        $this->assertGreaterThan(0, \App\Models\ProductReview::query()->where('product_id', $demoAcc->id)->count());
+        $this->get('/ps5/p/casco-playstation-vr2')->assertNotFound();
+        $this->assertSame(12, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'accesorios-ps5'))->count());
+        $this->get('/ps5')->assertDontSee('q=SSD', false)->assertDontSee('5 mandos oficiales');
+
         // Demo games are retired too (soft delete, reviews kept).
         $demoGame = Product::withTrashed()->where('slug', 'marvels-wolverine')->firstOrFail();
         $this->assertTrue($demoGame->trashed());
@@ -197,7 +205,7 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertSame(100, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(44, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(30, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
             'lena-de-encina-a-granel-paletizada' => [215.99, 2, 8],

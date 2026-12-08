@@ -65,6 +65,21 @@ class Ps5RealCatalogSeeder extends Seeder
         'hollow-knight',
         'marvel-maximum-collection',
         'fallen-city-brawl',
+        // Demo accessories replaced by the real accessories below (user request, 2026-12-08).
+        'mando-dualsense-blanco',
+        'mando-dualsense-midnight-black',
+        'mando-dualsense-galactic-purple',
+        'mando-dualsense-cosmic-red',
+        'mando-dualsense-edge',
+        'lector-de-discos-para-ps5-slim-digital',
+        'estacion-de-carga-dualsense',
+        'casco-playstation-vr2',
+        'ssd-western-digital-sn850p-1-tb-oficial-ps5',
+        'soporte-vertical-ps5',
+        'auriculares-logitech-g-astro-a30',
+        'mando-dualsense-grey-camo',
+        'mando-dualsense-nova-pink',
+        'mando-dualsense-edicion-limitada-gran-turismo',
     ];
 
     public function run(): void
