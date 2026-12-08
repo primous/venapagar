@@ -322,18 +322,25 @@ class RealWoodCatalogSeeder extends Seeder
         DB::transaction(function () use ($categories, $realProducts): void {
             $keepSlugs = array_column($realProducts, 'slug');
 
-            $oldLenaIds = Product::withTrashed()
-                ->where('universe', Universe::Lena->value)
-                ->whereNotIn('slug', $keepSlugs)
-                ->pluck('id');
+            // Demo wood products are removed only on the very first install of the real
+            // catalog. Once real products exist (as on production), this seeder is purely
+            // additive: articles created in /admin are never deleted.
+            $firstInstall = ! Product::withTrashed()->whereIn('slug', $keepSlugs)->exists();
 
-            if ($oldLenaIds->isNotEmpty()) {
-                WinterPlan::query()->whereIn('product_id', $oldLenaIds)->update(['product_id' => null]);
+            if ($firstInstall) {
+                $oldLenaIds = Product::withTrashed()
+                    ->where('universe', Universe::Lena->value)
+                    ->whereNotIn('slug', $keepSlugs)
+                    ->pluck('id');
 
-                Product::withTrashed()
-                    ->whereIn('id', $oldLenaIds)
-                    ->get()
-                    ->each(fn (Product $p) => $p->forceDelete());
+                if ($oldLenaIds->isNotEmpty()) {
+                    WinterPlan::query()->whereIn('product_id', $oldLenaIds)->update(['product_id' => null]);
+
+                    Product::withTrashed()
+                        ->whereIn('id', $oldLenaIds)
+                        ->get()
+                        ->each(fn (Product $p) => $p->forceDelete());
+                }
             }
 
             foreach ($realProducts as $item) {
@@ -359,11 +366,13 @@ class RealWoodCatalogSeeder extends Seeder
                     ]
                 );
 
-                $product->options()->delete();
+                // Update options in place (keyed by label) so existing orders keep their option link.
+                $product->options()->whereNotIn('label', array_column($item['options'], 'label'))->delete();
                 foreach ($item['options'] as $optIdx => $opt) {
-                    ProductOption::query()->create([
+                    ProductOption::query()->updateOrCreate([
                         'product_id' => $product->id,
                         'label' => $opt['label'],
+                    ], [
                         'weight_kg' => $opt['weight_kg'],
                         'volume_m3' => $opt['volume_m3'],
                         'length_cm' => $opt['length_cm'],

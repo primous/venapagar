@@ -131,4 +131,24 @@ class PublicPagesTest extends TestCase
 
         $this->get('/')->assertOk()->assertSee('Leña de encina a granel paletizada')->assertSee('Leña de haya a granel');
     }
+
+    public function test_rerunning_real_wood_seeder_keeps_articles_created_in_admin(): void
+    {
+        $this->seed(RealWoodCatalogSeeder::class);
+
+        $adminProduct = Product::query()->create([
+            'universe' => Universe::Lena,
+            'category_id' => Product::query()->where('universe', Universe::Lena->value)->value('category_id'),
+            'name' => 'Leña creada en admin',
+            'slug' => 'lena-creada-en-admin',
+            'base_price' => 99.00,
+            'stock' => 10,
+            'is_active' => true,
+        ]);
+
+        $this->seed(RealWoodCatalogSeeder::class);
+
+        $this->assertDatabaseHas('products', ['id' => $adminProduct->id, 'deleted_at' => null]);
+        $this->assertSame(6, Product::query()->where('universe', Universe::Lena->value)->count());
+    }
 }
