@@ -112,10 +112,10 @@ class PublicPagesTest extends TestCase
         $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
-            'lena-de-encina-a-granel-paletizada' => [215.99, 2, 5],
-            'lena-de-haya-a-granel' => [163.35, 1, 6],
-            'lena-de-almendro' => [30.00, 4, 6],
-            'palet-lena-de-olivo-2-metros-cubicos' => [266.25, 1, 6],
+            'lena-de-encina-a-granel-paletizada' => [215.99, 2, 8],
+            'lena-de-haya-a-granel' => [163.35, 1, 8],
+            'lena-de-almendro' => [30.00, 4, 8],
+            'palet-lena-de-olivo-2-metros-cubicos' => [266.25, 1, 9],
             'big-bags-lena-de-roble' => [101.25, 3, 7],
             'mezcla-madera-dura-25-cm-palet-3-3-estereos' => [138.94, 1, 6],
             'mezcla-madera-dura-33-cm-palet-2-9-estereos' => [135.00, 1, 6],
