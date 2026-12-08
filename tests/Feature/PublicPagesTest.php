@@ -108,7 +108,7 @@ class PublicPagesTest extends TestCase
     {
         $this->seed(RealWoodCatalogSeeder::class);
 
-        $this->assertSame(87, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(94, Product::query()->where('universe', Universe::Lena->value)->count());
         $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
@@ -199,6 +199,13 @@ class PublicPagesTest extends TestCase
             'briquetas-cascara-coco-weber-4-kg' => [9.74, 1, 7],
             'briquetas-coco-weber-2-kg' => [5.62, 1, 7],
             'saco-briquetas-carbon-vegetal-3-kg-encendido-rapido' => [3.97, 1, 7],
+            'cartucho-deshollinador-chimeneas-calderas' => [2.25, 1, 7],
+            'cartucho-deshollinador-160-g' => [3.11, 1, 7],
+            'leno-deshollinador-1-kg' => [4.95, 1, 7],
+            'saco-lena-de-encina-48-l' => [9.41, 1, 6],
+            'saco-lena-de-encina-ecologica-8-kg' => [6.59, 1, 6],
+            'lena-de-encina-garrotes-10-kg' => [9.71, 1, 8],
+            'lena-de-encina-y-roble-saco-14-kg' => [6.76, 3, 6],
         ];
 
         foreach ($expected as $slug => [$price, $optionsCount, $imagesCount]) {
@@ -244,6 +251,6 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertDatabaseHas('products', ['id' => $adminProduct->id, 'deleted_at' => null]);
-        $this->assertSame(88, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(95, Product::query()->where('universe', Universe::Lena->value)->count());
     }
 }
