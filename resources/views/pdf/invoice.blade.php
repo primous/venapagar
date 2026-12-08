@@ -21,7 +21,7 @@
     <div class="header">
         <div>
             <h1>VenaPagar</h1>
-            <p class="muted">España · hola@venapagar.com</p>
+            <p class="muted">Avenida de la Vega, 2, 28108 Alcobendas (Madrid) · España<br>+34 697 77 42 95 · admin@venapagar.com</p>
         </div>
         <div style="text-align: right;">
             <strong>FACTURA {{ $invoice->invoice_number }}</strong><br>

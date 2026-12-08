@@ -116,8 +116,8 @@ class LogisticsAndContentSeeder extends Seeder
         }
 
         // Settings
-        Setting::query()->updateOrCreate(['key' => 'contact_email'], ['value' => 'hola@venapagar.com', 'group' => 'contact']);
-        Setting::query()->updateOrCreate(['key' => 'contact_phone'], ['value' => '+34 900 000 000', 'group' => 'contact']);
-        Setting::query()->updateOrCreate(['key' => 'whatsapp_number'], ['value' => '34900000000', 'group' => 'contact']);
+        Setting::query()->updateOrCreate(['key' => 'contact_email'], ['value' => 'admin@venapagar.com', 'group' => 'contact']);
+        Setting::query()->updateOrCreate(['key' => 'contact_phone'], ['value' => '+34 697 77 42 95', 'group' => 'contact']);
+        Setting::query()->updateOrCreate(['key' => 'whatsapp_number'], ['value' => '34697774295', 'group' => 'contact']);
     }
 }

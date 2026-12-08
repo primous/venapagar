@@ -28,15 +28,19 @@
                 <ul class="space-y-4 text-sm text-ink">
                     <li class="flex items-start gap-3">
                         <x-ui.icon name="phone" class="w-5 h-5 text-primary mt-0.5" />
-                        <span><strong class="block">Teléfono</strong>+34 900 000 000 (Provisional)</span>
+                        <span><strong class="block">Teléfono</strong><a href="tel:+34697774295" class="hover:text-primary">+34 697 77 42 95</a></span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <x-ui.icon name="message-circle" class="w-5 h-5 text-primary mt-0.5" />
+                        <span><strong class="block">WhatsApp</strong><a href="https://wa.me/34697774295" target="_blank" rel="noopener" class="hover:text-primary">+34 697 77 42 95</a></span>
                     </li>
                     <li class="flex items-start gap-3">
                         <x-ui.icon name="mail" class="w-5 h-5 text-primary mt-0.5" />
-                        <span><strong class="block">Correo</strong>hola@venapagar.com</span>
+                        <span><strong class="block">Correo</strong><a href="mailto:admin@venapagar.com" class="hover:text-primary">admin@venapagar.com</a></span>
                     </li>
                     <li class="flex items-start gap-3">
                         <x-ui.icon name="map-pin" class="w-5 h-5 text-primary mt-0.5" />
-                        <span><strong class="block">Almacén y logística</strong>España (Dirección por confirmar)</span>
+                        <span><strong class="block">Dirección postal</strong>Avenida de la Vega, 2, 28108 Alcobendas (Madrid)</span>
                     </li>
                 </ul>
             </div>

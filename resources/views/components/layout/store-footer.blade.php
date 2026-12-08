@@ -163,7 +163,7 @@
                     <div class="flex items-center gap-3">
                         <a href="#instagram" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center justify-center transition-colors"><x-ui.icon name="instagram" class="w-[18px] h-[18px]" /></a>
                         <a href="#facebook" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center justify-center transition-colors"><x-ui.icon name="facebook" class="w-[18px] h-[18px]" /></a>
-                        <a href="#whatsapp" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center justify-center transition-colors"><x-ui.icon name="message-circle" class="w-[18px] h-[18px]" /></a>
+                        <a href="https://wa.me/34697774295" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center justify-center transition-colors"><x-ui.icon name="message-circle" class="w-[18px] h-[18px]" /></a>
                     </div>
                 </div>
 
