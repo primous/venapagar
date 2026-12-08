@@ -50,7 +50,7 @@ def add(**k):
     k.setdefault('stock', 100)
     k['price'] = p75(k['src'])
     k['price_tag'] = eur(k['price'])
-    k['ship_note'] = 'Envío gratis a domicilio · Península' if k['price'] >= 300 else 'Envío gratis desde 300 € · Península'
+    k['ship_note'] = 'Envío gratis a domicilio · Península'
     k.setdefault('short_name', k['name'])
     k.setdefault('label', k['name'])
     P.append(k)
