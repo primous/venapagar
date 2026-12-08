@@ -108,7 +108,7 @@ class PublicPagesTest extends TestCase
     {
         $this->seed(RealWoodCatalogSeeder::class);
 
-        $this->assertSame(28, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(37, Product::query()->where('universe', Universe::Lena->value)->count());
         $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
@@ -140,6 +140,15 @@ class PublicPagesTest extends TestCase
             'lena-de-haya-30-cm-big-bag-1-9-estereos' => [202.37, 1, 6],
             'lena-de-haya-saco-12-kg' => [7.55, 4, 6],
             'fajos-de-astillas-de-haya-6-kg' => [4.96, 1, 6],
+            'saco-pellets-enplus-a1-lenas-oliver-15-kg' => [6.19, 3, 6],
+            'big-bag-pellets-enplus-a1-1000-kg' => [390.00, 1, 6],
+            'palet-77-sacos-pellets-enplus-a1-mansele' => [340.73, 1, 7],
+            'palet-42-sacos-pellets-ecomind-enplus-a1' => [243.75, 1, 6],
+            'palet-70-sacos-pellets-enan-bio-enplus-a1' => [441.00, 1, 6],
+            'pellets-bioforestal-palet-medio-palet-big-bag' => [251.25, 3, 7],
+            'saco-pellets-enplus-a1-15-kg-carbon-verde' => [3.75, 2, 7],
+            'pellet-saco-15-kg-bajo-en-cenizas' => [4.50, 1, 6],
+            'saco-15-kg-pellet-de-madera-de-haya' => [18.71, 1, 6],
         ];
 
         foreach ($expected as $slug => [$price, $optionsCount, $imagesCount]) {
@@ -185,6 +194,6 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertDatabaseHas('products', ['id' => $adminProduct->id, 'deleted_at' => null]);
-        $this->assertSame(29, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(38, Product::query()->where('universe', Universe::Lena->value)->count());
     }
 }

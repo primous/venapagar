@@ -27,7 +27,13 @@ def font(size, weight=700):
 
 
 def load(name):
-    return Image.open(os.path.join(ORIG, name)).convert('RGB')
+    im = Image.open(os.path.join(ORIG, name))
+    if im.mode in ('RGBA', 'LA', 'P'):
+        im = im.convert('RGBA')
+        bg = Image.new('RGBA', im.size, (255, 255, 255, 255))
+        bg.alpha_composite(im)
+        return bg.convert('RGB')
+    return im.convert('RGB')
 
 
 def cover(im, w, h, focus=(0.5, 0.5)):
@@ -232,7 +238,7 @@ def t_detail(p, src):
         gd.line((0, S - 380 + i, S, S - 380 + i), fill=int(220 * i / 380))
     crop.paste(Image.new('RGB', (S, S), INK), (0, 0), grad)
     d = ImageDraw.Draw(crop)
-    pill(d, (70, 70), 'Detalle real de la madera', font(30, 700), INK, SECOND)
+    pill(d, (70, 70), p.get('detail_tag', 'Detalle real de la madera'), font(30, 700), INK, SECOND)
     d.text((70, S - 250), p['detail_title'], font=fit_font(d, p['detail_title'], 58, 800, S - 140), fill=WHITE)
     d.text((70, S - 165), p['detail_sub'], font=fit_font(d, p['detail_sub'], 32, 500, S - 140), fill=(235, 225, 210))
     return crop
@@ -289,7 +295,7 @@ def t_benefits(p, src):
     base = cover(warm(load(src), 1.1, 1.0, 0.9), S, S).filter(ImageFilter.GaussianBlur(14))
     base = Image.blend(base, Image.new('RGB', (S, S), INK), 0.62)
     d = ImageDraw.Draw(base)
-    d.text((S // 2, 120), '¿Por qué elegir esta leña?', font=font(54, 800), fill=WHITE, anchor='mm')
+    d.text((S // 2, 120), p.get('why', '¿Por qué elegir esta leña?'), font=font(54, 800), fill=WHITE, anchor='mm')
     d.text((S // 2, 185), p['short_name'], font=font(30, 600), fill=SECOND, anchor='mm')
     tw, th, gap = 500, 400, 40
     for i, (kind, title, text) in enumerate(p['benefits'][:4]):
