@@ -73,7 +73,7 @@ class PublicPagesTest extends TestCase
     public function test_seeded_product_counts_match_brief(): void
     {
         $this->assertSame(110, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(55, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(56, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $this->get('/buscar?q=PEFC')->assertOk()->assertSee('Leña de Encina');
         $this->get('/ps5/buscar?q=Ubisoft')->assertOk()->assertSee('Shadows');
@@ -87,6 +87,10 @@ class PublicPagesTest extends TestCase
         $this->assertSame('187.49', (string) $portal->base_price);
         $this->assertSame('249.99', (string) $portal->compare_at_price);
         $this->assertSame(10, $portal->images()->count());
+        $pro = Product::query()->where('slug', 'consola-playstation-5-pro-2-tb')->firstOrFail();
+        $this->assertSame('674.99', (string) $pro->base_price);
+        $this->assertSame(9, $pro->images()->count());
+        $this->get('/ps5/p/consola-playstation-5-pro-2-tb')->assertOk()->assertSee('se venden por separado');
         $this->get('/ps5/p/playstation-portal-reproductor-remoto-negro-medianoche')->assertOk()->assertSee('PlayStation Portal reproductor remoto (negro medianoche)');
         $this->get('/ps5/c/consolas')->assertOk()->assertSee('PlayStation Portal reproductor remoto (blanco)')->assertDontSee('PS5 Slim Standard');
     }
@@ -121,7 +125,7 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertSame(100, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(55, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(56, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
             'lena-de-encina-a-granel-paletizada' => [215.99, 2, 8],

@@ -39,6 +39,19 @@ class Ps5RealCatalogSeeder extends Seeder
 
         $products = [
             [
+                'slug' => 'consola-playstation-5-pro-2-tb',
+                'name' => 'Consola PlayStation 5 Pro 2 TB (edición digital)',
+                'short_description' => 'PS5 Pro con SSD de 2 TB, trazado de rayos avanzado y resolución mejorada con IA (PSSR) para TV 4K. Edición digital sin lector de discos, con mando DualSense.',
+                'description' => "Con la consola PlayStation 5 Pro, los creadores de juegos pueden potenciar sus títulos con trazado de rayos avanzado, una imagen supernítida en televisores 4K y partidas con altas velocidades de fotogramas*.\n\n- Superresolución espectral de PlayStation (PSSR): resolución mejorada con IA para jugar con un nivel de detalle asombroso en tu TV 4K*.\n- Rendimiento optimizado: velocidades de fotogramas más altas y estables, compatible con pantallas de 60 Hz y 120 Hz*.\n- Trazado de rayos avanzado: reflejos, sombras e iluminación global de alta calidad*.\n\nPS5 Pro es una consola totalmente digital, sin unidad de disco: los juegos se compran y descargan en PlayStation Store. Se necesita conexión a Internet y una cuenta de PlayStation. La unidad de disco y el soporte vertical se venden por separado.\n\nContenido de la caja: consola PlayStation 5 Pro (modelo CFI-7021), mando inalámbrico DualSense, SSD de 2 TB, 2 soportes de plástico para colocarla en horizontal, cable HDMI, cable de alimentación AC, manual de usuario y ASTRO's PLAYROOM preinstalado (requiere actualización del sistema).\n\nMedidas aprox.: 388 × 89 × 216 mm (alto × ancho × fondo). Peso aprox.: 3,1 kg.\n\n*Solo en determinados juegos de PS5 optimizados para PS5 Pro; las mejoras varían según el juego.",
+                'base_price' => 674.99,
+                'compare_at_price' => 899.99,
+                'weight_kg' => 3.1,
+                'stock' => 10,
+                'position' => 1,
+                'images' => 9,
+                'alt' => 'PS5 Pro 2 TB',
+            ],
+            [
                 'slug' => 'playstation-portal-reproductor-remoto-blanco',
                 'name' => 'PlayStation Portal reproductor remoto (blanco)',
                 'short_description' => 'Reproductor remoto oficial de Sony con pantalla LCD de 8" Full HD a 60 fps y controles DualSense integrados: juega a tu PS5 por Wi-Fi desde cualquier estancia de casa.',
@@ -47,7 +60,7 @@ class Ps5RealCatalogSeeder extends Seeder
                 'compare_at_price' => 249.99,
                 'weight_kg' => 0.54,
                 'stock' => 20,
-                'position' => 1,
+                'position' => 2,
                 'images' => 10,
                 'alt' => 'PlayStation Portal blanco',
             ],
@@ -60,7 +73,7 @@ class Ps5RealCatalogSeeder extends Seeder
                 'compare_at_price' => 249.99,
                 'weight_kg' => 0.54,
                 'stock' => 20,
-                'position' => 2,
+                'position' => 3,
                 'images' => 9,
                 'alt' => 'PlayStation Portal negro medianoche',
             ],
