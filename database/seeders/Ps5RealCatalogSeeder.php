@@ -30,8 +30,9 @@ class Ps5RealCatalogSeeder extends Seeder
     public function run(): void
     {
         $consolas = Category::query()->where('slug', 'consolas')->first();
+        $juegos = Category::query()->where('slug', 'juegos')->first();
 
-        if (! $consolas) {
+        if (! $consolas || ! $juegos) {
             return; // Base PS5 catalogue must be seeded first.
         }
 
@@ -159,11 +160,137 @@ class Ps5RealCatalogSeeder extends Seeder
                 'images' => 9,
                 'alt' => 'PS5 Slim 1 TB Chassis D',
             ],
+            [
+                'category' => 'juegos',
+                'slug' => 'ghost-of-yotei-ps5',
+                'name' => 'Ghost of Yōtei PS5',
+                'short_description' => 'La nueva aventura de mundo abierto de Sucker Punch Productions: acompaña a Atsu en su viaje de venganza por las tierras de Ezo en 1603. Edición estándar en disco para PS5.',
+                'description' => "Año 1603. Más allá de las fronteras de Japón, en las tierras salvajes de Ezo, una guerrera solitaria llamada Atsu emprende un viaje de venganza contra quienes destruyeron a su familia.\n\nGhost of Yōtei es la nueva aventura de acción en mundo abierto de Sucker Punch Productions, los creadores de Ghost of Tsushima.\n\n- Explora libremente paisajes enormes, desde praderas nevadas hasta el monte Yōtei.\n- Combate con katana y otras armas cuerpo a cuerpo y a distancia.\n- Decide tu propio camino y descubre historias secundarias por todo el mapa.\n\nFicha: juego para PS5 · edición estándar en disco · 1 jugador · PEGI 18 · desarrollado por Sucker Punch Productions y editado por Sony Interactive Entertainment.",
+                'base_price' => 45.74,
+                'compare_at_price' => 60.98,
+                'weight_kg' => null,
+                'stock' => 25,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'Ghost of Yōtei PS5',
+            ],
+            [
+                'category' => 'juegos',
+                'slug' => 'death-stranding-2-on-the-beach-ps5',
+                'name' => 'Death Stranding 2: On the Beach PS5',
+                'short_description' => 'La secuela de Hideo Kojima: Sam Porter Bridges emprende una nueva expedición para salvar a la humanidad de la extinción. Juego en disco para PS5.',
+                'description' => "Del legendario creador Hideo Kojima llega una experiencia que vuelve a cambiar las reglas. Acompaña a Sam y a sus compañeros en una nueva expedición para salvar a la humanidad de la extinción, más allá de las fronteras de las UCA.\n\n- Recorre un mundo lleno de obstáculos sobrenaturales y paisajes que cambian a tu paso.\n- Crea conexiones con otros jugadores y con el mundo que te rodea.\n- Una historia cinematográfica con un reparto de primer nivel.\n\nFicha: juego para PS5 · edición estándar en disco · 1 jugador · PEGI 18 · desarrollado por Kojima Productions y editado por Sony Interactive Entertainment.",
+                'base_price' => 48.74,
+                'compare_at_price' => 64.99,
+                'weight_kg' => null,
+                'stock' => 25,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'Death Stranding 2 PS5',
+            ],
+            [
+                'category' => 'juegos',
+                'slug' => 'gran-turismo-7-ps5',
+                'name' => 'Gran Turismo 7 PS5',
+                'short_description' => 'El simulador de conducción de Polyphony Digital: compra, tunea y compite con cientos de coches con gráficos HDR y trazado de rayos. Juego en disco para PS5.',
+                'description' => "Tanto si te gusta competir como si prefieres coleccionar, personalizar tus coches, sacar fotos o simplemente conducir, Gran Turismo 7 reúne lo mejor de la saga.\n\n- Simulación de conducción avanzada para auténticos aficionados al motor.\n- Gráficos HDR con trazado de rayos y audio 3D de alta definición.\n- Compatible con volantes y equipos de simulación.\n- Modos para todos: Simulación GT, carreras, competiciones online, modo foto y mucho más.\n\nEl multijugador online competitivo requiere suscripción a PlayStation Plus.\n\nFicha: juego para PS5 · edición estándar en disco · PEGI 3 · desarrollado por Polyphony Digital y editado por Sony Interactive Entertainment.",
+                'base_price' => 35.06,
+                'compare_at_price' => 46.74,
+                'weight_kg' => null,
+                'stock' => 25,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'Gran Turismo 7 PS5',
+            ],
+            [
+                'category' => 'juegos',
+                'slug' => 'marvel-lobezno-ps5',
+                'name' => 'Marvel: Lobezno PS5',
+                'short_description' => 'Insomniac Games presenta a Lobezno en su versión más salvaje: combate brutal con garras de adamantium y un thriller oscuro sobre el pasado de Logan. Exclusivo de PS5.',
+                'description' => "De los creadores de Marvel's Spider-Man llega la historia de Lobezno, el mutante más feroz de Marvel, en una aventura de acción exclusiva de PS5.\n\n- Combate brutal y ágil con las garras de adamantium de Logan.\n- Un thriller oscuro que se adentra en el pasado de Lobezno.\n- Viaja desde el Canadá helado hasta las calles de Tokio.\n- Incluye funciones de accesibilidad.\n\nFicha: juego para PS5 · edición estándar · 1 jugador · desarrollado por Insomniac Games y editado por Sony Interactive Entertainment.",
+                'base_price' => 50.06,
+                'compare_at_price' => 66.75,
+                'weight_kg' => null,
+                'stock' => 25,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'Marvel: Lobezno PS5',
+            ],
+            [
+                'category' => 'juegos',
+                'slug' => 'nba-2k26-ps5-reacondicionado',
+                'name' => 'NBA 2K26 PS5 (reacondicionado, estado seminuevo)',
+                'short_description' => 'NBA 2K26 para PS5 en unidad reacondicionada, estado seminuevo: el simulador de baloncesto de 2K con las estrellas de la NBA y la WNBA al mejor precio.',
+                'description' => "Unidad reacondicionada de NBA 2K26 para PS5, en estado seminuevo: el juego ha sido revisado y funciona correctamente, aunque puede presentar ligeras marcas de uso en la caja.\n\n- El simulador de baloncesto de referencia, con equipos y jugadores de la NBA y la WNBA.\n- Modos de carrera, gestión de franquicia y partidos rápidos.\n- Juega solo o compite online.\n\nFicha: juego para PS5 · disco · PEGI 3 · desarrollado por Visual Concepts y editado por 2K. Producto reacondicionado (no nuevo).",
+                'base_price' => 13.35,
+                'compare_at_price' => 17.80,
+                'weight_kg' => null,
+                'stock' => 5,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'NBA 2K26 PS5 reacondicionado',
+            ],
+            [
+                'category' => 'juegos',
+                'slug' => '007-first-light-ps5',
+                'name' => '007 First Light PS5',
+                'short_description' => 'Una historia original de IO Interactive, los creadores de Hitman: vive los inicios de un joven James Bond hasta ganarse el número 007. Juego en disco para PS5.',
+                'description' => "Descubre cómo un joven James Bond se gana su licencia para matar en una historia original creada por IO Interactive, el estudio de la saga Hitman.\n\n- Una aventura de acción y espionaje con libertad para resolver cada situación a tu manera: sigilo, ingenio o acción directa.\n- Persecuciones, gadgets y escenarios espectaculares por todo el mundo.\n- Un nuevo Bond con una historia de origen inédita.\n\nFicha: juego para PS5 · edición estándar en disco · 1 jugador · PEGI 16 · desarrollado y editado por IO Interactive.",
+                'base_price' => 47.24,
+                'compare_at_price' => 62.99,
+                'weight_kg' => null,
+                'stock' => 25,
+                'position' => 0,
+                'images' => 9,
+                'alt' => '007 First Light PS5',
+            ],
+            [
+                'category' => 'juegos',
+                'slug' => 'marvels-spider-man-2-edicion-coleccionista-ps5',
+                'name' => "Marvel's Spider-Man 2 Edición de Coleccionista PS5",
+                'short_description' => "Edición de Coleccionista de Marvel's Spider-Man 2: código del juego completo, exhibidor SteelBook y estatuilla de 48 cm con Peter Parker, Miles Morales y Venom.",
+                'description' => "Ser mejores. Juntos. Alterna entre Peter Parker y Miles Morales, explora la Nueva York de Marvel con las nuevas alas de telaraña y enfréntate al icónico villano Venom en esta aventura para un jugador de Insomniac Games.\n\nLa Edición de Coleccionista incluye:\n- Código para descargar el juego completo de Marvel's Spider-Man 2 en PS5.\n- Exhibidor SteelBook.\n- Estatuilla de 48 cm de la Edición de Coleccionista: Spider-Man Peter Parker, Spider-Man Miles Morales y Venom.\n- Contenido de la Edición Digital Deluxe: 10 trajes únicos (cinco para Peter y cinco para Miles), elementos adicionales del modo fotográfico y +2 puntos de habilidad.\n- Desbloqueo anticipado de los trajes Caballero araña y Araña de las sombras (tres variantes de color cada uno), del accesorio Telaraña de captura y +3 puntos de habilidad.\n\nImportante: el juego se entrega como código de descarga digital (no incluye disco). Se necesita una cuenta de PlayStation Network y conexión a Internet para canjearlo. Mejorado para PS5 Pro.\n\nMedidas aprox. de la caja: 340 × 440 × 370 mm (alto × ancho × fondo). Peso aprox.: 5,5 kg. PEGI 16.",
+                'base_price' => 112.49,
+                'compare_at_price' => 149.99,
+                'weight_kg' => 5.5,
+                'stock' => 5,
+                'position' => 0,
+                'images' => 9,
+                'alt' => "Marvel's Spider-Man 2 Edición de Coleccionista",
+            ],
+            [
+                'category' => 'juegos',
+                'slug' => 'atari-50-the-anniversary-celebration-edicion-expandida-ps5',
+                'name' => 'Atari 50: The Anniversary Celebration Edición Expandida PS5',
+                'short_description' => 'El museo jugable de Atari en su Edición Expandida: el recopilatorio original más 39 juegos y dos nuevas líneas temporales, con vídeos, entrevistas y material histórico.',
+                'description' => "Atari y Digital Eclipse amplían su aclamado recopilatorio de 2022. Atari 50: The Anniversary Celebration – Edición Expandida incluye la versión original y añade dos nuevas líneas temporales y 39 juegos más a este recorrido jugable por la historia de Atari.\n\n- Clásicos de arcade, consolas y ordenadores de Atari, listos para jugar.\n- Líneas temporales interactivas con vídeos, entrevistas, anuncios de época y documentos históricos.\n- La nueva línea temporal del amplio mundo de Atari muestra cómo la marca inspiró a creadores y jugadores durante décadas.\n\nFicha: juego para PS5 · edición estándar en disco · PEGI 16 · desarrollado por Digital Eclipse y editado por Atari.",
+                'base_price' => 11.24,
+                'compare_at_price' => 14.99,
+                'weight_kg' => null,
+                'stock' => 15,
+                'position' => 0,
+                'images' => 7,
+                'alt' => 'Atari 50 Edición Expandida PS5',
+            ],
+            [
+                'category' => 'juegos',
+                'slug' => 'marvel-tokon-fighting-souls-ps5',
+                'name' => 'Marvel Tōkon: Fighting Souls PS5',
+                'short_description' => 'Juego de lucha por equipos de cuatro con héroes y villanos de Marvel, creado por Arc System Works con su estilo anime. 20 personajes desde el lanzamiento. Disco para PS5.',
+                'description' => "Marvel Tōkon: Fighting Souls es un juego de lucha para PS5 en el que formas equipos de cuatro personajes del universo Marvel y los intercambias durante el combate. Lo ha desarrollado Arc System Works, el estudio conocido por su estilo visual anime en los juegos de lucha.\n\n- No es un duelo uno contra uno: el combate no termina hasta que caen los cuatro luchadores de un equipo.\n- El orden de tus personajes y el momento de cada cambio tienen un peso táctico real.\n- 20 personajes disponibles desde el lanzamiento.\n\nFicha: juego para PS5 · edición estándar en disco Blu-ray · PEGI 12 · desarrollado por Arc System Works y editado por Sony Interactive Entertainment.",
+                'base_price' => 35.96,
+                'compare_at_price' => 47.95,
+                'weight_kg' => null,
+                'stock' => 25,
+                'position' => 0,
+                'images' => 8,
+                'alt' => 'Marvel Tōkon: Fighting Souls PS5',
+            ],
         ];
 
         $alts = ['{n}', 'Ficha técnica: {n}', 'Detalle real: {n}', 'Formato y medidas: {n}', 'Ventajas: {n}', '{n} en uso', 'Otra vista: {n}', 'Vista adicional: {n}', 'Más detalles: {n}', 'Galería: {n}'];
 
-        DB::transaction(function () use ($consolas, $products, $alts): void {
+        DB::transaction(function () use ($consolas, $juegos, $products, $alts): void {
             Product::query()
                 ->where('universe', Universe::Ps5->value)
                 ->whereIn('slug', self::RETIRED)
@@ -175,7 +302,7 @@ class Ps5RealCatalogSeeder extends Seeder
                     ['slug' => $item['slug']],
                     [
                         'universe' => Universe::Ps5,
-                        'category_id' => $consolas->id,
+                        'category_id' => ($item['category'] ?? 'consolas') === 'juegos' ? $juegos->id : $consolas->id,
                         'badge_id' => null,
                         'name' => $item['name'],
                         'short_description' => $item['short_description'],

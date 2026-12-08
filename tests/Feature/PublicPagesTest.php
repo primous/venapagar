@@ -73,7 +73,7 @@ class PublicPagesTest extends TestCase
     public function test_seeded_product_counts_match_brief(): void
     {
         $this->assertSame(110, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(62, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(71, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $this->get('/buscar?q=PEFC')->assertOk()->assertSee('Leña de Encina');
         $this->get('/ps5/buscar?q=Ubisoft')->assertOk()->assertSee('Shadows');
@@ -110,6 +110,27 @@ class PublicPagesTest extends TestCase
             $this->get('/ps5/p/'.$slug)->assertOk()->assertSee($item->name);
         }
         $this->get('/ps5/p/pack-ps5-pro-2-tb-elden-ring-shadow-of-the-erdtree')->assertSee('se vende por separado');
+
+        // Batch 11: real games in the "juegos" category (supplier price -25 %).
+        foreach ([
+            'ghost-of-yotei-ps5' => ['45.74', 9],
+            'death-stranding-2-on-the-beach-ps5' => ['48.74', 9],
+            'gran-turismo-7-ps5' => ['35.06', 9],
+            'marvel-lobezno-ps5' => ['50.06', 9],
+            'nba-2k26-ps5-reacondicionado' => ['13.35', 9],
+            '007-first-light-ps5' => ['47.24', 9],
+            'marvels-spider-man-2-edicion-coleccionista-ps5' => ['112.49', 9],
+            'atari-50-the-anniversary-celebration-edicion-expandida-ps5' => ['11.24', 7],
+            'marvel-tokon-fighting-souls-ps5' => ['35.96', 8],
+        ] as $slug => [$price, $images]) {
+            $game = Product::query()->where('slug', $slug)->firstOrFail();
+            $this->assertSame('juegos', $game->category->slug, $slug);
+            $this->assertSame($price, (string) $game->base_price, $slug);
+            $this->assertSame($images, $game->images()->count(), $slug);
+            $this->get('/ps5/p/'.$slug)->assertOk();
+        }
+        $this->get('/ps5/p/nba-2k26-ps5-reacondicionado')->assertSee('reacondicionado');
+        $this->get('/ps5/c/juegos')->assertOk()->assertSee('Death Stranding 2: On the Beach PS5');
     }
 
     public function test_product_detail_displays_stars_and_customer_reviews_and_accepts_submission(): void
@@ -142,7 +163,7 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertSame(100, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(62, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(71, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
             'lena-de-encina-a-granel-paletizada' => [215.99, 2, 8],
