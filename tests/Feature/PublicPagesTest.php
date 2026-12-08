@@ -108,7 +108,7 @@ class PublicPagesTest extends TestCase
     {
         $this->seed(RealWoodCatalogSeeder::class);
 
-        $this->assertSame(60, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(87, Product::query()->where('universe', Universe::Lena->value)->count());
         $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
@@ -172,6 +172,33 @@ class PublicPagesTest extends TestCase
             'estufa-de-pellets-ecoforest-bolonia-10-kw-canalizable' => [2713.50, 2, 7],
             'estufa-de-pellets-slim-ekallor-10-kw-canalizable' => [911.25, 2, 7],
             'estufa-de-pellets-eider-biomasa-king-10-kw-canalizable' => [798.00, 3, 6],
+            'briquetas-madera-lenas-oliver-7-kg-tipo-nestro' => [3.20, 1, 6],
+            'briquetas-ecologicas-pini-kay-9-kg' => [5.56, 1, 6],
+            'briquetas-ruf-12-kg' => [6.53, 1, 6],
+            'briquetas-carbon-vegetal-encina-3-kg' => [2.66, 1, 6],
+            'briquetas-ruf-haya-palet-45-paquetes' => [192.39, 1, 6],
+            'briquetas-madera-encina-pino-7-kg' => [2.21, 1, 7],
+            'pack-8-briquetas-madera-tipo-nestro-10-kg' => [3.74, 1, 6],
+            'pack-briquetas-madera-tipo-nestro-7-kg' => [3.07, 1, 7],
+            'pack-briquetas-madera-tipo-nestro-15-kg' => [6.22, 1, 6],
+            'pack-briquetas-madera-lenas-oliver-9-kg' => [6.74, 1, 7],
+            'palet-briquetas-madera-lenas-oliver-890-kg' => [584.25, 1, 7],
+            'pack-briquetas-legua-pino-haya-roble-7-5-kg' => [3.56, 1, 6],
+            'briquetas-premium-kingfoc-10-kg' => [4.42, 1, 6],
+            'pack-40-paquetes-briquetas-7-5-kg-wood-balls' => [179.25, 1, 7],
+            'pack-20-paquetes-briquetas-7-5-kg-wood-balls' => [111.75, 1, 8],
+            'briquetas-serrin-madera-7-5-kg-retractiladas' => [3.97, 1, 7],
+            'briquetas-serrin-madera-15-kg-retractiladas' => [7.49, 1, 7],
+            'caja-briquetas-serrin-madera-10-kg' => [9.74, 1, 6],
+            'caja-briquetas-madera-20-kg' => [14.99, 1, 7],
+            'briquetas-madera-ecologicas-encina-14-kg' => [23.99, 1, 8],
+            'briquetas-madera-ecologicas-encina-7-kg' => [14.99, 1, 8],
+            'palet-72-paquetes-briquetas-madera-15-kg-1050-kg' => [389.25, 1, 7],
+            'saco-briquetas-weber-4-kg' => [9.22, 1, 8],
+            'saco-briquetas-weber-8-kg' => [15.97, 1, 7],
+            'briquetas-cascara-coco-weber-4-kg' => [9.74, 1, 7],
+            'briquetas-coco-weber-2-kg' => [5.62, 1, 7],
+            'saco-briquetas-carbon-vegetal-3-kg-encendido-rapido' => [3.97, 1, 7],
         ];
 
         foreach ($expected as $slug => [$price, $optionsCount, $imagesCount]) {
@@ -217,6 +244,6 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertDatabaseHas('products', ['id' => $adminProduct->id, 'deleted_at' => null]);
-        $this->assertSame(61, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(88, Product::query()->where('universe', Universe::Lena->value)->count());
     }
 }

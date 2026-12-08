@@ -225,7 +225,7 @@ def t_hero(p, src):
     d = ImageDraw.Draw(bg)
     pill(d, (70, 70), p['tag'], font(34, 800), INK, SECOND)
     pill(d, (S - 70, 70), '-25 %', font(40, 900), WHITE, PRIMARY, anchor='r')
-    pill(d, (S // 2, S - 120), 'Envío gratis a domicilio · Península', font(30, 700), WHITE, INK, anchor='c')
+    pill(d, (S // 2, S - 120), p.get('ship_note', 'Envío gratis a domicilio · Península'), font(30, 700), WHITE, INK, anchor='c')
     return bg
 
 
