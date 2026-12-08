@@ -64,8 +64,8 @@ class CommerceBusinessRulesTest extends TestCase
 
         $this->assertStringNotContainsString('PlayStation Portal', $pack);
         $this->assertStringContainsString('PS5 Slim', $pack);
-        $this->assertSame(7, substr_count($pack, 'name="console_id"'));
-        $this->assertSame(9, substr_count($pack, 'name="game_ids[]"'));
+        $this->assertSame(12, substr_count($pack, 'name="console_id"'));
+        $this->assertSame(19, substr_count($pack, 'name="game_ids[]"'));
     }
 
     public function test_checkout_locks_stock_reserves_slot_and_generates_vat_invoice_pdf(): void

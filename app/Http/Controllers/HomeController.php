@@ -167,7 +167,14 @@ class HomeController extends Controller
             ->take(4)
             ->get();
 
-        $ps5Pro = $consoles->first(fn (Product $p) => str_contains(strtolower($p->name), 'pro'));
+        // The PS5 Pro console itself (not a pack, nor a pack whose accessory name contains "Pro").
+        $ps5Pro = Product::query()
+            ->forUniverse(Universe::Ps5)
+            ->active()
+            ->whereHas('category', fn ($q) => $q->where('slug', 'consolas'))
+            ->where('name', 'like', 'Consola PlayStation 5 Pro%')
+            ->orderBy('base_price')
+            ->first();
 
         $topGames = Product::query()
             ->forUniverse(Universe::Ps5)

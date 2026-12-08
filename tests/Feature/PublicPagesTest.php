@@ -73,7 +73,7 @@ class PublicPagesTest extends TestCase
     public function test_seeded_product_counts_match_brief(): void
     {
         $this->assertSame(110, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(30, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(65, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $this->get('/buscar?q=PEFC')->assertOk()->assertSee('Leña de Encina');
         $this->get('/ps5/buscar?q=Lobezno')->assertOk()->assertSee('Marvel: Lobezno PS5');
@@ -159,10 +159,30 @@ class PublicPagesTest extends TestCase
         $this->assertTrue($demoAcc->trashed());
         $this->assertGreaterThan(0, \App\Models\ProductReview::query()->where('product_id', $demoAcc->id)->count());
         $this->get('/ps5/p/casco-playstation-vr2')->assertNotFound();
-        $this->assertSame(8, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'accesorios-ps5'))->count());
+        $this->assertSame(18, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'accesorios-ps5'))->count());
 
-        // Mandos category holds only the 4 real controllers.
-        $this->assertSame(4, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'mandos'))->count());
+        // Batch 13 (xtralife): 5 consoles, 10 games, 10 controllers, 10 accessories, price x 0.75, 6-10 photos each.
+        foreach ([
+            'pack-ps5-digital-lobezno-mando-unidad-disco-base-dlx' => ['consolas', '749.99', 9],
+            'pack-ps5-slim-2-mandos-dualsense' => ['consolas', '524.99', 6],
+            'pack-ps5-slim-1-tb-ea-sports-fc-26' => ['consolas', '483.71', 8],
+            'ea-sports-fc-26-ps5' => ['juegos', '21.71', 9],
+            'resident-evil-requiem-ps5' => ['juegos', '47.96', 9],
+            'mando-dualsense-chroma-pearl-ps5' => ['mandos', '57.71', 10],
+            'mando-victrix-pro-bfg-reloaded-blanco-ps5' => ['mandos', '142.46', 9],
+            'volante-thrustmaster-t248-pedales-ps5' => ['accesorios-ps5', '224.99', 10],
+            'estacion-de-carga-dualsense-oficial-ps5' => ['accesorios-ps5', '22.49', 7],
+        ] as $slug => [$cat, $price, $images]) {
+            $p = Product::query()->where('slug', $slug)->firstOrFail();
+            $this->assertSame($cat, $p->category->slug, $slug);
+            $this->assertSame($price, (string) $p->base_price, $slug);
+            $this->assertSame($images, $p->images()->count(), $slug);
+            $this->assertSame(0, $p->reviews()->count(), $slug);
+            $this->get('/ps5/p/'.$slug)->assertOk();
+        }
+
+        // Mandos category holds only real controllers.
+        $this->assertSame(14, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'mandos'))->count());
         $this->get('/ps5/c/mandos')->assertOk()
             ->assertSee('DualSense Edge')
             ->assertDontSee('PlayStation Portal')
@@ -180,7 +200,7 @@ class PublicPagesTest extends TestCase
             ->assertDontSee('Marvel’s Wolverine')
             ->assertDontSee('id="top10"', false)
             ->assertSee('Ver juegos');
-        $this->assertSame(9, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'juegos'))->count());
+        $this->assertSame(19, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'juegos'))->count());
     }
 
     public function test_product_detail_displays_stars_and_customer_reviews_and_accepts_submission(): void
@@ -213,7 +233,7 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertSame(100, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(30, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(65, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
             'lena-de-encina-a-granel-paletizada' => [215.99, 2, 8],
