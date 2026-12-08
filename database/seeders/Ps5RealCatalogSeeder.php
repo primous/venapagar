@@ -71,8 +71,9 @@ class Ps5RealCatalogSeeder extends Seeder
     {
         $consolas = Category::query()->where('slug', 'consolas')->first();
         $juegos = Category::query()->where('slug', 'juegos')->first();
+        $accesorios = Category::query()->where('slug', 'accesorios-ps5')->first();
 
-        if (! $consolas || ! $juegos) {
+        if (! $consolas || ! $juegos || ! $accesorios) {
             return; // Base PS5 catalogue must be seeded first.
         }
 
@@ -81,6 +82,8 @@ class Ps5RealCatalogSeeder extends Seeder
         $proBox = "Sobre la consola PS5 Pro:\n- Superresolución espectral de PlayStation (PSSR): imagen más nítida en TV 4K gracias a la IA*.\n- Rendimiento optimizado: velocidades de fotogramas más altas y estables en pantallas de 60 y 120 Hz*.\n- Trazado de rayos avanzado en reflejos, sombras e iluminación*.\n\nContenido de la caja de la consola: consola PS5 Pro con SSD de 2 TB, mando inalámbrico DualSense, soportes para colocarla en horizontal, cable HDMI, cable de alimentación AC, documentación impresa y ASTRO's PLAYROOM preinstalado.\n\nImportante: PS5 Pro es una consola digital, sin unidad de disco. Para jugar a juegos en disco necesitas la unidad de disco compatible, que se vende por separado (igual que el soporte vertical). Se necesita conexión a Internet y una cuenta de PlayStation.\n\nMedidas aprox. de la consola: 388 × 89 × 216 mm (alto × ancho × fondo). Peso aprox.: 3,1 kg.\n\n*Solo en determinados juegos de PS5 optimizados para PS5 Pro; las mejoras varían según el juego.";
 
         $slimSpecs = "- SSD de 1 TB de alta velocidad: tiempos de carga ultrarrápidos.\n- Lector de discos Ultra HD Blu-ray: juegos de PS5 y PS4 en disco, películas en 4K Ultra HD Blu-ray, Blu-ray y DVD.\n- Juegos en 4K hasta 120 fps en pantallas compatibles, con HDR y trazado de rayos.\n- Mando inalámbrico DualSense: retroalimentación háptica, gatillos adaptativos y micrófono integrado.\n- Audio 3D Tempest con auriculares compatibles.\n- CPU AMD Ryzen Zen 2 de 8 núcleos (hasta 3,5 GHz) y GPU AMD Radeon RDNA 2 (hasta 2,23 GHz, 10,3 TFLOPS).\n- Conexiones: HDMI, USB, Wi-Fi, Ethernet y Bluetooth.\n\nContenido de la caja: consola PS5 Slim con lector de discos, mando inalámbrico DualSense, 2 soportes para colocarla en horizontal, cable HDMI, cable de alimentación AC, cable USB y documentación impresa. El soporte vertical se vende por separado.\n\nMedidas aprox.: 358 × 96 × 216 mm (alto × ancho × fondo). Peso aprox.: 3,2 kg. Se necesita una cuenta de PlayStation y conexión a Internet para descargar actualizaciones y juegos digitales.";
+
+        $edgeText = "- Botones traseros intercambiables a los que puedes asignar cualquier función.\n- Gatillos con recorrido ajustable y sensibilidad de los joysticks personalizable.\n- Perfiles personalizados que puedes cambiar al instante con el botón Fn.\n- Módulos de joystick sustituibles (el módulo de repuesto se vende por separado).\n- Retroalimentación háptica, gatillos adaptativos y micrófono integrado.\n\nContenido de la caja: mando DualSense Edge, cable USB trenzado (USB-C), estuche de transporte, tapas de joystick (estándar, alta y baja), botones traseros (media palanca y palanca) y bloqueo del conector.\n\nCompatible con PS5 y PC.";
 
         $products = [
             [
@@ -326,11 +329,179 @@ class Ps5RealCatalogSeeder extends Seeder
                 'images' => 8,
                 'alt' => 'Marvel Tōkon: Fighting Souls PS5',
             ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'mando-dualsense-edge-blanco-ps5',
+                'name' => 'Mando inalámbrico DualSense Edge para PS5 (blanco)',
+                'short_description' => 'El mando profesional de PlayStation: botones traseros, gatillos ajustables, perfiles personalizados y módulos de joystick sustituibles. Incluye estuche de transporte.',
+                'description' => "Juega a tu manera con DualSense Edge, el mando inalámbrico ultrapersonalizable diseñado por PlayStation para PS5.\n\n".$edgeText,
+                'base_price' => 157.49,
+                'compare_at_price' => 209.99,
+                'weight_kg' => null,
+                'stock' => 15,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'DualSense Edge blanco',
+            ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'mando-dualsense-edge-midnight-black-ps5',
+                'name' => 'Mando inalámbrico DualSense Edge para PS5 (Midnight Black)',
+                'short_description' => 'DualSense Edge en color Midnight Black: botones traseros, gatillos ajustables, perfiles personalizados y módulos de joystick sustituibles. Incluye estuche de transporte.',
+                'description' => "La versión Midnight Black (negro) de DualSense Edge, el mando inalámbrico ultrapersonalizable de PlayStation para PS5.\n\n".$edgeText,
+                'base_price' => 157.49,
+                'compare_at_price' => 209.99,
+                'weight_kg' => null,
+                'stock' => 15,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'DualSense Edge Midnight Black',
+            ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'pack-dualsense-edge-midnight-black-base-carga-indeca',
+                'name' => 'Pack DualSense Edge Midnight Black + base de carga Indeca con reloj despertador RGB',
+                'short_description' => 'Pack con el mando DualSense Edge en Midnight Black y una base de carga Indeca con reloj despertador e iluminación RGB, compatible con DualSense y DualSense Edge.',
+                'description' => "Un pack pensado para los jugadores más exigentes: el mando profesional DualSense Edge en color Midnight Black y una base de carga Indeca con reloj despertador e iluminación RGB, compatible con DualSense y DualSense Edge.\n\nEl pack incluye:\n- Mando inalámbrico DualSense Edge Midnight Black (con su estuche y accesorios).\n- Base de carga Indeca con reloj despertador RGB para DualSense y DualSense Edge.\n\nSobre el mando:\n".$edgeText,
+                'base_price' => 157.49,
+                'compare_at_price' => 209.99,
+                'weight_kg' => null,
+                'stock' => 5,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'Pack DualSense Edge + base Indeca',
+            ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'mando-dualsense-edicion-limitada-007-first-light-ps5',
+                'name' => 'Mando inalámbrico DualSense edición limitada 007 First Light para PS5',
+                'short_description' => 'Mando DualSense de edición limitada con un acabado dorado inspirado en 007 First Light: retroalimentación háptica, gatillos adaptativos y micrófono integrado.',
+                'description' => "Celebra la llegada de 007 First Light con este mando inalámbrico DualSense de edición limitada, con un acabado dorado inspirado en el universo de James Bond.\n\n- Retroalimentación háptica y gatillos adaptativos para sentir cada acción.\n- Micrófono integrado para chatear sin auriculares.\n- Diseño ergonómico y cómodo.\n- Batería recargable por USB-C.\n- Compatible con PS5 y también con dispositivos Apple y PC.\n\nEdición limitada: unidades sujetas a disponibilidad. El juego se vende por separado.",
+                'base_price' => 58.49,
+                'compare_at_price' => 77.99,
+                'weight_kg' => null,
+                'stock' => 10,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'DualSense edición limitada 007 First Light',
+            ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'pack-auriculares-pulse-elite-midnight-black-tarjeta-psn-50',
+                'name' => 'Pack auriculares inalámbricos PULSE Elite Midnight Black + tarjeta PSN de 50 €',
+                'short_description' => 'Auriculares inalámbricos oficiales PULSE Elite en Midnight Black, con conexión PlayStation Link y Bluetooth y micrófono retráctil, más una tarjeta PSN de 50 €.',
+                'description' => "Los auriculares inalámbricos oficiales PULSE Elite de PlayStation, en color Midnight Black, junto con una tarjeta PlayStation Store de 50 € para gastar en juegos y contenido.\n\n- Sonido nítido y envolvente con audio 3D en PS5.\n- Conexión inalámbrica PlayStation Link de baja latencia y Bluetooth para tu móvil u otros dispositivos.\n- Micrófono retráctil con cancelación de ruido mediante IA.\n- Soporte de carga incluido para colgarlos y recargarlos.\n\nEl pack incluye:\n- Auriculares inalámbricos PULSE Elite Midnight Black.\n- Tarjeta PlayStation Store de 50 €.\n\nSe necesita una cuenta de PlayStation Network para canjear la tarjeta.",
+                'base_price' => 142.49,
+                'compare_at_price' => 189.99,
+                'weight_kg' => null,
+                'stock' => 5,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'PULSE Elite Midnight Black + tarjeta PSN 50 €',
+            ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'unidad-de-disco-ps5-slim-digital-pro',
+                'name' => 'Unidad de disco para PS5 Slim edición digital y PS5 Pro',
+                'short_description' => 'Unidad de disco oficial de Sony: añade el lector Ultra HD Blu-ray a tu PS5 Slim edición digital o PS5 Pro para jugar en disco y ver películas en 4K.',
+                'description' => "Añade un lector de discos a tu consola con la unidad de disco oficial de Sony.\n\n- Juega a títulos de PS5 y PS4 compatibles en disco Blu-ray.\n- Ve películas y series en Blu-ray 4K Ultra HD, Blu-ray y DVD.\n- Se acopla directamente a la consola.\n\nCompatible con PS5 Slim edición digital (serie CFI-2000) y PS5 Pro. Se necesita conexión a Internet para vincular la unidad a la consola durante la instalación.",
+                'base_price' => 59.99,
+                'compare_at_price' => 79.99,
+                'weight_kg' => null,
+                'stock' => 15,
+                'position' => 0,
+                'images' => 8,
+                'alt' => 'Unidad de disco para PS5',
+            ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'playstation-vr2',
+                'name' => 'PlayStation VR2',
+                'short_description' => 'El casco de realidad virtual de PS5: pantalla OLED 4K HDR, campo de visión de unos 110°, seguimiento ocular y dos mandos PS VR2 Sense incluidos. Se conecta con un solo cable USB-C.',
+                'description' => "Vive mundos de juego increíbles con PlayStation VR2, el sistema de realidad virtual para PS5.\n\n- Pantalla OLED 4K HDR y campo de visión de aproximadamente 110°.\n- Seguimiento ocular y renderizado foveado para una imagen más nítida donde miras.\n- Mandos PS VR2 Sense con retroalimentación háptica y gatillos adaptativos.\n- Audio 3D Tempest y micrófono integrado.\n- Conexión a la PS5 con un solo cable USB-C.\n\nIncluye el casco PlayStation VR2 y dos mandos PS VR2 Sense. Se necesita una consola PS5 (se vende por separado).",
+                'base_price' => 336.75,
+                'compare_at_price' => 449.00,
+                'weight_kg' => null,
+                'stock' => 5,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'PlayStation VR2',
+            ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'adaptador-pc-playstation-vr2',
+                'name' => 'Adaptador para PC de PlayStation VR2',
+                'short_description' => 'Adaptador oficial de Sony para usar tu PlayStation VR2 en un PC compatible y jugar a títulos de realidad virtual de SteamVR.',
+                'description' => "Con el adaptador para PC de PlayStation VR2 puedes conectar tu casco PS VR2 a un ordenador compatible y jugar a títulos de realidad virtual a través de SteamVR.\n\n- Adaptador oficial de Sony con su alimentación.\n- Acceso a la biblioteca de juegos de realidad virtual de SteamVR.\n\nRequisitos: PC compatible con tarjeta gráfica con salida DisplayPort 1.4, Bluetooth para los mandos y la aplicación PlayStation VR2 en SteamVR. El casco PlayStation VR2 se vende por separado.",
+                'base_price' => 41.24,
+                'compare_at_price' => 54.99,
+                'weight_kg' => null,
+                'stock' => 10,
+                'position' => 0,
+                'images' => 6,
+                'alt' => 'Adaptador PC para PS VR2',
+            ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'estacion-de-carga-playstation-vr2-sense',
+                'name' => 'Estación de carga para mandos PlayStation VR2 Sense',
+                'short_description' => 'Estación de carga oficial de Sony para cargar a la vez los dos mandos PS VR2 Sense: encájalos con un clic, sin conectar cables.',
+                'description' => "Ten tus mandos PS VR2 Sense siempre listos con la estación de carga oficial de Sony.\n\n- Carga los dos mandos PS VR2 Sense al mismo tiempo.\n- Sistema de encaje por clic: sin conectar cables a los mandos.\n- Diseño a juego con PlayStation VR2.\n\nLos mandos PS VR2 Sense y el casco se venden por separado.",
+                'base_price' => 33.74,
+                'compare_at_price' => 44.99,
+                'weight_kg' => null,
+                'stock' => 10,
+                'position' => 0,
+                'images' => 7,
+                'alt' => 'Estación de carga PS VR2 Sense',
+            ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'soporte-vertical-oficial-ps5',
+                'name' => 'Soporte vertical oficial para consolas PS5 y PS5 Pro',
+                'short_description' => 'Soporte vertical oficial de Sony (CFI-ZVS1) para colocar tu PS5 en vertical de forma segura. Compatible con PS5 original, PS5 Slim (estándar y digital) y PS5 Pro.',
+                'description' => "Coloca tu consola PS5 en vertical con estilo y seguridad con el soporte vertical oficial de Sony.\n\nCompatible con: consolas PS5 Pro, PS5 modelos CFI-1000 y PS5 Slim modelos CFI-2000 y CFI-2100 (edición estándar y digital).\n\nContenido de la caja: soporte vertical, tornillo de montaje, fijación del soporte de la consola y manual de usuario.\n\nModelo: CFI-ZVS1. Medidas aprox.: 42 × 190 × 190 mm (alto × ancho × fondo). Peso aprox.: 30 g. La consola se vende por separado.",
+                'base_price' => 22.49,
+                'compare_at_price' => 29.99,
+                'weight_kg' => 0.03,
+                'stock' => 20,
+                'position' => 0,
+                'images' => 8,
+                'alt' => 'Soporte vertical oficial PS5',
+            ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'soporte-vertical-rgb-led-blackfire-ps5-slim',
+                'name' => 'Soporte vertical RGB LED Blackfire para PS5 Slim (blanco)',
+                'short_description' => 'Soporte vertical de Blackfire con iluminación RGB LED para PS5 Slim, compatible con la edición estándar y la digital. Color blanco.',
+                'description' => "Coloca tu PS5 Slim en vertical y dale un toque de luz a tu zona de juego con el soporte vertical RGB LED de Blackfire.\n\n- Iluminación RGB LED con varios modos de color.\n- Base estable para mantener la consola segura en vertical.\n- Compatible con PS5 Slim edición estándar y edición digital.\n- Color blanco, a juego con la consola.\n\nLa consola se vende por separado.",
+                'base_price' => 9.74,
+                'compare_at_price' => 12.99,
+                'weight_kg' => null,
+                'stock' => 20,
+                'position' => 0,
+                'images' => 6,
+                'alt' => 'Soporte vertical RGB Blackfire PS5 Slim',
+            ],
+            [
+                'category' => 'accesorios-ps5',
+                'slug' => 'kit-de-carga-modular-powera-playstation-portal',
+                'name' => 'Kit de carga modular PowerA para PlayStation Portal (negro y blanco)',
+                'short_description' => 'Base de carga modular de PowerA para PlayStation Portal, en negro y blanco, con cable USB-C de 1,5 m incluido.',
+                'description' => "Deja tu PlayStation Portal siempre cargada y bien colocada con el kit de carga modular de PowerA.\n\n- Base de carga diseñada específicamente para PlayStation Portal.\n- Diseño modular y compacto en negro y blanco, a juego con tu equipo PlayStation.\n- Cable USB-C de 1,5 m incluido.\n\nReferencia PowerA: PSPW0358-01. PlayStation Portal se vende por separado.",
+                'base_price' => 41.62,
+                'compare_at_price' => 55.49,
+                'weight_kg' => null,
+                'stock' => 10,
+                'position' => 0,
+                'images' => 9,
+                'alt' => 'Kit de carga PowerA para PlayStation Portal',
+            ],
         ];
 
         $alts = ['{n}', 'Ficha técnica: {n}', 'Detalle real: {n}', 'Formato y medidas: {n}', 'Ventajas: {n}', '{n} en uso', 'Otra vista: {n}', 'Vista adicional: {n}', 'Más detalles: {n}', 'Galería: {n}'];
 
-        DB::transaction(function () use ($consolas, $juegos, $products, $alts): void {
+        DB::transaction(function () use ($consolas, $juegos, $accesorios, $products, $alts): void {
             Product::query()
                 ->where('universe', Universe::Ps5->value)
                 ->whereIn('slug', self::RETIRED)
@@ -342,7 +513,7 @@ class Ps5RealCatalogSeeder extends Seeder
                     ['slug' => $item['slug']],
                     [
                         'universe' => Universe::Ps5,
-                        'category_id' => ($item['category'] ?? 'consolas') === 'juegos' ? $juegos->id : $consolas->id,
+                        'category_id' => match ($item['category'] ?? 'consolas') { 'juegos' => $juegos->id, 'accesorios-ps5' => $accesorios->id, default => $consolas->id },
                         'badge_id' => null,
                         'name' => $item['name'],
                         'short_description' => $item['short_description'],

@@ -73,7 +73,7 @@ class PublicPagesTest extends TestCase
     public function test_seeded_product_counts_match_brief(): void
     {
         $this->assertSame(110, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(32, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(44, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $this->get('/buscar?q=PEFC')->assertOk()->assertSee('Leña de Encina');
         $this->get('/ps5/buscar?q=Lobezno')->assertOk()->assertSee('Marvel: Lobezno PS5');
@@ -132,6 +132,28 @@ class PublicPagesTest extends TestCase
         $this->get('/ps5/p/nba-2k26-ps5-reacondicionado')->assertSee('reacondicionado');
         $this->get('/ps5/c/juegos')->assertOk()->assertSee('Death Stranding 2: On the Beach PS5');
 
+        // Batch 12: real accessories (supplier price -25 %).
+        foreach ([
+            'mando-dualsense-edge-blanco-ps5' => ['157.49', 9],
+            'mando-dualsense-edge-midnight-black-ps5' => ['157.49', 9],
+            'pack-dualsense-edge-midnight-black-base-carga-indeca' => ['157.49', 9],
+            'mando-dualsense-edicion-limitada-007-first-light-ps5' => ['58.49', 9],
+            'pack-auriculares-pulse-elite-midnight-black-tarjeta-psn-50' => ['142.49', 9],
+            'unidad-de-disco-ps5-slim-digital-pro' => ['59.99', 8],
+            'playstation-vr2' => ['336.75', 9],
+            'adaptador-pc-playstation-vr2' => ['41.24', 6],
+            'estacion-de-carga-playstation-vr2-sense' => ['33.74', 7],
+            'soporte-vertical-oficial-ps5' => ['22.49', 8],
+            'soporte-vertical-rgb-led-blackfire-ps5-slim' => ['9.74', 6],
+            'kit-de-carga-modular-powera-playstation-portal' => ['41.62', 9],
+        ] as $slug => [$price, $images]) {
+            $acc = Product::query()->where('slug', $slug)->firstOrFail();
+            $this->assertSame('accesorios-ps5', $acc->category->slug, $slug);
+            $this->assertSame($price, (string) $acc->base_price, $slug);
+            $this->assertSame($images, $acc->images()->count(), $slug);
+            $this->get('/ps5/p/'.$slug)->assertOk();
+        }
+
         // Demo games are retired too (soft delete, reviews kept).
         $demoGame = Product::withTrashed()->where('slug', 'marvels-wolverine')->firstOrFail();
         $this->assertTrue($demoGame->trashed());
@@ -175,7 +197,7 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertSame(100, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(32, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(44, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
             'lena-de-encina-a-granel-paletizada' => [215.99, 2, 8],
