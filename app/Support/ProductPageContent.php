@@ -28,6 +28,7 @@ class ProductPageContent
             'consolas' => self::consoles(),
             'juegos' => self::games(),
             'accesorios-ps5' => self::ps5Accessories(),
+            'mandos' => self::ps5Accessories(),
             default => [],
         };
         $c = array_replace($base, $profile);

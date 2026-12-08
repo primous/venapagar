@@ -207,16 +207,22 @@ class HomeController extends Controller
             ->take(8)
             ->get();
 
-        $controllers = $accessories
-            ->filter(fn (Product $p) => str_contains(strtolower($p->name), 'dualsense') && ! str_contains(strtolower($p->name), 'estación'))
-            ->take(4);
+        $controllers = Product::query()
+            ->forUniverse(Universe::Ps5)
+            ->active()
+            ->with(['options', 'images', 'badge'])
+            ->whereHas('category', fn ($q) => $q->where('slug', 'mandos'))
+            ->orderBy('position')
+            ->take(4)
+            ->get();
 
         $packRule = PackRule::query()->active()->where('universe', Universe::Ps5->value)->first();
 
         $packPercent = (float) ($packRule?->discount_percent ?? 10);
 
         $mostWanted = $consoles
-            ->concat($accessories->filter(fn (Product $p) => str_contains($p->name, 'Edge') || str_contains($p->name, 'VR2')))
+            ->concat($controllers->filter(fn (Product $p) => str_contains($p->name, 'Edge')))
+            ->concat($accessories->filter(fn (Product $p) => str_contains($p->name, 'VR2')))
             ->take(6)
             ->map(fn (Product $p) => $this->mapProductCard($p, 'gamepad'))
             ->values()

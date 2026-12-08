@@ -28,7 +28,7 @@ class Ps5CatalogSeeder extends Seeder
         ]);
 
         $accesorios = Category::query()->updateOrCreate(['slug' => 'accesorios-ps5'], [
-            'universe' => Universe::Ps5, 'name' => 'Accesorios', 'icon' => 'sliders', 'image' => 'images/products/ps5-controller.jpg', 'position' => 3, 'is_active' => true,
+            'universe' => Universe::Ps5, 'name' => 'Accesorios', 'icon' => 'sliders', 'image' => 'images/products/ps5-controller.jpg', 'position' => 4, 'is_active' => true,
             'description' => 'Mandos DualSense, DualSense Edge, PS VR2, SSD oficial y auriculares.',
         ]);
 

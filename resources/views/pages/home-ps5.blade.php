@@ -1,11 +1,11 @@
 @php
-    $catIcons = ['consolas' => 'gamepad', 'juegos' => 'star', 'accesorios-ps5' => 'sliders'];
+    $catIcons = ['consolas' => 'gamepad', 'juegos' => 'star', 'accesorios-ps5' => 'sliders', 'mandos' => 'gamepad'];
     $catSlug = fn ($c) => basename(parse_url($c['href'], PHP_URL_PATH));
     $percent = (int) ($packDiscountPercent ?? 10);
     $minItems = (int) ($packMinItems ?? 3);
 
     $sideExtra = [
-        ['icon' => 'gamepad', 'label' => 'Mandos DualSense', 'href' => url('/ps5/buscar?q=DualSense')],
+        ['icon' => 'gamepad', 'label' => 'Mandos DualSense', 'href' => url('/ps5/c/mandos')],
         ['icon' => 'zap', 'label' => 'Realidad virtual', 'href' => url('/ps5/buscar?q=VR2')],
         ['icon' => 'download', 'label' => 'Soportes y carga', 'href' => url('/ps5/buscar?q=Soporte')],
         ['icon' => 'headset', 'label' => 'Auriculares', 'href' => url('/ps5/buscar?q=Auriculares')],
@@ -51,7 +51,7 @@
     $tiles = [
         ['label' => 'Consolas', 'href' => url('/ps5/c/consolas'), 'image' => 'images/products/ps5-slim-standard.jpg'],
         ['label' => 'Juegos', 'href' => url('/ps5/c/juegos'), 'image' => 'images/products/banner-ps5-juegos-lobezno.jpg'],
-        ['label' => 'Mandos', 'href' => url('/ps5/buscar?q=DualSense'), 'image' => 'images/products/real-mando-dualsense-edge-blanco-ps5-08.jpg'],
+        ['label' => 'Mandos', 'href' => url('/ps5/c/mandos'), 'image' => 'images/products/real-mando-dualsense-edge-blanco-ps5-08.jpg'],
         ['label' => 'Realidad virtual', 'href' => url('/ps5/buscar?q=VR2'), 'image' => 'images/products/real-playstation-vr2-07.jpg'],
         ['label' => 'Soportes', 'href' => url('/ps5/buscar?q=Soporte'), 'image' => 'images/products/real-soporte-vertical-oficial-ps5-08.jpg'],
         ['label' => 'Accesorios', 'href' => url('/ps5/c/accesorios-ps5'), 'image' => 'images/products/real-pack-auriculares-pulse-elite-midnight-black-tarjeta-psn-50-07.jpg'],
@@ -59,7 +59,7 @@
 
     $banners = [
         ['title' => 'Juegos PS5', 'text' => 'Ghost of Yōtei, Lobezno y más', 'cta' => 'Ver juegos', 'href' => url('/ps5/c/juegos'), 'image' => 'images/products/banner-ps5-juegos-ghost.jpg', 'panel' => 'bg-primary text-white', 'muted' => 'text-white', 'btn' => 'bg-hero text-white hover:bg-black'],
-        ['title' => 'DualSense Edge', 'text' => 'Mandos pro y ediciones limitadas', 'cta' => 'Ver mandos', 'href' => url('/ps5/buscar?q=DualSense'), 'image' => 'images/products/real-mando-dualsense-edicion-limitada-007-first-light-ps5-08.jpg', 'panel' => 'bg-hero text-white', 'muted' => 'text-white/80', 'btn' => 'bg-primary text-on-primary hover:bg-primary-hover'],
+        ['title' => 'DualSense Edge', 'text' => 'Mandos pro y ediciones limitadas', 'cta' => 'Ver mandos', 'href' => url('/ps5/c/mandos'), 'image' => 'images/products/real-mando-dualsense-edicion-limitada-007-first-light-ps5-08.jpg', 'panel' => 'bg-hero text-white', 'muted' => 'text-white/80', 'btn' => 'bg-primary text-on-primary hover:bg-primary-hover'],
         ['title' => 'Sube de nivel', 'text' => 'PS VR2, auriculares, soportes y más', 'cta' => 'Ver accesorios', 'href' => url('/ps5/c/accesorios-ps5'), 'image' => 'images/products/ps5-portal.jpg', 'panel' => 'bg-surface text-ink', 'muted' => 'text-muted', 'btn' => 'bg-primary text-on-primary hover:bg-primary-hover'],
     ];
 

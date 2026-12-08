@@ -15,7 +15,7 @@
             ['label' => 'Consolas', 'href' => url('/ps5/c/consolas'), 'active' => request()->is('ps5/c/consolas*')],
             ['label' => 'Juegos', 'href' => url('/ps5/c/juegos'), 'active' => request()->is('ps5/c/juegos*')],
             ['label' => 'Accesorios', 'href' => url('/ps5/c/accesorios-ps5'), 'active' => request()->is('ps5/c/accesorios*')],
-            ['label' => 'Mandos', 'href' => url('/ps5/buscar?q=DualSense'), 'active' => false],
+            ['label' => 'Mandos', 'href' => url('/ps5/c/mandos'), 'active' => request()->is('ps5/c/mandos')],
             ['label' => 'Arma tu pack', 'href' => url('/ps5#pack'), 'active' => false],
             ['label' => 'Contacto', 'href' => url('/contacto'), 'active' => request()->is('contacto')],
         ]

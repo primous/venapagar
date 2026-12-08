@@ -92,6 +92,18 @@ class Ps5RealCatalogSeeder extends Seeder
             return; // Base PS5 catalogue must be seeded first.
         }
 
+        // Mandos: only the real controllers, so the home shortcuts land on them.
+        $mandos = Category::query()->updateOrCreate(['slug' => 'mandos'], [
+            'universe' => Universe::Ps5,
+            'name' => 'Mandos',
+            'description' => 'Mandos DualSense Edge y ediciones limitadas para PS5, con envío gratis.',
+            'icon' => 'gamepad',
+            'image' => 'images/products/real-mando-dualsense-edge-blanco-ps5-08.jpg',
+            'position' => 3,
+            'is_active' => true,
+        ]);
+        $accesorios->update(['position' => 4]);
+
         $portalSpecs = "Especificaciones:\n- Pantalla LCD de 8\" (20,3 cm), 1920 × 1080 píxeles, hasta 60 fps\n- Controles DualSense integrados con retroalimentación háptica y gatillos adaptativos\n- Conexión Wi-Fi (mínimo 5 Mb/s, recomendado 15 Mb/s)\n- Puerto USB-C · batería de iones de litio\n- Peso: 540 g\n- Incluye cable USB\n\nImportante: PlayStation Portal no es una consola independiente. Necesitas una consola PS5 encendida o en modo reposo y una conexión Wi-Fi de banda ancha para jugar a distancia a los juegos instalados en tu PS5 (y a los juegos de PS4 compatibles).";
 
         $proBox = "Sobre la consola PS5 Pro:\n- Superresolución espectral de PlayStation (PSSR): imagen más nítida en TV 4K gracias a la IA*.\n- Rendimiento optimizado: velocidades de fotogramas más altas y estables en pantallas de 60 y 120 Hz*.\n- Trazado de rayos avanzado en reflejos, sombras e iluminación*.\n\nContenido de la caja de la consola: consola PS5 Pro con SSD de 2 TB, mando inalámbrico DualSense, soportes para colocarla en horizontal, cable HDMI, cable de alimentación AC, documentación impresa y ASTRO's PLAYROOM preinstalado.\n\nImportante: PS5 Pro es una consola digital, sin unidad de disco. Para jugar a juegos en disco necesitas la unidad de disco compatible, que se vende por separado (igual que el soporte vertical). Se necesita conexión a Internet y una cuenta de PlayStation.\n\nMedidas aprox. de la consola: 388 × 89 × 216 mm (alto × ancho × fondo). Peso aprox.: 3,1 kg.\n\n*Solo en determinados juegos de PS5 optimizados para PS5 Pro; las mejoras varían según el juego.";
@@ -345,7 +357,7 @@ class Ps5RealCatalogSeeder extends Seeder
                 'alt' => 'Marvel Tōkon: Fighting Souls PS5',
             ],
             [
-                'category' => 'accesorios-ps5',
+                'category' => 'mandos',
                 'slug' => 'mando-dualsense-edge-blanco-ps5',
                 'name' => 'Mando inalámbrico DualSense Edge para PS5 (blanco)',
                 'short_description' => 'El mando profesional de PlayStation: botones traseros, gatillos ajustables, perfiles personalizados y módulos de joystick sustituibles. Incluye estuche de transporte.',
@@ -359,7 +371,7 @@ class Ps5RealCatalogSeeder extends Seeder
                 'alt' => 'DualSense Edge blanco',
             ],
             [
-                'category' => 'accesorios-ps5',
+                'category' => 'mandos',
                 'slug' => 'mando-dualsense-edge-midnight-black-ps5',
                 'name' => 'Mando inalámbrico DualSense Edge para PS5 (Midnight Black)',
                 'short_description' => 'DualSense Edge en color Midnight Black: botones traseros, gatillos ajustables, perfiles personalizados y módulos de joystick sustituibles. Incluye estuche de transporte.',
@@ -373,7 +385,7 @@ class Ps5RealCatalogSeeder extends Seeder
                 'alt' => 'DualSense Edge Midnight Black',
             ],
             [
-                'category' => 'accesorios-ps5',
+                'category' => 'mandos',
                 'slug' => 'pack-dualsense-edge-midnight-black-base-carga-indeca',
                 'name' => 'Pack DualSense Edge Midnight Black + base de carga Indeca con reloj despertador RGB',
                 'short_description' => 'Pack con el mando DualSense Edge en Midnight Black y una base de carga Indeca con reloj despertador e iluminación RGB, compatible con DualSense y DualSense Edge.',
@@ -387,7 +399,7 @@ class Ps5RealCatalogSeeder extends Seeder
                 'alt' => 'Pack DualSense Edge + base Indeca',
             ],
             [
-                'category' => 'accesorios-ps5',
+                'category' => 'mandos',
                 'slug' => 'mando-dualsense-edicion-limitada-007-first-light-ps5',
                 'name' => 'Mando inalámbrico DualSense edición limitada 007 First Light para PS5',
                 'short_description' => 'Mando DualSense de edición limitada con un acabado dorado inspirado en 007 First Light: retroalimentación háptica, gatillos adaptativos y micrófono integrado.',
@@ -516,7 +528,7 @@ class Ps5RealCatalogSeeder extends Seeder
 
         $alts = ['{n}', 'Ficha técnica: {n}', 'Detalle real: {n}', 'Formato y medidas: {n}', 'Ventajas: {n}', '{n} en uso', 'Otra vista: {n}', 'Vista adicional: {n}', 'Más detalles: {n}', 'Galería: {n}'];
 
-        DB::transaction(function () use ($consolas, $juegos, $accesorios, $products, $alts): void {
+        DB::transaction(function () use ($consolas, $juegos, $accesorios, $mandos, $products, $alts): void {
             Product::query()
                 ->where('universe', Universe::Ps5->value)
                 ->whereIn('slug', self::RETIRED)
@@ -528,7 +540,7 @@ class Ps5RealCatalogSeeder extends Seeder
                     ['slug' => $item['slug']],
                     [
                         'universe' => Universe::Ps5,
-                        'category_id' => match ($item['category'] ?? 'consolas') { 'juegos' => $juegos->id, 'accesorios-ps5' => $accesorios->id, default => $consolas->id },
+                        'category_id' => match ($item['category'] ?? 'consolas') { 'juegos' => $juegos->id, 'accesorios-ps5' => $accesorios->id, 'mandos' => $mandos->id, default => $consolas->id },
                         'badge_id' => null,
                         'name' => $item['name'],
                         'short_description' => $item['short_description'],

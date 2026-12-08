@@ -148,7 +148,7 @@ class PublicPagesTest extends TestCase
             'kit-de-carga-modular-powera-playstation-portal' => ['41.62', 9],
         ] as $slug => [$price, $images]) {
             $acc = Product::query()->where('slug', $slug)->firstOrFail();
-            $this->assertSame('accesorios-ps5', $acc->category->slug, $slug);
+            $this->assertSame(str_contains($slug, 'dualsense') ? 'mandos' : 'accesorios-ps5', $acc->category->slug, $slug);
             $this->assertSame($price, (string) $acc->base_price, $slug);
             $this->assertSame($images, $acc->images()->count(), $slug);
             $this->get('/ps5/p/'.$slug)->assertOk();
@@ -159,7 +159,15 @@ class PublicPagesTest extends TestCase
         $this->assertTrue($demoAcc->trashed());
         $this->assertGreaterThan(0, \App\Models\ProductReview::query()->where('product_id', $demoAcc->id)->count());
         $this->get('/ps5/p/casco-playstation-vr2')->assertNotFound();
-        $this->assertSame(12, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'accesorios-ps5'))->count());
+        $this->assertSame(8, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'accesorios-ps5'))->count());
+
+        // Mandos category holds only the 4 real controllers.
+        $this->assertSame(4, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'mandos'))->count());
+        $this->get('/ps5/c/mandos')->assertOk()
+            ->assertSee('DualSense Edge')
+            ->assertDontSee('PlayStation Portal')
+            ->assertDontSee('PS5 Slim');
+        $this->get('/ps5')->assertSee('/ps5/c/mandos', false)->assertDontSee('q=DualSense', false);
         $this->get('/ps5')->assertDontSee('q=SSD', false)->assertDontSee('5 mandos oficiales');
 
         // Demo games are retired too (soft delete, reviews kept).

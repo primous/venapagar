@@ -3,7 +3,7 @@
     $home = $isPs5 ? url('/ps5') : url('/');
     $catIcons = [
         'lena' => 'tree', 'pellets' => 'zap', 'estufas' => 'flame', 'briquetas' => 'package', 'troncos' => 'truck', 'accesorios' => 'sliders',
-        'consolas' => 'gamepad', 'juegos' => 'star', 'accesorios-ps5' => 'sliders',
+        'consolas' => 'gamepad', 'juegos' => 'star', 'accesorios-ps5' => 'sliders', 'mandos' => 'gamepad',
     ];
     $sort = request('orden', 'featured');
     $sortOptions = ['featured' => 'Destacados', 'price_asc' => 'Precio: menor a mayor', 'price_desc' => 'Precio: mayor a menor'];
