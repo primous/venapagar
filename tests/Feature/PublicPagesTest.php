@@ -114,7 +114,7 @@ class PublicPagesTest extends TestCase
         $expected = [
             'lena-de-encina-a-granel-paletizada' => [215.99, 2, 5],
             'lena-de-haya-a-granel' => [163.35, 1, 6],
-            'lena-de-almendro' => [30.00, 4, 5],
+            'lena-de-almendro' => [30.00, 4, 6],
             'palet-lena-de-olivo-2-metros-cubicos' => [266.25, 1, 6],
         ];
 

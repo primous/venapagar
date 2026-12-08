@@ -133,11 +133,11 @@ class RealWoodCatalogSeeder extends Seeder
                 ],
                 'images' => [
                     ['images/products/real-lena-haya-granel.jpg', 'Leña de haya troceada secada al aire', true],
-                    ['images/products/real-lena-haya-malla.jpg', 'Leña de haya limpia lista para entrega', false],
+                    ['images/products/real-lena-haya-bulk-pile.jpg', 'Leña seca de haya apilada lista para entrega', false],
+                    ['images/products/real-lena-haya-malla.jpg', 'Leña de haya limpia preparada', false],
                     ['images/products/real-lena-haya-aserradero.jpg', 'Troncos de haya seleccionados en aserradero', false],
                     ['images/products/real-lena-haya-troncos-monte.jpg', 'Madera de haya de montes sostenibles', false],
-                    ['images/products/real-lena-haya-lenero.jpg', 'Almacenaje ordenado de leña seca', false],
-                    ['images/products/estufa-lacunza-fuego.jpg', 'Combustión limpia de leña de haya en estufa', false],
+                    ['images/products/real-lena-haya-stove.jpg', 'Combustión limpia de leña de haya en estufa', false],
                 ],
                 'reviews' => [
                     ['Andrés Lozano', 'Pamplona', 5, 'Haya bien curada y corte uniforme de 35-40 cm', 'Entra perfecta en nuestra estufa sin necesidad de recortar nada. Enciende rapidísimo y deja muy poca ceniza.', '2026-12-02'],
@@ -202,10 +202,11 @@ class RealWoodCatalogSeeder extends Seeder
                 ],
                 'images' => [
                     ['images/products/real-lena-almendro-main.jpg', 'Leña seca de almendro en troncos seleccionados', true],
+                    ['images/products/real-lena-almendro-box.jpg', 'Caja reciclable de leña de almendro lista para entrega', false],
+                    ['images/products/real-lena-almendro-closeup.jpg', 'Detalle cercano de madera dura de almendro seca', false],
                     ['images/products/real-lena-almendro-chimenea.jpg', 'Leña de almendro para chimeneas del hogar', false],
                     ['images/products/real-lena-almendro-barbacoa.jpg', 'Brasas duraderas de almendro para barbacoa', false],
                     ['images/products/real-lena-almendro-horno.jpg', 'Leña de almendro para hornos de leña y cocina', false],
-                    ['images/products/real-lena-almendro-calderas.jpg', 'Alto rendimiento en estufas y calderas', false],
                 ],
                 'reviews' => [
                     ['Carmen Vázquez', 'Toledo', 5, 'La caja de 40 kg llega súper limpia y lista para quemar', 'Ideal para tener junto a la chimenea sin manchar nada. El almendro prende fácil y deja muy buenas brasas.', '2026-12-03'],
@@ -246,8 +247,8 @@ class RealWoodCatalogSeeder extends Seeder
                     ['images/products/real-lena-olivo-2m-lado.jpg', 'Vista lateral del palet jaula de olivo 2 m³', false],
                     ['images/products/real-lena-olivo-1m.jpg', 'Troncos troceados de olivo en palet', false],
                     ['images/products/real-lena-olivo-troncos.jpg', 'Detalle de madera de olivo curada <20 % humedad', false],
-                    ['images/products/real-lena-almendro-barbacoa.jpg', 'Llama viva de olivo ideal para cocina y chimenea', false],
-                    ['images/products/lena-woodstock-hero.jpg', 'Leña dura seca lista para el invierno', false],
+                    ['images/products/real-lena-olivo-pallet-home.jpg', 'Palet jaula de leña de olivo entregado a domicilio', false],
+                    ['images/products/real-lena-olivo-embers.jpg', 'Brasas vivas de leña de olivo sin apenas chispas', false],
                 ],
                 'reviews' => [
                     ['Diego Romero', 'Granada', 5, 'Poca ceniza, cero chispas y muchísima fuerza calorífica', 'Secada 9 meses de verdad. El transportista metió el palet con transpaleta justo dentro del garaje sin coste.', '2026-12-02'],
