@@ -189,6 +189,15 @@ class HomeController extends Controller
             ->take(4)
             ->get();
 
+        // Without ranked games, the pack configurator offers the latest games of the catalogue.
+        $packFallbackGames = $topGames->isNotEmpty() ? collect() : Product::query()
+            ->forUniverse(Universe::Ps5)
+            ->active()
+            ->whereHas('category', fn ($q) => $q->where('slug', 'juegos'))
+            ->orderBy('position')
+            ->take(6)
+            ->get();
+
         $accessories = Product::query()
             ->forUniverse(Universe::Ps5)
             ->active()
@@ -228,12 +237,13 @@ class HomeController extends Controller
             'packOffers' => $packOffers,
             'categories' => $categories,
             'ps5ProId' => $ps5Pro?->id,
+            'ps5ProPrice' => $ps5Pro ? (float) $ps5Pro->base_price : null,
             'consoles' => $consoles->map(fn (Product $p) => $this->mapProductCard($p, 'gamepad'))->all(),
             'topGames' => $topGames->map(fn (Product $p) => $this->mapProductCard($p, 'gamepad'))->all(),
             'classics' => $classics->map(fn (Product $p) => $this->mapProductCard($p, 'gamepad'))->all(),
             'accessories' => $accessories->take(4)->map(fn (Product $p) => $this->mapProductCard($p, 'gamepad'))->all(),
             'packConsoles' => $consoles->map(fn (Product $p) => ['id' => $p->id, 'title' => $p->name, 'price' => (float) $p->base_price])->values()->all(),
-            'packGames' => $topGames->take(6)->map(fn (Product $p) => ['id' => $p->id, 'title' => $p->name, 'price' => (float) $p->base_price])->values()->all(),
+            'packGames' => ($topGames->isNotEmpty() ? $topGames : $packFallbackGames)->take(6)->map(fn (Product $p) => ['id' => $p->id, 'title' => $p->name, 'price' => (float) $p->base_price])->values()->all(),
             'packControllers' => $controllers->map(fn (Product $p) => ['id' => $p->id, 'title' => $p->name, 'price' => (float) $p->base_price])->values()->all(),
             'packDiscountPercent' => $packRule?->discount_percent ?? 10,
             'packMinItems' => $packRule?->min_items ?? 3,

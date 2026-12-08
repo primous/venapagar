@@ -13,7 +13,7 @@
 
     $slides = [
         [
-            'kicker' => 'PS5 Pro · 799,99 €',
+            'kicker' => isset($ps5ProPrice) ? 'PS5 Pro · '.number_format($ps5ProPrice, 2, ',', '.').' €' : 'PS5 Pro',
             'title' => 'Más potencia, más juego',
             'text' => 'La PS5 más potente, con envío en 24/48 h y garantía oficial en España.',
             'cta' => 'Ver consolas',
@@ -22,12 +22,12 @@
             'alt' => 'Consola PlayStation 5',
         ],
         [
-            'kicker' => 'Top 10 en España',
+            'kicker' => 'Juegos PS5',
             'title' => 'Los juegos del momento',
-            'text' => 'Los diez juegos de PS5 más vendidos, de EA Sports FC 27 a Marvel’s Wolverine.',
-            'cta' => 'Ver el top 10',
-            'href' => '#top10',
-            'image' => 'images/products/game-wolverine.jpg',
+            'text' => 'Ghost of Yōtei, Death Stranding 2, Marvel: Lobezno, 007 First Light y más, con envío gratis.',
+            'cta' => 'Ver juegos',
+            'href' => url('/ps5/c/juegos'),
+            'image' => 'images/products/real-marvel-lobezno-ps5-01.jpg',
             'alt' => 'Juegos de PlayStation 5',
         ],
         [
@@ -58,7 +58,7 @@
     ];
 
     $banners = [
-        ['title' => 'Top 10 en España', 'text' => 'Los juegos más vendidos', 'cta' => 'Ver el ranking', 'href' => '#top10', 'image' => 'images/products/game-gtavi.jpg', 'panel' => 'bg-primary text-white', 'muted' => 'text-white', 'btn' => 'bg-hero text-white hover:bg-black'],
+        ['title' => 'Juegos PS5', 'text' => 'Ghost of Yōtei, Lobezno y más', 'cta' => 'Ver juegos', 'href' => url('/ps5/c/juegos'), 'image' => 'images/products/real-ghost-of-yotei-ps5-01.jpg', 'panel' => 'bg-primary text-white', 'muted' => 'text-white', 'btn' => 'bg-hero text-white hover:bg-black'],
         ['title' => 'DualSense y Edge', 'text' => '5 mandos oficiales', 'cta' => 'Ver mandos', 'href' => url('/ps5/buscar?q=DualSense'), 'image' => 'images/products/ps5-dualsense-cosmic-red.jpg', 'panel' => 'bg-hero text-white', 'muted' => 'text-white/80', 'btn' => 'bg-primary text-on-primary hover:bg-primary-hover'],
         ['title' => 'Sube de nivel', 'text' => 'PS VR2, SSD, auriculares y más', 'cta' => 'Ver accesorios', 'href' => url('/ps5/c/accesorios-ps5'), 'image' => 'images/products/ps5-portal.jpg', 'panel' => 'bg-surface text-ink', 'muted' => 'text-muted', 'btn' => 'bg-primary text-on-primary hover:bg-primary-hover'],
     ];
@@ -72,8 +72,8 @@
 
 <x-layout.app
     universe="ps5"
-    title="VenaPagar PlayStation — Consolas PS5, Top Juegos y Accesorios en España"
-    description="PS5 Pro, PS5 Slim, Top 10 juegos en España, mandos DualSense y packs configurables con descuento automático y envío 24/48 h."
+    title="VenaPagar PlayStation — Consolas PS5, Juegos y Accesorios en España"
+    description="PS5 Pro, PS5 Slim, juegos de PS5, mandos DualSense y packs configurables con descuento automático y envío 24/48 h."
     :cart-count="$cartCount ?? 0"
     :categories="$navCategories ?? []"
     :json-ld="$jsonLd ?? null"
@@ -220,7 +220,8 @@
         </section>
     @endif
 
-    {{-- 4. Top 10 --}}
+    {{-- 4. Top 10 (hidden while no game is ranked) --}}
+    @if (count($topGames))
     <section id="top10" class="bg-bg pt-12 scroll-mt-40">
         <x-layout.container>
             <x-ui.section-heading title="Top 10 juegos en España" subtitle="Los lanzamientos que más se juegan ahora mismo." action-label="Ver todo" :action-href="url('/ps5/c/juegos')" />
@@ -231,6 +232,7 @@
             </div>
         </x-layout.container>
     </section>
+    @endif
 
     {{-- 5. Categories --}}
     <section class="bg-bg pt-12">

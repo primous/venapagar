@@ -137,6 +137,11 @@ class PublicPagesTest extends TestCase
         $this->assertTrue($demoGame->trashed());
         $this->assertGreaterThan(0, \App\Models\ProductReview::query()->where('product_id', $demoGame->id)->count());
         $this->get('/ps5/p/marvels-wolverine')->assertNotFound();
+        $this->get('/ps5')->assertOk()
+            ->assertSee('PS5 Pro · 674,99 €')
+            ->assertDontSee('Marvel’s Wolverine')
+            ->assertDontSee('id="top10"', false)
+            ->assertSee('Ver juegos');
         $this->assertSame(9, Product::query()->whereHas('category', fn ($q) => $q->where('slug', 'juegos'))->count());
     }
 
