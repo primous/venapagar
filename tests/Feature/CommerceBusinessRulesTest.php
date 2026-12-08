@@ -26,7 +26,7 @@ class CommerceBusinessRulesTest extends TestCase
     public function test_unified_cart_combines_lena_and_ps5_and_applies_pack_discount(): void
     {
         $lena = Product::query()->where('universe', Universe::Lena->value)->whereHas('category', fn ($q) => $q->where('slug', 'estufas'))->firstOrFail();
-        $console = Product::query()->where('universe', Universe::Ps5->value)->whereHas('category', fn ($q) => $q->where('slug', 'consolas'))->firstOrFail();
+        $console = Product::query()->where('universe', Universe::Ps5->value)->whereHas('category', fn ($q) => $q->where('slug', 'consolas'))->where('name', 'not like', '%Portal%')->firstOrFail();
         $games = Product::query()->where('universe', Universe::Ps5->value)->whereHas('category', fn ($q) => $q->where('slug', 'juegos'))->take(2)->get();
 
         $this->post('/carrito/agregar', ['product_id' => $lena->id, 'quantity' => 1])->assertRedirect();
@@ -41,6 +41,31 @@ class CommerceBusinessRulesTest extends TestCase
             ->assertSee($lena->name)
             ->assertSee($console->name)
             ->assertSee('Descuento pack PS5');
+    }
+
+    public function test_playstation_portal_does_not_count_as_console_for_pack(): void
+    {
+        $portal = Product::query()->where('slug', 'playstation-portal-reproductor-remoto-blanco')->firstOrFail();
+        $games = Product::query()->where('universe', Universe::Ps5->value)->whereHas('category', fn ($q) => $q->where('slug', 'juegos'))->take(2)->get();
+
+        $this->post('/ps5/pack/agregar', [
+            'console_id' => $portal->id,
+            'game_ids' => $games->pluck('id')->all(),
+        ])->assertRedirect('/carrito');
+
+        $this->get('/carrito')->assertOk()->assertSee($portal->name)->assertDontSee('Descuento pack PS5');
+    }
+
+    public function test_pack_builder_offers_real_consoles_and_all_games(): void
+    {
+        $page = $this->get('/ps5')->assertOk();
+        $html = $page->getContent();
+        $pack = substr($html, strpos($html, 'id="pack"'));
+
+        $this->assertStringNotContainsString('PlayStation Portal', $pack);
+        $this->assertStringContainsString('PS5 Slim', $pack);
+        $this->assertSame(7, substr_count($pack, 'name="console_id"'));
+        $this->assertSame(9, substr_count($pack, 'name="game_ids[]"'));
     }
 
     public function test_checkout_locks_stock_reserves_slot_and_generates_vat_invoice_pdf(): void

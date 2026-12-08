@@ -189,13 +189,23 @@ class HomeController extends Controller
             ->take(4)
             ->get();
 
-        // Without ranked games, the pack configurator offers the latest games of the catalogue.
+        // Pack configurator: every real console (PlayStation Portal needs a PS5, so it is left out).
+        $packConsoleProducts = Product::query()
+            ->forUniverse(Universe::Ps5)
+            ->active()
+            ->with('category')
+            ->whereHas('category', fn ($q) => $q->where('slug', 'consolas'))
+            ->orderBy('base_price')
+            ->get()
+            ->filter(fn (Product $p) => $p->isPackConsole())
+            ->values();
+
+        // Without ranked games, the pack configurator offers the games of the catalogue.
         $packFallbackGames = $topGames->isNotEmpty() ? collect() : Product::query()
             ->forUniverse(Universe::Ps5)
             ->active()
             ->whereHas('category', fn ($q) => $q->where('slug', 'juegos'))
             ->orderBy('position')
-            ->take(6)
             ->get();
 
         $accessories = Product::query()
@@ -248,8 +258,8 @@ class HomeController extends Controller
             'topGames' => $topGames->map(fn (Product $p) => $this->mapProductCard($p, 'gamepad'))->all(),
             'classics' => $classics->map(fn (Product $p) => $this->mapProductCard($p, 'gamepad'))->all(),
             'accessories' => $accessories->take(4)->map(fn (Product $p) => $this->mapProductCard($p, 'gamepad'))->all(),
-            'packConsoles' => $consoles->map(fn (Product $p) => ['id' => $p->id, 'title' => $p->name, 'price' => (float) $p->base_price])->values()->all(),
-            'packGames' => ($topGames->isNotEmpty() ? $topGames : $packFallbackGames)->take(6)->map(fn (Product $p) => ['id' => $p->id, 'title' => $p->name, 'price' => (float) $p->base_price])->values()->all(),
+            'packConsoles' => $packConsoleProducts->map(fn (Product $p) => ['id' => $p->id, 'title' => $p->name, 'price' => (float) $p->base_price])->values()->all(),
+            'packGames' => ($topGames->isNotEmpty() ? $topGames : $packFallbackGames)->map(fn (Product $p) => ['id' => $p->id, 'title' => $p->name, 'price' => (float) $p->base_price])->values()->all(),
             'packControllers' => $controllers->map(fn (Product $p) => ['id' => $p->id, 'title' => $p->name, 'price' => (float) $p->base_price])->values()->all(),
             'packDiscountPercent' => $packRule?->discount_percent ?? 10,
             'packMinItems' => $packRule?->min_items ?? 3,

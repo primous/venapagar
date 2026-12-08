@@ -138,4 +138,14 @@ class Product extends Model
             ? url('/ps5/p/'.$this->slug)
             : url('/p/'.$this->slug);
     }
+
+    /**
+     * A real PS5 console (or console pack) for the pack rule: PlayStation Portal
+     * sits in "consolas" but needs a PS5 to work, so it does not count.
+     */
+    public function isPackConsole(): bool
+    {
+        return $this->category?->slug === 'consolas'
+            && ! str_contains(strtolower($this->name), 'portal');
+    }
 }

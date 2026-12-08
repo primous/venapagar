@@ -150,7 +150,7 @@ class CartService
             if ($product->universe === Universe::Ps5) {
                 $ps5Subtotal += $lineTotal;
                 $ps5ItemsCount += $qty;
-                if ($product->category?->slug === 'consolas') {
+                if ($product->isPackConsole()) {
                     $hasConsole = true;
                 }
                 if (str_contains(strtolower($product->name), 'dualsense')) {
