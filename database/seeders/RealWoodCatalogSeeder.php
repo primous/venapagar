@@ -2888,7 +2888,7 @@ class RealWoodCatalogSeeder extends Seeder
             ],
             [
                 'slug' => 'saco-lena-de-encina-48-l',
-                'category' => 'lena',
+                'category' => 'troncos',
                 'badge_id' => null,
                 'name' => 'Saco de leña de encina 48 l (aprox. 20 kg)',
                 'short_description' => 'Saco de 48 litros con unos 20 kg de leña de encina en troncos de diámetros variados. Gran poder calorífico y brasa duradera.',
@@ -2917,7 +2917,7 @@ class RealWoodCatalogSeeder extends Seeder
             ],
             [
                 'slug' => 'saco-lena-de-encina-ecologica-8-kg',
-                'category' => 'lena',
+                'category' => 'troncos',
                 'badge_id' => null,
                 'name' => 'Saco de leña de encina ecológica 8 kg',
                 'short_description' => 'Saco de 8 kg de leña de encina ecológica 100 % natural, de origen español: alto poder calorífico y combustión lenta y constante.',
@@ -2946,7 +2946,7 @@ class RealWoodCatalogSeeder extends Seeder
             ],
             [
                 'slug' => 'lena-de-encina-garrotes-10-kg',
-                'category' => 'lena',
+                'category' => 'troncos',
                 'badge_id' => null,
                 'name' => 'Leña de encina Garrotes 10 kg (troncos de 30–40 cm)',
                 'short_description' => 'Caja de 10 kg de leña de encina de poda ecológica en troncos de 30–40 cm, seca (menos del 20 % de humedad) y lista para usar.',
@@ -2977,7 +2977,7 @@ class RealWoodCatalogSeeder extends Seeder
             ],
             [
                 'slug' => 'lena-de-encina-y-roble-saco-14-kg',
-                'category' => 'lena',
+                'category' => 'troncos',
                 'badge_id' => null,
                 'name' => 'Leña de encina y roble en saco de 14 kg',
                 'short_description' => 'Saco de 14 kg de leña de encina y roble, dos de las leñas más caloríficas: fuego constante y brasas duraderas. Por saco o en palet de 40 o 70 sacos.',

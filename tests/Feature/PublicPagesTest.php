@@ -231,7 +231,9 @@ class PublicPagesTest extends TestCase
             ->assertDontSee('opiniones verificadas')
             ->assertDontSee('Madera PEFC');
 
-        $this->get('/')->assertOk()->assertSee('Leña de encina a granel paletizada')->assertSee('Leña de haya a granel');
+        // "Lo más pedido" shows one product per category, Troncos included.
+        $this->get('/')->assertOk()->assertSee('Leña de encina a granel paletizada')->assertSee('Saco de leña de encina 48 l');
+        $this->get('/c/troncos')->assertOk()->assertSee('Leña de encina Garrotes 10 kg');
     }
 
     public function test_rerunning_real_wood_seeder_keeps_articles_created_in_admin(): void
