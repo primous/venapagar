@@ -73,10 +73,22 @@ class PublicPagesTest extends TestCase
     public function test_seeded_product_counts_match_brief(): void
     {
         $this->assertSame(110, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(55, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $this->get('/buscar?q=PEFC')->assertOk()->assertSee('Leña de Encina');
         $this->get('/ps5/buscar?q=Ubisoft')->assertOk()->assertSee('Shadows');
+
+        // Real PS5 catalogue: the demo consoles are retired (soft delete, reviews kept) and replaced.
+        $retired = Product::withTrashed()->where('slug', 'ps5-pro')->firstOrFail();
+        $this->assertTrue($retired->trashed());
+        $this->assertGreaterThan(0, \App\Models\ProductReview::query()->where('product_id', $retired->id)->count());
+        $this->get('/ps5/p/ps5-pro')->assertNotFound();
+        $portal = Product::query()->where('slug', 'playstation-portal-reproductor-remoto-blanco')->firstOrFail();
+        $this->assertSame('187.49', (string) $portal->base_price);
+        $this->assertSame('249.99', (string) $portal->compare_at_price);
+        $this->assertSame(10, $portal->images()->count());
+        $this->get('/ps5/p/playstation-portal-reproductor-remoto-negro-medianoche')->assertOk()->assertSee('PlayStation Portal reproductor remoto (negro medianoche)');
+        $this->get('/ps5/c/consolas')->assertOk()->assertSee('PlayStation Portal reproductor remoto (blanco)')->assertDontSee('PS5 Slim Standard');
     }
 
     public function test_product_detail_displays_stars_and_customer_reviews_and_accepts_submission(): void
@@ -109,7 +121,7 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertSame(100, Product::query()->where('universe', Universe::Lena->value)->count());
-        $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
+        $this->assertSame(55, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
             'lena-de-encina-a-granel-paletizada' => [215.99, 2, 8],

@@ -19,6 +19,7 @@ php artisan migrate --force
 
 echo "==> Catalogue bois (ajout/mise a jour, aucune suppression)"
 php artisan db:seed --class=RealWoodCatalogSeeder --force
+php artisan db:seed --class=Ps5RealCatalogSeeder --force
 
 echo "==> Assets & storage link"
 php artisan filament:assets > /dev/null

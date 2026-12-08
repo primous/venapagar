@@ -41,7 +41,7 @@ class Ps5CatalogSeeder extends Seeder
         ];
 
         foreach ($consoleItems as $idx => [$name, $price, $featured, $desc, $imagePath]) {
-            $product = Product::query()->updateOrCreate(
+            $product = Product::withTrashed()->updateOrCreate(
                 ['slug' => Str::slug($name)],
                 [
                     'universe' => Universe::Ps5,

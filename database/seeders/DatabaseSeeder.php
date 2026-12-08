@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             Ps5CatalogExtensionSeeder::class,
             LogisticsAndContentSeeder::class,
             ProductReviewSeeder::class,
+            Ps5RealCatalogSeeder::class,
         ]);
     }
 }

@@ -75,7 +75,7 @@ class Ps5CatalogExtensionSeeder extends Seeder
             foreach ($items as $idx => [$name, $price, $short]) {
                 $slug = Str::slug($name);
 
-                if (Product::query()->where('slug', $slug)->exists()) {
+                if (Product::withTrashed()->where('slug', $slug)->exists()) {
                     continue; // never overwrite edits made from the admin
                 }
 
