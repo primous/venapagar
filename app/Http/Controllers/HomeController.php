@@ -68,15 +68,19 @@ class HomeController extends Controller
             ->map(fn (Faq $f) => ['question' => $f->question, 'answer' => $f->answer])
             ->all();
 
-        // One product per category for the "Novedades" row (6 cards, like the reference grid).
-        $newArrivals = Product::query()
+        // Prefer one product per category for "Lo más pedido", filling up to 6 items when fewer categories have products.
+        $allLenaArrivals = Product::query()
             ->forUniverse(Universe::Lena)
             ->active()
             ->with(['options', 'images', 'badge', 'category'])
             ->orderByDesc('is_featured')
             ->orderBy('position')
-            ->get()
+            ->get();
+
+        $newArrivals = $allLenaArrivals
             ->unique('category_id')
+            ->merge($allLenaArrivals)
+            ->unique('id')
             ->take(6)
             ->map(fn (Product $p) => $this->mapProductCard($p, 'flame') + ['category' => $p->category?->name])
             ->values()

@@ -108,15 +108,26 @@ class PublicPagesTest extends TestCase
     {
         $this->seed(RealWoodCatalogSeeder::class);
 
-        $this->assertSame(1, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(4, Product::query()->where('universe', Universe::Lena->value)->count());
         $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
 
-        $product = Product::query()->where('slug', 'lena-de-encina-a-granel-paletizada')->with('options', 'images')->firstOrFail();
-        $this->assertSame(215.99, (float) $product->base_price);
-        $this->assertSame(2, $product->options->count());
-        $this->assertSame(5, $product->images->count());
+        $expected = [
+            'lena-de-encina-a-granel-paletizada' => [215.99, 2, 5],
+            'lena-de-haya-a-granel' => [163.35, 1, 6],
+            'lena-de-almendro' => [30.00, 4, 5],
+            'palet-lena-de-olivo-2-metros-cubicos' => [266.25, 1, 6],
+        ];
 
-        $this->get('/')->assertOk()->assertSee('Leña de encina a granel paletizada');
-        $this->get('/p/'.$product->slug)->assertOk()->assertSee('215,99 €')->assertSee('Certificado PEFC');
+        foreach ($expected as $slug => [$price, $optionsCount, $imagesCount]) {
+            $product = Product::query()->where('slug', $slug)->with('options', 'images')->firstOrFail();
+            $this->assertSame($price, (float) $product->base_price);
+            $this->assertSame($optionsCount, $product->options->count());
+            $this->assertGreaterThanOrEqual(5, $imagesCount);
+            $this->assertSame($imagesCount, $product->images->count());
+
+            $this->get('/p/'.$slug)->assertOk()->assertSee('Certificado PEFC');
+        }
+
+        $this->get('/')->assertOk()->assertSee('Leña de encina a granel paletizada')->assertSee('Leña de haya a granel');
     }
 }
