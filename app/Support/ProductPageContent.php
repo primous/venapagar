@@ -32,6 +32,14 @@ class ProductPageContent
         };
         $c = array_replace($base, $profile);
 
+        // Only claim PEFC when the product itself states it.
+        if (! str_contains($desc, 'pefc') && isset($c['feature_badges'])) {
+            $c['feature_badges'] = array_map(
+                fn (array $b) => $b[1] === 'Madera PEFC' ? ['badge-check', 'Madera seleccionada'] : $b,
+                $c['feature_badges']
+            );
+        }
+
         // Key promises: product facts first, then shop promises.
         $facts = array_filter([
             str_contains($desc, 'pefc') ? 'Madera certificada PEFC de gestión forestal sostenible' : null,

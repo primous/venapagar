@@ -149,7 +149,8 @@ class PublicPagesTest extends TestCase
         // New articles carry no reviews: no invented score is displayed.
         $this->get('/p/lena-de-abeto-seca-33-cm-encendido-rapido')
             ->assertSee('Sin opiniones todavía')
-            ->assertDontSee('opiniones verificadas');
+            ->assertDontSee('opiniones verificadas')
+            ->assertDontSee('Madera PEFC');
 
         $this->get('/')->assertOk()->assertSee('Leña de encina a granel paletizada')->assertSee('Leña de haya a granel');
     }
