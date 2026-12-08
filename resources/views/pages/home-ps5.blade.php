@@ -27,7 +27,7 @@
             'text' => 'Ghost of Yōtei, Death Stranding 2, Marvel: Lobezno, 007 First Light y más, con envío gratis.',
             'cta' => 'Ver juegos',
             'href' => url('/ps5/c/juegos'),
-            'image' => 'images/products/real-marvel-lobezno-ps5-01.jpg',
+            'image' => 'images/products/banner-ps5-juegos-lobezno.jpg',
             'alt' => 'Juegos de PlayStation 5',
         ],
         [
@@ -58,7 +58,7 @@
     ];
 
     $banners = [
-        ['title' => 'Juegos PS5', 'text' => 'Ghost of Yōtei, Lobezno y más', 'cta' => 'Ver juegos', 'href' => url('/ps5/c/juegos'), 'image' => 'images/products/real-ghost-of-yotei-ps5-01.jpg', 'panel' => 'bg-primary text-white', 'muted' => 'text-white', 'btn' => 'bg-hero text-white hover:bg-black'],
+        ['title' => 'Juegos PS5', 'text' => 'Ghost of Yōtei, Lobezno y más', 'cta' => 'Ver juegos', 'href' => url('/ps5/c/juegos'), 'image' => 'images/products/banner-ps5-juegos-ghost.jpg', 'panel' => 'bg-primary text-white', 'muted' => 'text-white', 'btn' => 'bg-hero text-white hover:bg-black'],
         ['title' => 'DualSense y Edge', 'text' => '5 mandos oficiales', 'cta' => 'Ver mandos', 'href' => url('/ps5/buscar?q=DualSense'), 'image' => 'images/products/ps5-dualsense-cosmic-red.jpg', 'panel' => 'bg-hero text-white', 'muted' => 'text-white/80', 'btn' => 'bg-primary text-on-primary hover:bg-primary-hover'],
         ['title' => 'Sube de nivel', 'text' => 'PS VR2, SSD, auriculares y más', 'cta' => 'Ver accesorios', 'href' => url('/ps5/c/accesorios-ps5'), 'image' => 'images/products/ps5-portal.jpg', 'panel' => 'bg-surface text-ink', 'muted' => 'text-muted', 'btn' => 'bg-primary text-on-primary hover:bg-primary-hover'],
     ];
