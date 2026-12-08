@@ -17,6 +17,9 @@ php artisan package:discover --ansi > /dev/null
 echo "==> Migrations"
 php artisan migrate --force
 
+echo "==> Catalogue bois (ajout/mise a jour, aucune suppression)"
+php artisan db:seed --class=RealWoodCatalogSeeder --force
+
 echo "==> Assets & storage link"
 php artisan filament:assets > /dev/null
 [ -L public/storage ] || ln -s ../storage/app/public public/storage
