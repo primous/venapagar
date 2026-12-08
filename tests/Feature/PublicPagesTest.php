@@ -108,7 +108,7 @@ class PublicPagesTest extends TestCase
     {
         $this->seed(RealWoodCatalogSeeder::class);
 
-        $this->assertSame(4, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(5, Product::query()->where('universe', Universe::Lena->value)->count());
         $this->assertSame(58, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
@@ -116,6 +116,7 @@ class PublicPagesTest extends TestCase
             'lena-de-haya-a-granel' => [163.35, 1, 6],
             'lena-de-almendro' => [30.00, 4, 6],
             'palet-lena-de-olivo-2-metros-cubicos' => [266.25, 1, 6],
+            'big-bags-lena-de-roble' => [101.25, 3, 7],
         ];
 
         foreach ($expected as $slug => [$price, $optionsCount, $imagesCount]) {
