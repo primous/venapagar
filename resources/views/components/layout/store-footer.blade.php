@@ -56,7 +56,6 @@
                 ['Consolas', url('/ps5/c/consolas')],
                 ['Juegos', url('/ps5/c/juegos')],
                 ['Accesorios', url('/ps5/c/accesorios-ps5')],
-                ['Top 10 juegos', url('/ps5#top10')],
                 ['Arma tu pack', url('/ps5#pack')],
             ],
             'Atención al cliente' => [
