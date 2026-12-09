@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CheckoutController;
@@ -76,3 +77,9 @@ Route::post('/alertas-stock', [ServicePageController::class, 'storeStockAlert'])
 Route::get('/faq', [ServicePageController::class, 'faq'])->name('faq.index');
 Route::get('/paginas/{slug}', [ServicePageController::class, 'page'])->name('pages.show');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
+// Site statistics beacons (resources/js/analytics.js), read in the admin "Statistiques" page
+Route::middleware('throttle:analytics')->group(function () {
+    Route::post('/estadisticas/visita', [AnalyticsController::class, 'hit'])->name('analytics.hit');
+    Route::post('/estadisticas/formulario', [AnalyticsController::class, 'formEvent'])->name('analytics.form');
+});

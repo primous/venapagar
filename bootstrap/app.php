@@ -11,6 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Anonymous statistics beacons: throttled, they only add a counter row, and must survive cached pages.
+        $middleware->validateCsrfTokens(except: ['estadisticas/*']);
+
         $middleware->web(append: [
             \App\Http\Middleware\RememberUniverse::class,
         ]);

@@ -75,7 +75,12 @@
                         this.proofPreview = file && file.type.startsWith('image/') ? URL.createObjectURL(file) : null;
                     },
                 }"
-                x-init="if (step > 1) refresh()"
+                x-init="if (step > 1) refresh();
+                    const track = (v, a = 'view') => (window.__vpq = window.__vpq || []).push(['checkout', v, a]);
+                    @if ($errors->any()) track(step, 'error'); @endif
+                    track(step);
+                    $watch('step', v => track(v))"
+                @submit="(window.__vpq = window.__vpq || []).push(['checkout', 4, 'submit'])"
             >
                 @csrf
                 <input type="text" name="_hp_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
