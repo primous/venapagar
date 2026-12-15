@@ -1,7 +1,7 @@
 @php
     $eur = fn ($v) => number_format((float) $v, 2, ',', '.').' €';
     $step1Fields = ['customer_name', 'customer_phone', 'customer_email', 'address_line', 'postal_code', 'city', 'province', 'shipping_zone_id', 'delivery_slot_id'];
-    $startStep = $errors->hasAny($step1Fields) ? 1 : ($errors->hasAny(['promo_code', 'cart']) ? 2 : ($errors->any() ? 3 : 1));
+    $startStep = $errors->hasAny($step1Fields) ? 1 : ($errors->hasAny(['cart']) ? 2 : ($errors->any() ? 3 : 1));
     $user = auth()->user();
     $steps = ['Tus datos', 'Resumen y pago', 'Confirmación'];
     $input = 'w-full h-12 rounded-lg border border-line/70 bg-bg px-3.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-ink';
@@ -30,11 +30,10 @@
                         city: @js(old('city', '')),
                         province: @js(old('province', '')),
                         shipping_zone_id: @js((string) old('shipping_zone_id', array_key_first($shippingZones) ?? '')),
-                        promo_code: @js(old('promo_code', '')),
                         instant_code: @js(old('instant_code', '')),
                     },
                     missing: [],
-                    totals: { subtotal: {{ (float) $subtotal }}, pack_discount: {{ (float) $packDiscount }}, promo_discount: 0, promo_error: null, instant_discount: 0, shipping: 0, total: {{ (float) $total }} },
+                    totals: { subtotal: {{ (float) $subtotal }}, pack_discount: {{ (float) $packDiscount }}, promo_discount: 0, instant_discount: 0, shipping: 0, total: {{ (float) $total }} },
                     loading: false,
                     confirmed: {{ old('payment_confirmed') ? 'true' : 'false' }},
                     proofName: '',
@@ -55,7 +54,7 @@
                     async refresh() {
                         this.loading = true;
                         try {
-                            const q = new URLSearchParams({ promo: this.f.promo_code || '', instant: this.f.instant_code || '' });
+                            const q = new URLSearchParams({ instant: this.f.instant_code || '' });
                             const r = await fetch('{{ url('/checkout/totales') }}?' + q, { headers: { Accept: 'application/json' } });
                             if (r.ok) this.totals = await r.json();
                         } finally { this.loading = false }
@@ -191,17 +190,9 @@
                         </div>
                     </div>
 
-                    <div class="mt-6 flex gap-2">
-                        <label for="promo_code" class="sr-only">Código promocional</label>
-                        <input id="promo_code" name="promo_code" x-model="f.promo_code" placeholder="¿Tienes un código promocional?" class="{{ $input }} uppercase">
-                        <button type="button" @click="refresh()" class="shrink-0 h-12 px-5 rounded-lg border border-line/70 text-sm font-bold text-ink hover:border-ink cursor-pointer">Aplicar</button>
-                    </div>
-                    <p x-show="totals.promo_error" x-text="totals.promo_error" x-cloak class="mt-2 text-sm text-danger"></p>
-
                     <dl class="mt-6 space-y-2.5 text-sm" :class="loading && 'opacity-50'">
                         <div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd class="font-semibold text-ink tabular-nums" x-text="eur(totals.subtotal)"></dd></div>
                         <div class="flex justify-between" x-show="totals.pack_discount > 0"><dt class="text-muted">Descuento pack</dt><dd class="font-semibold text-ink tabular-nums" x-text="'−' + eur(totals.pack_discount)"></dd></div>
-                        <div class="flex justify-between" x-show="totals.promo_discount > 0"><dt class="text-muted">Código promocional</dt><dd class="font-semibold text-ink tabular-nums" x-text="'−' + eur(totals.promo_discount)"></dd></div>
                         <div class="flex justify-between" x-show="totals.instant_discount > 0"><dt class="text-muted">Descuento por pago inmediato</dt><dd class="font-semibold text-ink tabular-nums" x-text="'−' + eur(totals.instant_discount)"></dd></div>
                         <div class="flex justify-between"><dt class="text-muted">Envío</dt><dd class="font-semibold text-ink">Gratis</dd></div>
                         <div class="flex justify-between items-baseline pt-4 mt-2 border-t border-line/50">

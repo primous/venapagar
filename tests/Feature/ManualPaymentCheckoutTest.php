@@ -54,7 +54,8 @@ class ManualPaymentCheckoutTest extends TestCase
             ->assertSee('ES00 1234 5678 9012 3456 7890')
             ->assertSee(session('checkout_reference'))
             ->assertDontSee('Copiar código')
-            ->assertDontSee('Tu código de descuento');
+            ->assertDontSee('Tu código de descuento')
+            ->assertDontSee('¿Tienes un código promocional?');
 
         // BIC/SWIFT appears in the footer, not inside the checkout bank transfer card.
         $html = $response->getContent();
