@@ -50,7 +50,15 @@
                         this.step = Math.min(3, this.step + 1);
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                     },
-                    back() { this.step = Math.max(1, this.step - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+                    back() {
+                        if (this.step === 2 && this.revealed) {
+                            this.revealed = false;
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                            return;
+                        }
+                        this.step = Math.max(1, this.step - 1);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    },
                     async refresh() {
                         this.loading = true;
                         try {
@@ -65,8 +73,8 @@
                         setTimeout(() => this.copied = null, 1800);
                     },
                     revealed: false,
-                    async applyInstant(code) { this.f.instant_code = code; await this.refresh(); this.revealed = true; },
-                    skipDiscount() { if (this.f.instant_code) { this.f.instant_code = ''; this.refresh(); } this.revealed = true; },
+                    async applyInstant(code) { this.f.instant_code = code; await this.refresh(); this.revealed = true; window.scrollTo({ top: 0, behavior: 'smooth' }); },
+                    skipDiscount() { if (this.f.instant_code) { this.f.instant_code = ''; this.refresh(); } this.revealed = true; window.scrollTo({ top: 0, behavior: 'smooth' }); },
                     pick(e) {
                         const file = e.target.files[0];
                         this.proofName = file ? file.name : '';
@@ -161,99 +169,108 @@
 
                 {{-- STEP 2 · Summary & Manual payment --}}
                 <div x-show="step === 2" x-cloak class="mt-8">
-                    <h2 class="text-xl font-extrabold text-ink">Revisa tu pedido</h2>
-                    <p class="mt-1 text-sm text-muted">Comprueba los productos y el importe exacto antes de pagar.</p>
+                    <div x-show="! revealed">
+                        <h2 class="text-xl font-extrabold text-ink">Revisa tu pedido</h2>
+                        <p class="mt-1 text-sm text-muted">Comprueba los productos y el importe exacto antes de pagar.</p>
 
-                    <ul class="mt-6 border-y border-line/50 divide-y divide-line/50">
-                        @foreach ($items as $item)
-                            <li class="py-4 flex items-start justify-between gap-4">
-                                <span>
-                                    <span class="block text-sm font-bold text-ink">{{ $item['name'] }}</span>
-                                    <span class="block text-xs text-muted mt-0.5">
-                                        Cantidad: <span class="font-semibold text-ink tabular-nums">{{ $item['quantity'] }}</span>
-                                        @if (! empty($item['option_label'])) · {{ $item['option_label'] }} @endif
-                                        · {{ $eur($item['unit_price']) }} / ud.
+                        <ul class="mt-6 border-y border-line/50 divide-y divide-line/50">
+                            @foreach ($items as $item)
+                                <li class="py-4 flex items-start justify-between gap-4">
+                                    <span>
+                                        <span class="block text-sm font-bold text-ink">{{ $item['name'] }}</span>
+                                        <span class="block text-xs text-muted mt-0.5">
+                                            Cantidad: <span class="font-semibold text-ink tabular-nums">{{ $item['quantity'] }}</span>
+                                            @if (! empty($item['option_label'])) · {{ $item['option_label'] }} @endif
+                                            · {{ $eur($item['unit_price']) }} / ud.
+                                        </span>
                                     </span>
-                                </span>
-                                <span class="text-sm font-extrabold text-ink tabular-nums whitespace-nowrap">{{ $eur($item['line_total']) }}</span>
-                            </li>
-                        @endforeach
-                    </ul>
-                    <a href="{{ url('/carrito') }}" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-hover">Cambiar cantidades en el carrito <x-ui.icon name="arrow-right" class="w-4 h-4" /></a>
+                                    <span class="text-sm font-extrabold text-ink tabular-nums whitespace-nowrap">{{ $eur($item['line_total']) }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                        <a href="{{ url('/carrito') }}" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-hover">Cambiar cantidades en el carrito <x-ui.icon name="arrow-right" class="w-4 h-4" /></a>
 
-                    <div class="mt-6">
+                        <div class="mt-6">
+                            <h2 class="text-xl font-extrabold text-ink">Realiza el pago</h2>
+
+                            <div class="mt-4 rounded-xl border-2 border-danger p-5 flex items-start gap-3" role="alert">
+                                <x-ui.icon name="alert-circle" class="w-5 h-5 text-danger shrink-0 mt-0.5" />
+                                <p class="text-sm font-semibold text-danger leading-relaxed">Por favor, realiza el pago directamente en nuestra cuenta bancaria. Indica el número de pedido como referencia. Tu pedido será enviado en cuanto recibamos tu pago.</p>
+                            </div>
+                        </div>
+
+                        <dl class="mt-6 space-y-2.5 text-sm" :class="loading && 'opacity-50'">
+                            <div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd class="font-semibold text-ink tabular-nums" x-text="eur(totals.subtotal)"></dd></div>
+                            <div class="flex justify-between" x-show="totals.pack_discount > 0"><dt class="text-muted">Descuento pack</dt><dd class="font-semibold text-ink tabular-nums" x-text="'−' + eur(totals.pack_discount)"></dd></div>
+                            <div class="flex justify-between" x-show="totals.instant_discount > 0"><dt class="text-muted">Descuento de fin de año</dt><dd class="font-semibold text-ink tabular-nums" x-text="'−' + eur(totals.instant_discount)"></dd></div>
+                            <div class="flex justify-between"><dt class="text-muted">Envío</dt><dd class="font-semibold text-ink">Gratis</dd></div>
+                            <div class="flex justify-between items-baseline pt-4 mt-2 border-t border-line/50">
+                                <dt class="text-base font-extrabold text-ink">Total a pagar</dt>
+                                <dd class="text-[1.75rem] font-extrabold text-ink tabular-nums" x-text="eur(totals.total)"></dd>
+                            </div>
+                        </dl>
+
+                        <div class="mt-8 pt-8 border-t border-line/50">
+                            <div class="rounded-xl bg-surface p-5">
+                                <p class="text-base font-extrabold text-ink">Tienes un {{ $instantPercent }} % de descuento especial por las fiestas de fin de año</p>
+                                <p class="mt-1 text-sm text-muted">Aplica este código de fin de año y el importe a transferir se actualiza al instante, o pulsa «Continuar» para pasar directamente a los datos bancarios.</p>
+                                <div class="mt-4 flex flex-wrap items-center gap-3">
+                                    <span class="inline-flex items-center h-11 px-4 rounded-lg border-2 border-dashed border-ink text-base font-extrabold tracking-wider text-ink">{{ $instantCode }}</span>
+                                    <button type="button" @click="applyInstant(@js($instantCode))" :disabled="loading" class="h-11 px-5 rounded-lg bg-primary text-on-primary text-sm font-extrabold hover:bg-primary-hover cursor-pointer disabled:opacity-60">Aplicar el código de descuento</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div x-show="revealed" x-cloak>
                         <h2 class="text-xl font-extrabold text-ink">Realiza el pago</h2>
 
                         <div class="mt-4 rounded-xl border-2 border-danger p-5 flex items-start gap-3" role="alert">
                             <x-ui.icon name="alert-circle" class="w-5 h-5 text-danger shrink-0 mt-0.5" />
                             <p class="text-sm font-semibold text-danger leading-relaxed">Por favor, realiza el pago directamente en nuestra cuenta bancaria. Indica el número de pedido como referencia. Tu pedido será enviado en cuanto recibamos tu pago.</p>
                         </div>
-                    </div>
 
-                    <dl class="mt-6 space-y-2.5 text-sm" :class="loading && 'opacity-50'">
-                        <div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd class="font-semibold text-ink tabular-nums" x-text="eur(totals.subtotal)"></dd></div>
-                        <div class="flex justify-between" x-show="totals.pack_discount > 0"><dt class="text-muted">Descuento pack</dt><dd class="font-semibold text-ink tabular-nums" x-text="'−' + eur(totals.pack_discount)"></dd></div>
-                        <div class="flex justify-between" x-show="totals.instant_discount > 0"><dt class="text-muted">Descuento de fin de año</dt><dd class="font-semibold text-ink tabular-nums" x-text="'−' + eur(totals.instant_discount)"></dd></div>
-                        <div class="flex justify-between"><dt class="text-muted">Envío</dt><dd class="font-semibold text-ink">Gratis</dd></div>
-                        <div class="flex justify-between items-baseline pt-4 mt-2 border-t border-line/50">
-                            <dt class="text-base font-extrabold text-ink">Total a pagar</dt>
-                            <dd class="text-[1.75rem] font-extrabold text-ink tabular-nums" x-text="eur(totals.total)"></dd>
-                        </div>
-                    </dl>
-
-                    <div class="mt-8 pt-8 border-t border-line/50">
-                        <div x-show="! revealed" class="rounded-xl bg-surface p-5">
-                            <p class="text-base font-extrabold text-ink">Tienes un {{ $instantPercent }} % de descuento especial por las fiestas de fin de año</p>
-                            <p class="mt-1 text-sm text-muted">Aplica este código de fin de año y el importe a transferir se actualiza al instante, o pulsa «Continuar» para pasar directamente a los datos bancarios.</p>
-                            <div class="mt-4 flex flex-wrap items-center gap-3">
-                                <span class="inline-flex items-center h-11 px-4 rounded-lg border-2 border-dashed border-ink text-base font-extrabold tracking-wider text-ink">{{ $instantCode }}</span>
-                                <button type="button" @click="applyInstant(@js($instantCode))" :disabled="loading" class="h-11 px-5 rounded-lg bg-primary text-on-primary text-sm font-extrabold hover:bg-primary-hover cursor-pointer disabled:opacity-60">Aplicar el código de descuento</button>
-                            </div>
+                        <div class="mt-6">
+                            <p x-show="totals.instant_discount > 0" class="inline-flex items-center gap-1.5 text-sm font-bold text-ink"><x-ui.icon name="check" class="w-5 h-5 text-primary" /> Descuento de fin de año aplicado: <span x-text="'−' + eur(totals.instant_discount)"></span></p>
+                            <p class="mt-2 text-base text-ink">Tu coste final es de <span class="text-[1.75rem] font-extrabold tabular-nums align-middle" x-text="eur(totals.total)"></span></p>
+                            <p class="mt-1 text-sm text-ink">Paga ahora con los siguientes datos bancarios:</p>
                         </div>
 
-                        <div x-show="revealed" x-cloak>
-                            <div>
-                                <p x-show="totals.instant_discount > 0" class="inline-flex items-center gap-1.5 text-sm font-bold text-ink"><x-ui.icon name="check" class="w-5 h-5 text-primary" /> Descuento de fin de año aplicado: <span x-text="'−' + eur(totals.instant_discount)"></span></p>
-                                <p class="mt-2 text-base text-ink">Tu coste final es de <span class="text-[1.75rem] font-extrabold tabular-nums align-middle" x-text="eur(totals.total)"></span></p>
-                                <p class="mt-1 text-sm text-ink">Paga ahora con los siguientes datos bancarios:</p>
-                            </div>
-
-                            @if ($bankReady)
-                                @php
-                                    $rows = array_filter([
-                                        ['bank', 'Banco', $bank['bank_name']],
-                                        ['beneficiary', 'Nombre del beneficiario', $bank['bank_beneficiary']],
-                                        ['account', 'Número de cuenta (IBAN)', $bank['bank_account']],
-                                    ]);
-                                @endphp
-                                <dl class="mt-3 rounded-xl border border-line/50 divide-y divide-line/50">
-                                    @foreach ($rows as [$key, $label, $value])
-                                        <div class="flex items-center justify-between gap-4 px-5 py-4">
-                                            <div class="min-w-0">
-                                                <dt class="text-xs text-muted">{{ $label }}</dt>
-                                                <dd class="mt-0.5 text-base font-bold text-ink break-all">{{ $value }}</dd>
-                                            </div>
-                                            <button type="button" @click="copy('{{ $key }}', @js($value))" class="shrink-0 h-9 px-3 rounded-lg border border-line/70 text-xs font-bold text-ink hover:border-ink cursor-pointer" x-text="copied === '{{ $key }}' ? 'Copiado' : 'Copiar'">Copiar</button>
-                                        </div>
-                                    @endforeach
+                        @if ($bankReady)
+                            @php
+                                $rows = array_filter([
+                                    ['bank', 'Banco', $bank['bank_name']],
+                                    ['beneficiary', 'Nombre del beneficiario', $bank['bank_beneficiary']],
+                                    ['account', 'Número de cuenta (IBAN)', $bank['bank_account']],
+                                ]);
+                            @endphp
+                            <dl class="mt-3 rounded-xl border border-line/50 divide-y divide-line/50">
+                                @foreach ($rows as [$key, $label, $value])
                                     <div class="flex items-center justify-between gap-4 px-5 py-4">
-                                        <div>
-                                            <dt class="text-xs text-muted">Referencia (concepto de la transferencia)</dt>
-                                            <dd class="mt-0.5 text-base font-extrabold text-primary tabular-nums">{{ $reference }}</dd>
+                                        <div class="min-w-0">
+                                            <dt class="text-xs text-muted">{{ $label }}</dt>
+                                            <dd class="mt-0.5 text-base font-bold text-ink break-all">{{ $value }}</dd>
                                         </div>
-                                        <button type="button" @click="copy('ref', @js($reference))" class="shrink-0 h-9 px-3 rounded-lg border border-line/70 text-xs font-bold text-ink hover:border-ink cursor-pointer" x-text="copied === 'ref' ? 'Copiado' : 'Copiar'">Copiar</button>
+                                        <button type="button" @click="copy('{{ $key }}', @js($value))" class="shrink-0 h-9 px-3 rounded-lg border border-line/70 text-xs font-bold text-ink hover:border-ink cursor-pointer" x-text="copied === '{{ $key }}' ? 'Copiado' : 'Copiar'">Copiar</button>
                                     </div>
-                                </dl>
-                                <p class="mt-4 text-sm text-ink"><span class="font-bold">Importante:</span> indica la referencia <span class="font-bold">{{ $reference }}</span> en el concepto para que identifiquemos tu pago.</p>
-                                @if (filled($bank['bank_instructions']))
-                                    <p class="mt-2 text-sm text-muted">{{ $bank['bank_instructions'] }}</p>
-                                @endif
-                            @else
-                                <div class="mt-6 rounded-lg bg-surface p-4 text-sm text-ink" role="alert">
-                                    Los datos bancarios aún no están disponibles. Contáctanos y te los enviamos.
+                                @endforeach
+                                <div class="flex items-center justify-between gap-4 px-5 py-4">
+                                    <div>
+                                        <dt class="text-xs text-muted">Referencia (concepto de la transferencia)</dt>
+                                        <dd class="mt-0.5 text-base font-extrabold text-primary tabular-nums">{{ $reference }}</dd>
+                                    </div>
+                                    <button type="button" @click="copy('ref', @js($reference))" class="shrink-0 h-9 px-3 rounded-lg border border-line/70 text-xs font-bold text-ink hover:border-ink cursor-pointer" x-text="copied === 'ref' ? 'Copiado' : 'Copiar'">Copiar</button>
                                 </div>
+                            </dl>
+                            <p class="mt-4 text-sm text-ink"><span class="font-bold">Importante:</span> indica la referencia <span class="font-bold">{{ $reference }}</span> en el concepto para que identifiquemos tu pago.</p>
+                            @if (filled($bank['bank_instructions']))
+                                <p class="mt-2 text-sm text-muted">{{ $bank['bank_instructions'] }}</p>
                             @endif
-                        </div>
+                        @else
+                            <div class="mt-6 rounded-lg bg-surface p-4 text-sm text-ink" role="alert">
+                                Los datos bancarios aún no están disponibles. Contáctanos y te los enviamos.
+                            </div>
+                        @endif
                     </div>
                 </div>
 
