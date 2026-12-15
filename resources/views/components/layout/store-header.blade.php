@@ -91,7 +91,7 @@
                     name="q"
                     value="{{ request('q') }}"
                     placeholder="{{ $isPs5 ? 'Buscar consolas, juegos, mandos o accesorios...' : 'Buscar leña, pellets, estufas o briquetas...' }}"
-                    class="flex-1 px-4 text-sm text-ink placeholder:text-muted bg-transparent focus:outline-none"
+                    class="flex-1 px-4 text-base lg:text-sm text-ink placeholder:text-muted bg-transparent focus:outline-none"
                 >
                 <button type="submit" aria-label="Buscar" class="w-14 bg-primary text-on-primary hover:bg-primary-hover transition-colors inline-flex items-center justify-center cursor-pointer">
                     <x-ui.icon name="search" class="w-5 h-5" />
@@ -195,7 +195,7 @@
             <div class="p-5 space-y-5">
                 <form action="{{ $searchUrl }}" method="GET" role="search" class="flex h-11 rounded-[var(--radius-control)] border border-line overflow-hidden">
                     <label for="store-mobile-search" class="sr-only">Buscar</label>
-                    <input id="store-mobile-search" type="search" name="q" placeholder="Buscar..." class="flex-1 px-3 text-sm text-ink focus:outline-none">
+                    <input id="store-mobile-search" type="search" name="q" placeholder="Buscar..." class="flex-1 px-3 text-base sm:text-sm text-ink focus:outline-none">
                     <button type="submit" aria-label="Buscar" class="w-12 bg-primary text-on-primary inline-flex items-center justify-center">
                         <x-ui.icon name="search" class="w-4 h-4" />
                     </button>

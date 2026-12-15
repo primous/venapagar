@@ -202,7 +202,7 @@
                             <div class="flex gap-3">
                                 <div class="inline-flex items-center rounded-lg border border-line/70 h-14">
                                     <button type="button" @click="qty = Math.max(1, qty - 1)" aria-label="Reducir cantidad" class="w-11 h-full flex items-center justify-center text-ink cursor-pointer"><x-ui.icon name="minus" class="w-4 h-4" /></button>
-                                    <input type="number" name="quantity" x-model.number="qty" min="1" :max="activeStock" aria-label="Cantidad" class="w-12 text-center text-sm font-bold text-ink tabular-nums bg-transparent focus:outline-none">
+                                    <input type="number" name="quantity" x-model.number="qty" min="1" :max="activeStock" aria-label="Cantidad" class="w-12 text-center text-base sm:text-sm font-bold text-ink tabular-nums bg-transparent focus:outline-none">
                                     <button type="button" @click="qty = Math.min(activeStock, qty + 1)" aria-label="Aumentar cantidad" class="w-11 h-full flex items-center justify-center text-ink cursor-pointer"><x-ui.icon name="plus" class="w-4 h-4" /></button>
                                 </div>
                                 {{-- Option 1: keep shopping --}}
@@ -236,7 +236,7 @@
                             <p class="flex items-center gap-2 text-sm font-extrabold text-ink"><x-ui.icon name="bell" class="w-4 h-4" /> Temporalmente agotado. Te avisamos cuando vuelva.</p>
                             <div class="flex flex-col sm:flex-row gap-2.5">
                                 <label for="stock-alert-email" class="sr-only">Tu correo</label>
-                                <input id="stock-alert-email" type="email" name="email" required placeholder="tu@correo.es" class="flex-1 h-11 rounded-lg border border-line/70 px-3.5 text-sm text-ink">
+                                <input id="stock-alert-email" type="email" name="email" required placeholder="tu@correo.es" class="flex-1 h-11 rounded-lg border border-line/70 px-3.5 text-base sm:text-sm text-ink">
                                 <x-ui.button type="submit" variant="primary">Avísame</x-ui.button>
                             </div>
                         </form>
@@ -669,24 +669,24 @@
                     <div class="grid sm:grid-cols-2 gap-4">
                         <div>
                             <label for="rev-author" class="block text-xs font-bold text-ink mb-1">Nombre *</label>
-                            <input id="rev-author" type="text" name="author_name" value="{{ old('author_name') }}" required class="w-full h-11 rounded-lg border border-line/70 px-3.5 text-sm text-ink bg-bg">
+                            <input id="rev-author" type="text" name="author_name" value="{{ old('author_name') }}" required class="w-full h-11 rounded-lg border border-line/70 px-3.5 text-base sm:text-sm text-ink bg-bg">
                             @error('author_name')<p class="mt-1 text-xs text-danger">{{ $message }}</p>@enderror
                         </div>
                         <div>
                             <label for="rev-city" class="block text-xs font-bold text-ink mb-1">Ciudad (opcional)</label>
-                            <input id="rev-city" type="text" name="author_city" value="{{ old('author_city') }}" placeholder="Ej. Madrid" class="w-full h-11 rounded-lg border border-line/70 px-3.5 text-sm text-ink bg-bg">
+                            <input id="rev-city" type="text" name="author_city" value="{{ old('author_city') }}" placeholder="Ej. Madrid" class="w-full h-11 rounded-lg border border-line/70 px-3.5 text-base sm:text-sm text-ink bg-bg">
                         </div>
                     </div>
 
                     <div>
                         <label for="rev-title" class="block text-xs font-bold text-ink mb-1">Título de tu opinión *</label>
-                        <input id="rev-title" type="text" name="title" value="{{ old('title') }}" required placeholder="Resumen breve de tu compra" class="w-full h-11 rounded-lg border border-line/70 px-3.5 text-sm text-ink bg-bg">
+                        <input id="rev-title" type="text" name="title" value="{{ old('title') }}" required placeholder="Resumen breve de tu compra" class="w-full h-11 rounded-lg border border-line/70 px-3.5 text-base sm:text-sm text-ink bg-bg">
                         @error('title')<p class="mt-1 text-xs text-danger">{{ $message }}</p>@enderror
                     </div>
 
                     <div>
                         <label for="rev-body" class="block text-xs font-bold text-ink mb-1">Tu comentario *</label>
-                        <textarea id="rev-body" name="body" rows="3" required placeholder="Cuéntanos qué te ha parecido la calidad, entrega o funcionamiento." class="w-full rounded-lg border border-line/70 p-3.5 text-sm text-ink bg-bg">{{ old('body') }}</textarea>
+                        <textarea id="rev-body" name="body" rows="3" required placeholder="Cuéntanos qué te ha parecido la calidad, entrega o funcionamiento." class="w-full rounded-lg border border-line/70 p-3.5 text-base sm:text-sm text-ink bg-bg">{{ old('body') }}</textarea>
                         @error('body')<p class="mt-1 text-xs text-danger">{{ $message }}</p>@enderror
                     </div>
 

@@ -32,7 +32,7 @@
                                         @method('PATCH')
                                         <input type="hidden" name="key" value="{{ $item['key'] }}">
                                         <label for="qty-{{ $item['key'] }}" class="sr-only">Cantidad</label>
-                                        <input id="qty-{{ $item['key'] }}" type="number" name="quantity" value="{{ $item['quantity'] }}" min="1" max="99" class="w-16 rounded-lg border border-line/70 px-2.5 py-2 text-sm text-center font-bold tabular-nums min-h-[44px]">
+                                        <input id="qty-{{ $item['key'] }}" type="number" name="quantity" value="{{ $item['quantity'] }}" min="1" max="99" class="w-16 rounded-lg border border-line/70 px-2.5 py-2 text-base sm:text-sm text-center font-bold tabular-nums min-h-[44px]">
                                         <x-ui.button type="submit" variant="secondary" size="sm">Actualizar</x-ui.button>
                                     </form>
 

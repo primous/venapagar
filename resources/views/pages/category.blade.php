@@ -93,7 +93,7 @@
                             <input type="hidden" name="q" value="{{ request('q') }}">
                         @endif
                         <label for="sort-select" class="hidden sm:block text-sm text-muted">Ordenar por</label>
-                        <select id="sort-select" name="orden" onchange="this.form.submit()" class="h-10 rounded-lg border border-line/70 bg-bg pl-3 pr-8 text-sm font-semibold text-ink hover:border-ink focus:outline-none focus:border-ink">
+                        <select id="sort-select" name="orden" onchange="this.form.submit()" class="h-10 rounded-lg border border-line/70 bg-bg pl-3 pr-8 text-base sm:text-sm font-semibold text-ink hover:border-ink focus:outline-none focus:border-ink">
                             @foreach ($sortOptions as $value => $label)
                                 <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
                             @endforeach

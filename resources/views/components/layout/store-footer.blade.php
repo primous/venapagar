@@ -110,7 +110,7 @@
                     <input type="text" name="_hp_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                     <input type="hidden" name="universe" value="{{ $universe }}">
                     <label for="store-newsletter" class="sr-only">Tu correo electrónico</label>
-                    <input id="store-newsletter" type="email" name="email" required placeholder="Introduce tu correo electrónico" class="flex-1 min-w-0 px-4 text-sm text-ink placeholder:text-muted focus:outline-none">
+                    <input id="store-newsletter" type="email" name="email" required placeholder="Introduce tu correo electrónico" class="flex-1 min-w-0 px-4 text-base sm:text-sm text-ink placeholder:text-muted focus:outline-none">
                     <button type="submit" class="px-5 sm:px-6 bg-primary text-on-primary hover:bg-primary-hover text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer">
                         Suscribirme <x-ui.icon name="arrow-right" class="w-4 h-4" />
                     </button>

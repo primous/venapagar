@@ -21,7 +21,7 @@
     $describedBy = implode(' ', array_filter([$hintId, $errorId]));
 
     $baseInputClass = implode(' ', [
-        'w-full rounded-lg bg-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-muted',
+        'w-full rounded-lg bg-bg px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-muted',
         'border transition-colors duration-200 min-h-[44px]',
         'focus:outline-none focus:border-ink',
         $resolvedError ? 'border-danger' : 'border-line/70',

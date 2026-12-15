@@ -4,7 +4,7 @@
     $startStep = $errors->hasAny($step1Fields) ? 1 : ($errors->hasAny(['cart']) ? 2 : ($errors->any() ? 3 : 1));
     $user = auth()->user();
     $steps = ['Tus datos', 'Resumen y pago', 'Confirmación'];
-    $input = 'w-full h-12 rounded-lg border border-line/70 bg-bg px-3.5 text-sm text-ink placeholder:text-muted focus:outline-none focus:border-ink';
+    $input = 'w-full h-12 rounded-lg border border-line/70 bg-bg px-3.5 text-base sm:text-sm text-ink placeholder:text-muted focus:outline-none focus:border-ink';
 @endphp
 
 <x-layout.app
