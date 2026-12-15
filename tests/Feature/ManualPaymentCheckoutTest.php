@@ -50,6 +50,8 @@ class ManualPaymentCheckoutTest extends TestCase
             ->assertSee('Resumen y pago')
             ->assertSee('Confirmación')
             ->assertSee('Por favor, realiza el pago directamente en nuestra cuenta bancaria.')
+            ->assertSee('fiestas de fin de año')
+            ->assertSee('skipDiscount()')
             ->assertDontSee('Solo pago por transferencia manual')
             ->assertSee('Banco Ejemplo')
             ->assertSee('VenaPagar SL')

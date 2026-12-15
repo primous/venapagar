@@ -64,9 +64,10 @@
                         this.copied = key;
                         setTimeout(() => this.copied = null, 1800);
                     },
-                    // Payment section: the immediate-payment box always comes first; bank details appear only after applying it.
+                    // Payment section: customer can apply the year-end code or click "Continuar" to reveal bank details directly.
                     revealed: false,
                     async applyInstant(code) { this.f.instant_code = code; await this.refresh(); this.revealed = true; },
+                    skipDiscount() { this.f.instant_code = ''; this.revealed = true; },
                     pick(e) {
                         const file = e.target.files[0];
                         this.proofName = file ? file.name : '';
@@ -193,7 +194,7 @@
                     <dl class="mt-6 space-y-2.5 text-sm" :class="loading && 'opacity-50'">
                         <div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd class="font-semibold text-ink tabular-nums" x-text="eur(totals.subtotal)"></dd></div>
                         <div class="flex justify-between" x-show="totals.pack_discount > 0"><dt class="text-muted">Descuento pack</dt><dd class="font-semibold text-ink tabular-nums" x-text="'−' + eur(totals.pack_discount)"></dd></div>
-                        <div class="flex justify-between" x-show="totals.instant_discount > 0"><dt class="text-muted">Descuento por pago inmediato</dt><dd class="font-semibold text-ink tabular-nums" x-text="'−' + eur(totals.instant_discount)"></dd></div>
+                        <div class="flex justify-between" x-show="totals.instant_discount > 0"><dt class="text-muted">Descuento de fin de año</dt><dd class="font-semibold text-ink tabular-nums" x-text="'−' + eur(totals.instant_discount)"></dd></div>
                         <div class="flex justify-between"><dt class="text-muted">Envío</dt><dd class="font-semibold text-ink">Gratis</dd></div>
                         <div class="flex justify-between items-baseline pt-4 mt-2 border-t border-line/50">
                             <dt class="text-base font-extrabold text-ink">Total a pagar</dt>
@@ -203,8 +204,8 @@
 
                     <div class="mt-8 pt-8 border-t border-line/50">
                         <div x-show="! revealed" class="rounded-xl bg-surface p-5">
-                            <p class="text-base font-extrabold text-ink">Tienes un {{ $instantPercent }} % de descuento si pagas ahora</p>
-                            <p class="mt-1 text-sm text-muted">Aplica el código y el importe a transferir se actualiza al instante.</p>
+                            <p class="text-base font-extrabold text-ink">Tienes un {{ $instantPercent }} % de descuento especial por las fiestas de fin de año</p>
+                            <p class="mt-1 text-sm text-muted">Aplica este código de fin de año y el importe a transferir se actualiza al instante, o pulsa «Continuar» para pasar directamente a los datos bancarios.</p>
                             <div class="mt-4 flex flex-wrap items-center gap-3">
                                 <span class="inline-flex items-center h-11 px-4 rounded-lg border-2 border-dashed border-ink text-base font-extrabold tracking-wider text-ink">{{ $instantCode }}</span>
                                 <button type="button" @click="applyInstant(@js($instantCode))" :disabled="loading" class="h-11 px-5 rounded-lg bg-primary text-on-primary text-sm font-extrabold hover:bg-primary-hover cursor-pointer disabled:opacity-60">Aplicar el código de descuento</button>
@@ -213,7 +214,7 @@
 
                         <div x-show="revealed" x-cloak>
                             <div>
-                                <p x-show="totals.instant_discount > 0" class="inline-flex items-center gap-1.5 text-sm font-bold text-ink"><x-ui.icon name="check" class="w-5 h-5 text-primary" /> Descuento por pago inmediato aplicado: <span x-text="'−' + eur(totals.instant_discount)"></span></p>
+                                <p x-show="totals.instant_discount > 0" class="inline-flex items-center gap-1.5 text-sm font-bold text-ink"><x-ui.icon name="check" class="w-5 h-5 text-primary" /> Descuento de fin de año aplicado: <span x-text="'−' + eur(totals.instant_discount)"></span></p>
                                 <p class="mt-2 text-base text-ink">Tu coste final es de <span class="text-[1.75rem] font-extrabold tabular-nums align-middle" x-text="eur(totals.total)"></span></p>
                                 <p class="mt-1 text-sm text-ink">Paga ahora con los siguientes datos bancarios:</p>
                             </div>
@@ -289,6 +290,9 @@
                     <span x-show="step === 1"></span>
 
                     <button type="button" x-show="step === 1" @click="next()" class="h-12 px-6 rounded-lg bg-primary text-on-primary text-sm font-extrabold hover:bg-primary-hover inline-flex items-center gap-2 cursor-pointer">
+                        Continuar <x-ui.icon name="arrow-right" class="w-4 h-4" />
+                    </button>
+                    <button type="button" x-show="step === 2 && ! revealed" x-cloak @click="skipDiscount()" class="h-12 px-6 rounded-lg bg-primary text-on-primary text-sm font-extrabold hover:bg-primary-hover inline-flex items-center gap-2 cursor-pointer">
                         Continuar <x-ui.icon name="arrow-right" class="w-4 h-4" />
                     </button>
                     <button type="button" x-show="step === 2 && revealed" x-cloak @click="next()" @if (! $bankReady) disabled @endif class="h-12 px-6 rounded-lg bg-primary text-on-primary text-sm font-extrabold hover:bg-primary-hover inline-flex items-center gap-2 cursor-pointer disabled:opacity-50">
