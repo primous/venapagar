@@ -64,10 +64,9 @@
                         this.copied = key;
                         setTimeout(() => this.copied = null, 1800);
                     },
-                    // Payment section: customer can apply the year-end code or click "Continuar" to reveal bank details directly.
                     revealed: false,
                     async applyInstant(code) { this.f.instant_code = code; await this.refresh(); this.revealed = true; },
-                    skipDiscount() { this.f.instant_code = ''; this.revealed = true; },
+                    skipDiscount() { if (this.f.instant_code) { this.f.instant_code = ''; this.refresh(); } this.revealed = true; },
                     pick(e) {
                         const file = e.target.files[0];
                         this.proofName = file ? file.name : '';

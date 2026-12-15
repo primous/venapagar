@@ -70,6 +70,8 @@ class ManualPaymentCheckoutTest extends TestCase
         $this->assertStringNotContainsString('BIC / SWIFT', $beforeFooter);
         $this->assertStringContainsString('BIC / SWIFT', $footer);
         $this->assertStringContainsString('TESTBICX123', $footer);
+        // Ensure Alpine x-data attribute on checkout form is intact and not prematurely closed by unescaped quotes.
+        $this->assertMatchesRegularExpression('/x-data="[^"]*skipDiscount\(\)[^"]*"/', $beforeFooter);
 
         $zone = ShippingZone::query()->firstOrFail();
         $this->getJson('/checkout/totales?zone='.$zone->id)
