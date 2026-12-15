@@ -182,6 +182,15 @@
                     </ul>
                     <a href="{{ url('/carrito') }}" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-hover">Cambiar cantidades en el carrito <x-ui.icon name="arrow-right" class="w-4 h-4" /></a>
 
+                    <div x-show="! revealed" class="mt-6 rounded-xl bg-surface p-5">
+                        <p class="text-base font-extrabold text-ink">Tienes un {{ $instantPercent }} % de descuento si pagas ahora</p>
+                        <p class="mt-1 text-sm text-muted">Aplica el código y el importe a transferir se actualiza al instante.</p>
+                        <div class="mt-4 flex flex-wrap items-center gap-3">
+                            <span class="inline-flex items-center h-11 px-4 rounded-lg border-2 border-dashed border-ink text-base font-extrabold tracking-wider text-ink">{{ $instantCode }}</span>
+                            <button type="button" @click="applyInstant(@js($instantCode))" :disabled="loading" class="h-11 px-5 rounded-lg bg-primary text-on-primary text-sm font-extrabold hover:bg-primary-hover cursor-pointer disabled:opacity-60">Aplicar el código de descuento</button>
+                        </div>
+                    </div>
+
                     <div class="mt-6 flex gap-2">
                         <label for="promo_code" class="sr-only">Código promocional</label>
                         <input id="promo_code" name="promo_code" x-model="f.promo_code" placeholder="¿Tienes un código promocional?" class="{{ $input }} uppercase">
@@ -207,15 +216,6 @@
                         <div class="mt-5 rounded-xl border-2 border-danger p-5" role="alert">
                             <p class="flex items-center gap-2 text-base font-extrabold text-danger"><x-ui.icon name="alert-circle" class="w-5 h-5" /> Solo pago por transferencia manual</p>
                             <p class="mt-2 text-sm text-danger">Por un problema técnico, de momento <strong>solo está disponible el pago por transferencia bancaria manual</strong>. Copia los datos bancarios de abajo y realiza el pago desde tu banco con total seguridad <strong>antes de continuar</strong>.</p>
-                        </div>
-
-                        <div x-show="! revealed" class="mt-4 rounded-xl bg-surface p-5">
-                            <p class="text-base font-extrabold text-ink">Tienes un {{ $instantPercent }} % de descuento si pagas ahora</p>
-                            <p class="mt-1 text-sm text-muted">Aplica el código y el importe a transferir se actualiza al instante.</p>
-                            <div class="mt-4 flex flex-wrap items-center gap-3">
-                                <span class="inline-flex items-center h-11 px-4 rounded-lg border-2 border-dashed border-ink text-base font-extrabold tracking-wider text-ink">{{ $instantCode }}</span>
-                                <button type="button" @click="applyInstant(@js($instantCode))" :disabled="loading" class="h-11 px-5 rounded-lg bg-primary text-on-primary text-sm font-extrabold hover:bg-primary-hover cursor-pointer disabled:opacity-60">Aplicar el código de descuento</button>
-                            </div>
                         </div>
 
                         <div x-show="revealed" x-cloak>
