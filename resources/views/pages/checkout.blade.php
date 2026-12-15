@@ -181,12 +181,12 @@
                     </ul>
                     <a href="{{ url('/carrito') }}" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-hover">Cambiar cantidades en el carrito <x-ui.icon name="arrow-right" class="w-4 h-4" /></a>
 
-                    <div x-show="! revealed" class="mt-6 rounded-xl bg-surface p-5">
-                        <p class="text-base font-extrabold text-ink">Tienes un {{ $instantPercent }} % de descuento si pagas ahora</p>
-                        <p class="mt-1 text-sm text-muted">Aplica el código y el importe a transferir se actualiza al instante.</p>
-                        <div class="mt-4 flex flex-wrap items-center gap-3">
-                            <span class="inline-flex items-center h-11 px-4 rounded-lg border-2 border-dashed border-ink text-base font-extrabold tracking-wider text-ink">{{ $instantCode }}</span>
-                            <button type="button" @click="applyInstant(@js($instantCode))" :disabled="loading" class="h-11 px-5 rounded-lg bg-primary text-on-primary text-sm font-extrabold hover:bg-primary-hover cursor-pointer disabled:opacity-60">Aplicar el código de descuento</button>
+                    <div class="mt-6">
+                        <h2 class="text-xl font-extrabold text-ink">Realiza el pago</h2>
+
+                        <div class="mt-4 rounded-xl border-2 border-danger p-5 flex items-start gap-3" role="alert">
+                            <x-ui.icon name="alert-circle" class="w-5 h-5 text-danger shrink-0 mt-0.5" />
+                            <p class="text-sm font-semibold text-danger leading-relaxed">Por favor, realiza el pago directamente en nuestra cuenta bancaria. Indica el número de pedido como referencia. Tu pedido será enviado en cuanto recibamos tu pago.</p>
                         </div>
                     </div>
 
@@ -202,15 +202,17 @@
                     </dl>
 
                     <div class="mt-8 pt-8 border-t border-line/50">
-                        <h2 class="text-xl font-extrabold text-ink">Realiza el pago</h2>
-
-                        <div class="mt-5 rounded-xl border-2 border-danger p-5 flex items-start gap-3" role="alert">
-                            <x-ui.icon name="alert-circle" class="w-5 h-5 text-danger shrink-0 mt-0.5" />
-                            <p class="text-sm font-semibold text-danger leading-relaxed">Por favor, realiza el pago directamente en nuestra cuenta bancaria. Indica el número de pedido como referencia. Tu pedido será enviado en cuanto recibamos tu pago.</p>
+                        <div x-show="! revealed" class="rounded-xl bg-surface p-5">
+                            <p class="text-base font-extrabold text-ink">Tienes un {{ $instantPercent }} % de descuento si pagas ahora</p>
+                            <p class="mt-1 text-sm text-muted">Aplica el código y el importe a transferir se actualiza al instante.</p>
+                            <div class="mt-4 flex flex-wrap items-center gap-3">
+                                <span class="inline-flex items-center h-11 px-4 rounded-lg border-2 border-dashed border-ink text-base font-extrabold tracking-wider text-ink">{{ $instantCode }}</span>
+                                <button type="button" @click="applyInstant(@js($instantCode))" :disabled="loading" class="h-11 px-5 rounded-lg bg-primary text-on-primary text-sm font-extrabold hover:bg-primary-hover cursor-pointer disabled:opacity-60">Aplicar el código de descuento</button>
+                            </div>
                         </div>
 
                         <div x-show="revealed" x-cloak>
-                            <div class="mt-6">
+                            <div>
                                 <p x-show="totals.instant_discount > 0" class="inline-flex items-center gap-1.5 text-sm font-bold text-ink"><x-ui.icon name="check" class="w-5 h-5 text-primary" /> Descuento por pago inmediato aplicado: <span x-text="'−' + eur(totals.instant_discount)"></span></p>
                                 <p class="mt-2 text-base text-ink">Tu coste final es de <span class="text-[1.75rem] font-extrabold tabular-nums align-middle" x-text="eur(totals.total)"></span></p>
                                 <p class="mt-1 text-sm text-ink">Paga ahora con los siguientes datos bancarios:</p>
