@@ -49,6 +49,8 @@ class ManualPaymentCheckoutTest extends TestCase
             ->assertSee('Tus datos')
             ->assertSee('Resumen y pago')
             ->assertSee('Confirmación')
+            ->assertSee('Por favor, realiza el pago directamente en nuestra cuenta bancaria.')
+            ->assertDontSee('Solo pago por transferencia manual')
             ->assertSee('Banco Ejemplo')
             ->assertSee('VenaPagar SL')
             ->assertSee('ES00 1234 5678 9012 3456 7890')

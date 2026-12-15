@@ -204,9 +204,9 @@
                     <div class="mt-8 pt-8 border-t border-line/50">
                         <h2 class="text-xl font-extrabold text-ink">Realiza el pago</h2>
 
-                        <div class="mt-5 rounded-xl border-2 border-danger p-5" role="alert">
-                            <p class="flex items-center gap-2 text-base font-extrabold text-danger"><x-ui.icon name="alert-circle" class="w-5 h-5" /> Solo pago por transferencia manual</p>
-                            <p class="mt-2 text-sm text-danger">Por un problema técnico, de momento <strong>solo está disponible el pago por transferencia bancaria manual</strong>. Copia los datos bancarios de abajo y realiza el pago desde tu banco con total seguridad <strong>antes de continuar</strong>.</p>
+                        <div class="mt-5 rounded-xl border-2 border-danger p-5 flex items-start gap-3" role="alert">
+                            <x-ui.icon name="alert-circle" class="w-5 h-5 text-danger shrink-0 mt-0.5" />
+                            <p class="text-sm font-semibold text-danger leading-relaxed">Por favor, realiza el pago directamente en nuestra cuenta bancaria. Indica el número de pedido como referencia. Tu pedido será enviado en cuanto recibamos tu pago.</p>
                         </div>
 
                         <div x-show="revealed" x-cloak>
