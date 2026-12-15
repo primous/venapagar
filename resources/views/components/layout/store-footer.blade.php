@@ -50,49 +50,48 @@
     $repeat = max(1, (int) ceil(12 / max(1, $brands->count())));
     $brandSet = collect(range(1, $repeat))->flatMap(fn ($r) => $brands->map(fn ($b) => $b + ['copy' => $r > 1]))->values();
 
-    $columns = $isPs5
-        ? [
-            'Catálogo' => [
+    $policyLinks = [
+        ['Aviso legal (Impreso)', url('/paginas/aviso-legal')],
+        ['Política de reembolso', url('/paginas/politica-de-reembolso')],
+        ['Política de devoluciones', url('/paginas/devoluciones')],
+        ['Términos y condiciones', url('/paginas/terminos-y-condiciones')],
+        ['Envíos y entregas', url('/paginas/envios-y-entregas')],
+        ['Política de desistimiento', url('/paginas/politica-de-desistimiento')],
+        ['Condiciones de pago', url('/paginas/condiciones-de-pago')],
+    ];
+
+    $supportLinks = [
+        ['Política de privacidad', url('/paginas/privacidad')],
+        ['Seguimiento de pedidos', url('/paginas/seguimiento-de-pedidos')],
+        ['Contacto', url('/contacto')],
+        ['Mi cuenta', url('/cuenta')],
+        ['Sobre nosotros', url('/paginas/sobre-nosotros')],
+        ['Política de cookies', url('/paginas/politica-de-cookies')],
+        ['Preguntas frecuentes', url('/faq')],
+    ];
+
+    $columns = [
+        'Catálogo' => $isPs5
+            ? [
                 ['Consolas', url('/ps5/c/consolas')],
                 ['Juegos', url('/ps5/c/juegos')],
                 ['Accesorios', url('/ps5/c/accesorios-ps5')],
                 ['Arma tu pack', url('/ps5#pack')],
-            ],
-            'Atención al cliente' => [
-                ['Seguir pedido', url('/cuenta')],
-                ['Envíos y entregas', url('/paginas/envios-y-entregas')],
-                ['Devoluciones', url('/paginas/devoluciones')],
-                ['Preguntas frecuentes', url('/faq')],
-                ['Contacto', url('/contacto')],
-            ],
-            'VenaPagar' => [
                 ['Tienda Leña & Calor', url('/')],
-                ['Mi cuenta', url('/cuenta')],
-                ['Aviso legal', url('/paginas/aviso-legal')],
-            ],
-        ]
-        : [
-            'Catálogo' => [
+            ]
+            : [
                 ['Leña seca', url('/c/lena')],
                 ['Pellets', url('/c/pellets')],
                 ['Estufas', url('/c/estufas')],
                 ['Briquetas', url('/c/briquetas')],
                 ['Troncos', url('/c/troncos')],
-            ],
-            'Atención al cliente' => [
-                ['Seguir pedido', url('/cuenta')],
-                ['Envíos y entregas', url('/paginas/envios-y-entregas')],
-                ['Devoluciones', url('/paginas/devoluciones')],
-                ['Preguntas frecuentes', url('/faq')],
-                ['Contacto', url('/contacto')],
-            ],
-            'VenaPagar' => [
                 ['Plan Invierno', url('/plan-invierno')],
                 ['Asesoramiento estufas', url('/asesoramiento-estufas')],
                 ['Tienda PlayStation', url('/ps5')],
-                ['Mi cuenta', url('/cuenta')],
             ],
-        ];
+        'Condiciones y políticas' => $policyLinks,
+        'Ayuda y soporte' => $supportLinks,
+    ];
 @endphp
 
 <footer>
@@ -164,6 +163,11 @@
                         <a href="#facebook" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center justify-center transition-colors"><x-ui.icon name="facebook" class="w-[18px] h-[18px]" /></a>
                         <a href="https://wa.me/34697774295" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center justify-center transition-colors"><x-ui.icon name="message-circle" class="w-[18px] h-[18px]" /></a>
                     </div>
+                    <div class="text-xs text-white/60 space-y-1 leading-relaxed">
+                        <p class="font-semibold text-white/80">VENAPAGAR S.Coop. · NIF: ESF45999809</p>
+                        <p>Avenida de la Vega, 2, 28108 Alcobendas (Madrid)</p>
+                        <p><a href="tel:+34697774295" class="hover:text-white">+34 697 77 42 95</a> · <a href="mailto:admin@venapagar.com" class="hover:text-white">admin@venapagar.com</a></p>
+                    </div>
                 </div>
 
                 @foreach ($columns as $heading => $links)
@@ -181,10 +185,13 @@
             </div>
 
             <div class="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-white/60">
-                <p>© {{ date('Y') }} VenaPagar. Todos los derechos reservados. Envío gratuito.</p>
-                <nav aria-label="Enlaces legales" class="flex flex-wrap gap-x-6 gap-y-2">
+                <p>© {{ date('Y') }} VENAPAGAR S.Coop. · NIF: ESF45999809 · Todos los derechos reservados. Envío gratuito.</p>
+                <nav aria-label="Enlaces legales" class="flex flex-wrap gap-x-5 gap-y-2">
                     <a href="{{ url('/paginas/aviso-legal') }}" class="hover:text-white transition-colors">Aviso legal</a>
+                    <a href="{{ url('/paginas/terminos-y-condiciones') }}" class="hover:text-white transition-colors">Términos y condiciones</a>
                     <a href="{{ url('/paginas/privacidad') }}" class="hover:text-white transition-colors">Privacidad</a>
+                    <a href="{{ url('/paginas/politica-de-cookies') }}" class="hover:text-white transition-colors">Cookies</a>
+                    <a href="{{ url('/paginas/politica-de-desistimiento') }}" class="hover:text-white transition-colors">Desistimiento</a>
                     <a href="{{ url('/paginas/envios-y-entregas') }}" class="hover:text-white transition-colors">Envíos</a>
                     <a href="{{ url('/paginas/devoluciones') }}" class="hover:text-white transition-colors">Devoluciones</a>
                 </nav>

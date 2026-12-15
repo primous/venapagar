@@ -385,4 +385,33 @@ class PublicPagesTest extends TestCase
         $this->assertDatabaseHas('products', ['id' => $adminProduct->id, 'deleted_at' => null]);
         $this->assertSame(101, Product::query()->where('universe', Universe::Lena->value)->count());
     }
+
+    public function test_footer_and_all_legal_and_support_pages_are_accessible(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Condiciones y políticas')
+            ->assertSee('Ayuda y soporte')
+            ->assertSee('VENAPAGAR S.Coop.')
+            ->assertSee('ESF45999809');
+
+        foreach ([
+            '/paginas/aviso-legal' => 'Ley 34/2002 (LSSI)',
+            '/paginas/politica-de-reembolso' => '15 días',
+            '/paginas/devoluciones' => '30 días',
+            '/paginas/terminos-y-condiciones' => 'Condiciones Generales (CGV)',
+            '/paginas/envios-y-entregas' => 'Condiciones de envío y entrega',
+            '/paginas/politica-de-desistimiento' => 'catorce (14) días',
+            '/paginas/condiciones-de-pago' => 'Condiciones de pago',
+            '/paginas/privacidad' => 'Política de privacidad',
+            '/paginas/seguimiento-de-pedidos' => 'Seguimiento de pedidos',
+            '/paginas/sobre-nosotros' => 'Sobre nosotros',
+            '/paginas/politica-de-cookies' => 'Política de cookies',
+        ] as $path => $expectedText) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSee($expectedText)
+                ->assertSee('VENAPAGAR S.Coop.');
+        }
+    }
 }
