@@ -5,6 +5,7 @@
 @php
     $isPs5 = $universe === 'ps5';
     $home = $isPs5 ? url('/ps5') : url('/');
+    $bankBic = \App\Support\BankDetails::get()['bank_bic'] ?? '';
 
     // Brands actually sold in each store, with the logo files in public/images/brands.
     // [name, file, search query or null, white logo that must be darkened on a light background]
@@ -181,7 +182,12 @@
                     </div>
                 @endforeach
 
-                <x-ui.payment-methods class="col-span-2 md:col-span-1 lg:col-span-3" />
+                <div class="col-span-2 md:col-span-1 lg:col-span-3">
+                    <x-ui.payment-methods />
+                    @if (filled($bankBic))
+                        <p class="mt-3 text-xs text-white/70">BIC / SWIFT: <span class="font-semibold text-white">{{ $bankBic }}</span></p>
+                    @endif
+                </div>
             </div>
 
             <div class="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-white/60">

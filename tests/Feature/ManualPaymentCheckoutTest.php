@@ -32,28 +32,45 @@ class ManualPaymentCheckoutTest extends TestCase
 
     public function test_checkout_shows_admin_bank_details_and_reference(): void
     {
-        BankDetails::save(['bank_name' => 'Banco Ejemplo', 'bank_beneficiary' => 'VenaPagar SL', 'bank_account' => 'ES00 1234 5678 9012 3456 7890', 'bank_bic' => '', 'bank_instructions' => '']);
+        BankDetails::save([
+            'bank_name' => 'Banco Ejemplo',
+            'bank_beneficiary' => 'VenaPagar SL',
+            'bank_account' => 'ES00 1234 5678 9012 3456 7890',
+            'bank_bic' => 'TESTBICX123',
+            'bank_instructions' => '',
+        ]);
         $product = Product::query()->where('universe', Universe::Ps5->value)->firstOrFail();
         $this->post('/carrito/agregar', ['product_id' => $product->id, 'quantity' => 1]);
 
-        $this->get('/checkout')
-            ->assertOk()
+        $response = $this->get('/checkout')->assertOk();
+
+        // Checkout combines summary & payment into 3 steps and omits BIC/SWIFT from payment details, showing it in footer instead.
+        $response
+            ->assertSee('Tus datos')
+            ->assertSee('Resumen y pago')
+            ->assertSee('Confirmación')
             ->assertSee('Banco Ejemplo')
             ->assertSee('VenaPagar SL')
             ->assertSee('ES00 1234 5678 9012 3456 7890')
-            ->assertSee(session('checkout_reference'));
+            ->assertSee(session('checkout_reference'))
+            ->assertDontSee('Copiar código')
+            ->assertDontSee('Tu código de descuento');
+
+        // BIC/SWIFT appears in the footer, not inside the checkout bank transfer card.
+        $html = $response->getContent();
+        $footerPos = strpos($html, '<footer');
+        $this->assertNotFalse($footerPos);
+        $beforeFooter = substr($html, 0, $footerPos);
+        $footer = substr($html, $footerPos);
+        $this->assertStringNotContainsString('BIC / SWIFT', $beforeFooter);
+        $this->assertStringContainsString('BIC / SWIFT', $footer);
+        $this->assertStringContainsString('TESTBICX123', $footer);
 
         $zone = ShippingZone::query()->firstOrFail();
         $this->getJson('/checkout/totales?zone='.$zone->id)
             ->assertOk()
-            ->assertJsonStructure(['subtotal', 'pack_discount', 'promo_discount', 'shipping', 'total']);
-
-        // The immediate-payment code is shown in the summary and also works when pasted in the code field.
-        BankDetails::save(['bank_name' => 'Banco Ejemplo', 'bank_beneficiary' => 'VenaPagar SL', 'bank_account' => 'ES00 1234 5678 9012 3456 7890', 'bank_bic' => '', 'bank_instructions' => '', 'transfer_bonus_code' => 'PAGOYA5', 'transfer_bonus_percent' => '5']);
-        $this->get('/checkout')->assertOk()->assertSee('PAGOYA5')->assertSee('Copiar código');
-        $quote = $this->getJson('/checkout/totales?promo=pagoya5')->assertOk()->json();
-        $this->assertNull($quote['promo_error']);
-        $this->assertEquals(round($quote['subtotal'] * 0.05, 2), $quote['bonus_discount']);
+            ->assertJsonStructure(['subtotal', 'pack_discount', 'promo_discount', 'instant_discount', 'shipping', 'total'])
+            ->assertJsonMissingPath('bonus_discount');
     }
 
     public function test_order_keeps_reference_and_stores_payment_proof_for_review(): void
@@ -71,12 +88,10 @@ class ManualPaymentCheckoutTest extends TestCase
         // A made-up code never gives the automatic discount.
         $this->assertEquals(0, $this->getJson('/checkout/totales?instant=PAGOYA-FAKE')->json('instant_discount'));
 
-        BankDetails::save(['bank_name' => 'Banco Ejemplo', 'bank_beneficiary' => 'VenaPagar SL', 'bank_account' => 'ES00 1234', 'bank_bic' => '', 'bank_instructions' => '', 'transfer_bonus_code' => 'PAGOYA5', 'transfer_bonus_percent' => '5']);
-        // Admin code (5 %) then the automatic immediate-payment code (5 % of the remainder).
+        BankDetails::save(['bank_name' => 'Banco Ejemplo', 'bank_beneficiary' => 'VenaPagar SL', 'bank_account' => 'ES00 1234', 'bank_bic' => '', 'bank_instructions' => '']);
         $price = $product->effectiveFromPrice();
-        $adminDiscount = round($price * 0.05, 2);
-        $instantDiscount = round(($price - $adminDiscount) * 0.05, 2);
-        $expected = round($price - $adminDiscount - $instantDiscount, 2);
+        $instantDiscount = round($price * 0.05, 2);
+        $expected = round($price - $instantDiscount, 2);
 
         $this->post('/checkout', [
             'customer_name' => 'Ana Martín',
@@ -87,7 +102,6 @@ class ManualPaymentCheckoutTest extends TestCase
             'city' => 'Madrid',
             'province' => 'Madrid',
             'payment_method' => 'transfer',
-            'bonus_code' => 'pagoya5',
             'instant_code' => $instantCode,
             'payment_confirmed' => '1',
             'payment_proof' => UploadedFile::fake()->create('justificante.jpg', 200, 'image/jpeg'),
@@ -105,7 +119,7 @@ class ManualPaymentCheckoutTest extends TestCase
             return $mail->hasTo('ana@example.es');
         });
         $this->assertNotEmpty($order->tracking_token);
-        $this->assertEquals($expected, (float) $order->total, 'Admin code and automatic code stack; delivery is free.');
+        $this->assertEquals($expected, (float) $order->total, 'Automatic immediate-payment discount applies; delivery is free.');
         $this->assertEquals(0.0, (float) $order->shipping_cost);
         $this->assertSame(PaymentStatus::Review, $order->payment_status);
         $this->assertSame($reference, $payment->reference);

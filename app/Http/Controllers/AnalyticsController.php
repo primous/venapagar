@@ -13,7 +13,7 @@ use Illuminate\Http\Response;
 class AnalyticsController extends Controller
 {
     /** Forms whose steps are tracked, with their highest step number. */
-    public const FORMS = ['checkout' => 4];
+    public const FORMS = ['checkout' => 3];
 
     public function hit(Request $request): Response
     {

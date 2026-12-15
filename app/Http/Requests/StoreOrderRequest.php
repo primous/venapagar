@@ -37,7 +37,6 @@ class StoreOrderRequest extends FormRequest
             'shipping_zone_id' => ['nullable', 'integer', 'exists:shipping_zones,id'],
             'delivery_slot_id' => ['nullable', 'integer', 'exists:delivery_slots,id'],
             'promo_code' => ['nullable', 'string', 'max:64'],
-            'bonus_code' => ['nullable', 'string', 'max:32'],
             'instant_code' => ['nullable', 'string', 'max:32'],
             // Manual bank transfer only, until card payments are connected.
             'payment_method' => ['required', Rule::in([PaymentMethod::Transfer->value])],

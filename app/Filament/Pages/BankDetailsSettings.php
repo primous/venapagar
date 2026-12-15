@@ -40,9 +40,7 @@ class BankDetailsSettings extends Page
 
     public function mount(): void
     {
-        $data = BankDetails::get();
-        $data['transfer_bonus_percent'] = $data['transfer_bonus_percent'] !== '' ? $data['transfer_bonus_percent'] : 5;
-        $this->form->fill($data);
+        $this->form->fill(BankDetails::get());
     }
 
     public function form(Schema $schema): Schema
@@ -51,36 +49,18 @@ class BankDetailsSettings extends Page
             ->statePath('data')
             ->components([
                 Section::make('Compte d’encaissement')
-                    ->description('Ces informations sont affichées au client à l’étape « Paiement » de la commande pour effectuer le virement.')
+                    ->description('Ces informations sont affichées au client à l’étape « Résumé et paiement » pour effectuer le virement (le BIC / SWIFT apparaît en pied de page).')
                     ->columns(2)
                     ->schema([
                         TextInput::make('bank_name')->label('Banque')->required()->maxLength(120),
                         TextInput::make('bank_beneficiary')->label('Nom du bénéficiaire')->required()->maxLength(160),
                         TextInput::make('bank_account')->label('Numéro de compte (IBAN)')->required()->maxLength(64),
-                        TextInput::make('bank_bic')->label('BIC / SWIFT')->maxLength(20),
+                        TextInput::make('bank_bic')->label('BIC / SWIFT')->helperText('Affiché dans le pied de page du site.')->maxLength(20),
                         Textarea::make('bank_instructions')
                             ->label('Instructions pour le client')
                             ->helperText('Optionnel. Par exemple : délai pour effectuer le virement.')
                             ->rows(3)
                             ->columnSpanFull(),
-                    ]),
-                Section::make('Code de réduction')
-                    ->description('Code affiché à l’étape « Résumé » pour que le client le copie et l’applique. Laissez vide pour ne pas l’afficher. (Les 5 % de remise immédiate à l’étape « Paiement » sont automatiques.)')
-                    ->columns(2)
-                    ->schema([
-                        TextInput::make('transfer_bonus_code')
-                            ->label('Code de réduction')
-                            ->placeholder('PAGOYA5')
-                            ->maxLength(32)
-                            ->formatStateUsing(fn ($state) => $state ? strtoupper($state) : $state)
-                            ->dehydrateStateUsing(fn ($state) => $state ? strtoupper(trim($state)) : null),
-                        TextInput::make('transfer_bonus_percent')
-                            ->label('Pourcentage de réduction')
-                            ->numeric()
-                            ->minValue(1)
-                            ->maxValue(90)
-                            ->suffix('%')
-                            ->default(5),
                     ]),
             ]);
     }

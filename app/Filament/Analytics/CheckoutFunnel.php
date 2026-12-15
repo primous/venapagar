@@ -7,7 +7,7 @@ use App\Support\Analytics\StatsPeriod;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 use Filament\Widgets\Widget;
 
-/** How many visits reach each step of the 4-step checkout form, and where people give up. */
+/** How many visits reach each step of the 3-step checkout form, and where people give up. */
 class CheckoutFunnel extends Widget
 {
     use InteractsWithPageFilters;
@@ -20,7 +20,7 @@ class CheckoutFunnel extends Widget
 
     protected string $view = 'filament.analytics.checkout-funnel';
 
-    public const STEPS = [1 => 'Tus datos', 2 => 'Resumen', 3 => 'Pago', 4 => 'Confirmación'];
+    public const STEPS = [1 => 'Tus datos', 2 => 'Resumen y pago', 3 => 'Confirmación'];
 
     protected function getViewData(): array
     {

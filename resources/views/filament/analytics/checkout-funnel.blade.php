@@ -1,7 +1,7 @@
 <x-filament-widgets::widget>
     <x-filament::section
         heading="Formulaire de commande : parcours étape par étape"
-        description="Nombre de visites arrivées à chaque étape du formulaire en 4 étapes, et part de celles qui abandonnent en route."
+        description="Nombre de visites arrivées à chaque étape du formulaire en 3 étapes, et part de celles qui abandonnent en route."
     >
         @if ($started === 0 && $orders === 0)
             <p class="text-sm text-gray-500 dark:text-gray-400">Personne n’a encore ouvert le formulaire de commande sur cette période.</p>

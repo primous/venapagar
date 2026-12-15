@@ -29,8 +29,6 @@ class PlaceOrderAction
 
     public function execute(array $data, ?int $userId = null): Order
     {
-        [$data['promo_code'], $data['bonus_code']] = $this->splitCodes($data['promo_code'] ?? null, $data['bonus_code'] ?? null);
-
         $summary = $this->cartService->summary();
 
         if (empty($summary['items'])) {
@@ -77,11 +75,9 @@ class PlaceOrderAction
             $shippingCost = 0.0;
             $zone = ! empty($data['shipping_zone_id']) ? ShippingZone::query()->find($data['shipping_zone_id']) : null;
 
-            $bonusDiscount = $this->bonusDiscount($data['bonus_code'] ?? null, $summary['subtotal'] - $summary['pack_discount'] - $promoDiscount);
+            $instantDiscount = $this->instantDiscount($data['instant_code'] ?? null, $data['instant_expected'] ?? null, $summary['subtotal'] - $summary['pack_discount'] - $promoDiscount);
 
-            $instantDiscount = $this->instantDiscount($data['instant_code'] ?? null, $data['instant_expected'] ?? null, $summary['subtotal'] - $summary['pack_discount'] - $promoDiscount - $bonusDiscount);
-
-            $totalDiscount = round($summary['pack_discount'] + $promoDiscount + $bonusDiscount + $instantDiscount, 2);
+            $totalDiscount = round($summary['pack_discount'] + $promoDiscount + $instantDiscount, 2);
             $grandTotal = max(0.0, round($summary['subtotal'] - $totalDiscount + $shippingCost, 2));
             // Prices are final: no VAT is broken down on orders or invoices.
             $netAmount = $grandTotal;
@@ -200,10 +196,9 @@ class PlaceOrderAction
      *
      * @return array{subtotal: float, pack_discount: float, promo_discount: float, promo_error: ?string, shipping: float, total: float}
      */
-    public function quote(?int $zoneId, ?string $promoCode, ?string $bonusCode = null, ?string $instantCode = null, ?string $instantExpected = null): array
+    public function quote(?int $zoneId, ?string $promoCode, ?string $instantCode = null, ?string $instantExpected = null): array
     {
         $summary = $this->cartService->summary();
-        [$promoCode, $bonusCode] = $this->splitCodes($promoCode, $bonusCode);
         $promoDiscount = 0.0;
         $promoError = null;
 
@@ -219,17 +214,14 @@ class PlaceOrderAction
             }
         }
 
-        $bonusDiscount = $this->bonusDiscount($bonusCode, $summary['subtotal'] - $summary['pack_discount'] - $promoDiscount);
-        $instantDiscount = $this->instantDiscount($instantCode, $instantExpected, $summary['subtotal'] - $summary['pack_discount'] - $promoDiscount - $bonusDiscount);
-        $total = max(0.0, round($summary['subtotal'] - $summary['pack_discount'] - $promoDiscount - $bonusDiscount - $instantDiscount, 2));
+        $instantDiscount = $this->instantDiscount($instantCode, $instantExpected, $summary['subtotal'] - $summary['pack_discount'] - $promoDiscount);
+        $total = max(0.0, round($summary['subtotal'] - $summary['pack_discount'] - $promoDiscount - $instantDiscount, 2));
 
         return [
             'subtotal' => (float) $summary['subtotal'],
             'pack_discount' => (float) $summary['pack_discount'],
             'promo_discount' => round($promoDiscount, 2),
             'promo_error' => $promoError,
-            'bonus_discount' => $bonusDiscount,
-            'bonus_error' => filled($bonusCode) && $bonusDiscount <= 0 ? 'Este código de descuento no es válido.' : null,
             'instant_discount' => $instantDiscount,
             'shipping' => 0.0,
             'total' => $total,
@@ -253,30 +245,6 @@ class PlaceOrderAction
         }
 
         return round(max(0.0, $base) * self::INSTANT_PERCENT / 100, 2);
-    }
-
-    /** The admin discount code may be pasted in the promo field: route it to the bonus. */
-    private function splitCodes(?string $promo, ?string $bonus): array
-    {
-        $bonusConfig = BankDetails::bonus();
-
-        if ($bonusConfig && filled($promo) && strtoupper(trim($promo)) === $bonusConfig['code']) {
-            return [null, $promo];
-        }
-
-        return [$promo, $bonus];
-    }
-
-    /** Immediate-payment discount configured by the admin (Datos bancarios). */
-    private function bonusDiscount(?string $code, float $base): float
-    {
-        $bonus = BankDetails::bonus();
-
-        if (! $bonus || ! filled($code) || strtoupper(trim($code)) !== $bonus['code']) {
-            return 0.0;
-        }
-
-        return round(max(0.0, $base) * $bonus['percent'] / 100, 2);
     }
 
     /** Use the reference already shown to the customer when it is still free; otherwise generate one. */

@@ -76,7 +76,7 @@ class AnalyticsTest extends TestCase
 
     public function test_checkout_steps_are_recorded(): void
     {
-        foreach ([[1, 'view'], [2, 'view'], [3, 'view'], [4, 'submit']] as [$step, $action]) {
+        foreach ([[1, 'view'], [2, 'view'], [3, 'submit']] as [$step, $action]) {
             $this->withHeader('User-Agent', self::CHROME)
                 ->postJson('/estadisticas/formulario', ['form' => 'checkout', 'step' => $step, 'action' => $action])
                 ->assertNoContent();
@@ -86,7 +86,7 @@ class AnalyticsTest extends TestCase
             ->postJson('/estadisticas/formulario', ['form' => 'unknown', 'step' => 1])
             ->assertUnprocessable();
 
-        $this->assertSame(4, AnalyticsFormEvent::query()->count());
+        $this->assertSame(3, AnalyticsFormEvent::query()->count());
         $this->assertSame(1, AnalyticsFormEvent::query()->where('action', 'submit')->count());
     }
 

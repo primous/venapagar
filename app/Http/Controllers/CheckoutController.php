@@ -49,26 +49,23 @@ class CheckoutController extends Controller
             'reference' => session('checkout_reference'),
             'bank' => BankDetails::get(),
             'bankReady' => BankDetails::isConfigured(),
-            'bonus' => BankDetails::bonus(),
             'instantCode' => session('checkout_instant_code'),
             'instantPercent' => PlaceOrderAction::INSTANT_PERCENT,
         ]);
     }
 
-    /** Live totals for the summary step (shipping zone + promo code). */
+    /** Live totals for the summary & payment step (shipping zone + promo code + instant code). */
     public function totals(Request $request, PlaceOrderAction $placeOrder): JsonResponse
     {
         $validated = $request->validate([
             'zone' => ['nullable', 'integer'],
             'promo' => ['nullable', 'string', 'max:64'],
-            'bonus' => ['nullable', 'string', 'max:32'],
             'instant' => ['nullable', 'string', 'max:32'],
         ]);
 
         return response()->json($placeOrder->quote(
             $validated['zone'] ?? null,
             $validated['promo'] ?? null,
-            $validated['bonus'] ?? null,
             $validated['instant'] ?? null,
             session('checkout_instant_code'),
         ));
