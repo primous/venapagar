@@ -414,4 +414,41 @@ class PublicPagesTest extends TestCase
                 ->assertSee('VENAPAGAR S.Coop.');
         }
     }
+
+    public function test_product_xml_feed_returns_valid_google_merchant_xml(): void
+    {
+        $response = $this->get('/productos.xml')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+
+        $xml = simplexml_load_string($response->getContent());
+        $this->assertNotFalse($xml, 'XML feed must parse without errors');
+        $items = $xml->channel->item;
+        $this->assertGreaterThan(100, count($items));
+
+        $first = $items[0];
+        $g = $first->children('http://base.google.com/ns/1.0');
+        $this->assertNotEmpty((string) $g->id);
+        $this->assertNotEmpty((string) $g->title);
+        $this->assertNotEmpty((string) $g->link);
+        $this->assertNotEmpty((string) $g->image_link);
+        $this->assertStringEndsWith(' EUR', (string) $g->price);
+        $this->assertSame('0.00 EUR', (string) $g->shipping->price);
+
+        $lenaFeed = $this->get('/productos.xml?universo=lena')->assertOk()->getContent();
+        $lenaXml = simplexml_load_string($lenaFeed);
+        $this->assertNotFalse($lenaXml);
+        $this->assertSame(
+            Product::query()->forUniverse(Universe::Lena)->active()->whereHas('images')->count(),
+            count($lenaXml->channel->item)
+        );
+
+        $ps5Feed = $this->get('/productos.xml?universo=ps5')->assertOk()->getContent();
+        $ps5Xml = simplexml_load_string($ps5Feed);
+        $this->assertNotFalse($ps5Xml);
+        $this->assertSame(
+            Product::query()->forUniverse(Universe::Ps5)->active()->whereHas('images')->count(),
+            count($ps5Xml->channel->item)
+        );
+    }
 }
