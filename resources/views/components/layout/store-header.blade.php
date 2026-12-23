@@ -136,7 +136,7 @@
     {{-- 3. Navigation bar --}}
     <div class="hidden lg:block bg-bg border-b border-line/50">
         <x-layout.container class="flex items-stretch h-12">
-            <a href="{{ $isPs5 ? url('/ps5/buscar') : url('/c/lena') }}" class="w-[248px] shrink-0 flex items-center gap-3 pr-6 border-r border-line/50 text-sm font-bold text-ink hover:text-primary transition-colors">
+            <a href="{{ $isPs5 ? url('/ps5/buscar') : url('/buscar') }}" class="w-[248px] shrink-0 flex items-center gap-3 pr-6 border-r border-line/50 text-sm font-bold text-ink hover:text-primary transition-colors">
                 <x-ui.icon name="menu" class="w-5 h-5" />
                 Todas las categorías
             </a>
