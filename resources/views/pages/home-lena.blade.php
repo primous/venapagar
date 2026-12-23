@@ -4,6 +4,24 @@
 
     $slides = [
         [
+            'kicker' => 'Pellets DINplus / ENplus A1 · envío gratis',
+            'title' => 'Menos ceniza, más calor',
+            'text' => 'Marcas certificadas en sacos, BigBag y palets completos con entrega con cita en toda España.',
+            'cta' => 'Ver pellets',
+            'href' => url('/c/pellets'),
+            'image' => 'images/products/pellets-woodstock-premium.jpg',
+            'alt' => 'Sacos de pellets certificados',
+        ],
+        [
+            'kicker' => 'Estufas de pellets y leña · asesoramiento gratuito',
+            'title' => 'La estufa que tu casa necesita',
+            'text' => 'Estufas de pellets, canalizables, hidroestufas y estufas de leña. Te ayudamos a elegir la potencia.',
+            'cta' => 'Ver estufas',
+            'href' => url('/c/estufas'),
+            'image' => 'images/products/estufa-lacunza-ecodesign.jpg',
+            'alt' => 'Estufa de leña encendida',
+        ],
+        [
             'kicker' => 'Leña seca · entrega con cita',
             'title' => 'Calor que dura todo el invierno',
             'text' => 'Encina, haya, roble y olivo en palets y BigBags. Tú eliges el día de entrega.',
@@ -12,50 +30,32 @@
             'image' => 'images/products/lena-pallet.jpg',
             'alt' => 'Palet de leña seca apilada',
         ],
-        [
-            'kicker' => 'Pellets DINplus / ENplus A1',
-            'title' => 'Menos ceniza, más calor',
-            'text' => '16 marcas certificadas en sacos y palets completos.',
-            'cta' => 'Ver pellets',
-            'href' => url('/c/pellets'),
-            'image' => 'images/products/pellets-woodstock-premium.jpg',
-            'alt' => 'Sacos de pellets certificados',
-        ],
-        [
-            'kicker' => '34 modelos · asesoramiento gratuito',
-            'title' => 'La estufa que tu casa necesita',
-            'text' => 'Leña, pellets, hidroestufas y cocinas. Te ayudamos a elegir la potencia.',
-            'cta' => 'Ver estufas',
-            'href' => url('/c/estufas'),
-            'image' => 'images/products/estufa-lacunza-ecodesign.jpg',
-            'alt' => 'Estufa de leña encendida',
-        ],
     ];
 
     $trust = [
         ['icon' => 'truck', 'title' => 'Entrega con cita', 'text' => 'Tú eliges el día y la franja'],
-        ['icon' => 'badge-check', 'title' => 'Madera seca', 'text' => 'Humedad controlada'],
+        ['icon' => 'badge-check', 'title' => 'Calidad certificada', 'text' => 'Pellets ENplus A1 y madera seca'],
         ['icon' => 'headset', 'title' => 'Consejo cercano', 'text' => 'WhatsApp o formulario'],
         ['icon' => 'calculator', 'title' => 'Precio claro', 'text' => 'Coste al kg y al kWh'],
     ];
 
     $banners = [
-        ['title' => 'Leña lista para arder', 'text' => '33 referencias de leña seca', 'cta' => 'Comprar leña', 'href' => url('/c/lena'), 'image' => 'images/products/lena-woodstock-hero.jpg', 'panel' => 'bg-primary text-white', 'muted' => 'text-white', 'btn' => 'bg-hero text-white hover:bg-black'],
-        ['title' => 'Pellets por palets', 'text' => '16 marcas certificadas', 'cta' => 'Ver pellets', 'href' => url('/c/pellets'), 'image' => 'images/products/pellets-pack.jpg', 'panel' => 'bg-hero text-white', 'muted' => 'text-white/80', 'btn' => 'bg-primary text-on-primary hover:bg-primary-hover'],
-        ['title' => 'Briquetas compactas', 'text' => 'Del pack de prueba al BigBag', 'cta' => 'Ver briquetas', 'href' => url('/c/briquetas'), 'image' => 'images/products/briquetas-woodstock-gamme.jpg', 'panel' => 'bg-surface text-ink', 'muted' => 'text-muted', 'btn' => 'bg-primary text-on-primary hover:bg-primary-hover'],
+        ['title' => 'Pellets por palets', 'text' => 'ENplus A1 y DINplus con entrega gratis', 'cta' => 'Ver pellets', 'href' => url('/c/pellets'), 'image' => 'images/products/pellets-pack.jpg', 'panel' => 'bg-primary text-white', 'muted' => 'text-white', 'btn' => 'bg-hero text-white hover:bg-black'],
+        ['title' => 'Estufas para tu hogar', 'text' => 'Estufas de pellets, leña e hidroestufas', 'cta' => 'Ver estufas', 'href' => url('/c/estufas'), 'image' => 'images/products/estufa-moderna.jpg', 'panel' => 'bg-hero text-white', 'muted' => 'text-white/80', 'btn' => 'bg-primary text-on-primary hover:bg-primary-hover'],
+        ['title' => 'Leña lista para arder', 'text' => 'Encina, haya, roble y olivo en palet', 'cta' => 'Comprar leña', 'href' => url('/c/lena'), 'image' => 'images/products/lena-woodstock-hero.jpg', 'panel' => 'bg-surface text-ink', 'muted' => 'text-muted', 'btn' => 'bg-primary text-on-primary hover:bg-primary-hover'],
     ];
 
     $guides = [
         ['title' => '¿Qué estufa necesita tu casa?', 'text' => 'Cuéntanos tus metros y tu presupuesto y te recomendamos modelo y potencia.', 'cta' => 'Pedir consejo', 'href' => url('/asesoramiento-estufas'), 'image' => 'images/products/estufa-lacunza-hogares.jpg'],
-        ['title' => 'Plan Invierno sin sorpresas', 'text' => 'Reparte tus entregas de leña o pellets durante toda la temporada.', 'cta' => 'Ver el plan', 'href' => url('/plan-invierno'), 'image' => 'images/products/troncos-lacunza-bosque.jpg'],
-        ['title' => 'Leña, pellets o briquetas', 'text' => 'Poder calorífico, almacenaje y coste por kWh comparados.', 'cta' => 'Leer las respuestas', 'href' => url('/faq'), 'image' => 'images/products/briquetas-pack.jpg'],
+        ['title' => 'Plan Invierno sin sorpresas', 'text' => 'Reparte tus entregas de pellets o leña durante toda la temporada.', 'cta' => 'Ver el plan', 'href' => url('/plan-invierno'), 'image' => 'images/products/troncos-lacunza-bosque.jpg'],
+        ['title' => 'Pellets, estufas o leña', 'text' => 'Poder calorífico, almacenaje y coste por kWh comparados.', 'cta' => 'Leer las respuestas', 'href' => url('/faq'), 'image' => 'images/products/briquetas-pack.jpg'],
     ];
 @endphp
 
 <x-layout.app
     universe="lena"
-    title="VenaPagar — Leña seca, Pellets certificados y Estufas en España"
-    description="Compra leña de encina y haya, pellets ENplus A1, briquetas y estufas con entrega programada con cita en España."
+    title="VenaPagar — Pellets certificados, Estufas y Leña seca en España"
+    description="Compra pellets ENplus A1, estufas de pellets y leña, briquetas y leña seca con entrega gratuita programada con cita en España."
     :cart-count="$cartCount ?? 0"
     :categories="$navCategories ?? []"
     :json-ld="$jsonLd ?? null"

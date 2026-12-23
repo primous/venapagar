@@ -27,17 +27,17 @@ class RealWoodCatalogSeeder extends Seeder
         );
 
         $categories = [
-            'lena' => Category::query()->updateOrCreate(['slug' => 'lena'], [
-                'universe' => Universe::Lena, 'name' => 'Leña', 'icon' => 'flame', 'image' => 'images/products/real-lena-encina-palet-2m3.jpg', 'position' => 1, 'is_active' => true,
-                'description' => 'Leña seca de encina, haya, almendro y olivo con envío gratuito en toda España.',
-            ]),
             'pellets' => Category::query()->updateOrCreate(['slug' => 'pellets'], [
-                'universe' => Universe::Lena, 'name' => 'Pellets', 'icon' => 'zap', 'image' => 'images/products/pellets-pack.jpg', 'position' => 2, 'is_active' => true,
+                'universe' => Universe::Lena, 'name' => 'Pellets', 'icon' => 'zap', 'image' => 'images/products/pellets-pack.jpg', 'position' => 1, 'is_active' => true,
                 'description' => 'Pellets certificados ENplus A1 y DINplus en palets completos.',
             ]),
             'estufas' => Category::query()->updateOrCreate(['slug' => 'estufas'], [
-                'universe' => Universe::Lena, 'name' => 'Estufas', 'icon' => 'sliders', 'image' => 'images/products/estufa-moderna.jpg', 'position' => 3, 'is_active' => true,
+                'universe' => Universe::Lena, 'name' => 'Estufas', 'icon' => 'sliders', 'image' => 'images/products/estufa-moderna.jpg', 'position' => 2, 'is_active' => true,
                 'description' => 'Estufas de leña, pellets, hidroestufas y cocinas con horno.',
+            ]),
+            'lena' => Category::query()->updateOrCreate(['slug' => 'lena'], [
+                'universe' => Universe::Lena, 'name' => 'Leña', 'icon' => 'flame', 'image' => 'images/products/real-lena-encina-palet-2m3.jpg', 'position' => 3, 'is_active' => true,
+                'description' => 'Leña seca de encina, haya, almendro y olivo con envío gratuito en toda España.',
             ]),
             'briquetas' => Category::query()->updateOrCreate(['slug' => 'briquetas'], [
                 'universe' => Universe::Lena, 'name' => 'Briquetas', 'icon' => 'package', 'image' => 'images/products/briquetas-pack.jpg', 'position' => 4, 'is_active' => true,

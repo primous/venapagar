@@ -81,9 +81,9 @@
                 ['Tienda Leña & Calor', url('/')],
             ]
             : [
-                ['Leña seca', url('/c/lena')],
                 ['Pellets', url('/c/pellets')],
                 ['Estufas', url('/c/estufas')],
+                ['Leña seca', url('/c/lena')],
                 ['Briquetas', url('/c/briquetas')],
                 ['Troncos', url('/c/troncos')],
                 ['Plan Invierno', url('/plan-invierno')],
@@ -156,9 +156,9 @@
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 gap-x-8 gap-y-10">
                 <div class="col-span-2 md:col-span-4 lg:col-span-3 space-y-5">
                     <a href="{{ $home }}" class="inline-flex" aria-label="VenaPagar — inicio">
-                        <x-ui.logo tone="light" :tagline="$isPs5 ? 'PlayStation 5' : 'Leña · Pellets · Estufas'" />
+                        <x-ui.logo tone="light" :tagline="$isPs5 ? 'PlayStation 5' : 'Pellets · Estufas · Leña'" />
                     </a>
-                    <p class="text-sm text-white/70 max-w-xs">{{ $isPs5 ? 'Consolas PS5, los juegos más vendidos en España y accesorios oficiales. Envío 24/48 h.' : 'Leña seca, pellets certificados y estufas para hogares y restaurantes de toda España. Entrega con cita el día que elijas.' }}</p>
+                    <p class="text-sm text-white/70 max-w-xs">{{ $isPs5 ? 'Consolas PS5, los juegos más vendidos en España y accesorios oficiales. Envío 24/48 h.' : 'Pellets certificados, estufas de alto rendimiento y leña seca para hogares y restaurantes de toda España. Entrega gratuita con cita.' }}</p>
                     <div class="flex items-center gap-3">
                         <a href="#instagram" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center justify-center transition-colors"><x-ui.icon name="instagram" class="w-[18px] h-[18px]" /></a>
                         <a href="#facebook" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 inline-flex items-center justify-center transition-colors"><x-ui.icon name="facebook" class="w-[18px] h-[18px]" /></a>

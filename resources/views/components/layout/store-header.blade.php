@@ -21,9 +21,9 @@
         ]
         : [
             ['label' => 'Inicio', 'href' => url('/'), 'active' => request()->is('/')],
-            ['label' => 'Leña', 'href' => url('/c/lena'), 'active' => request()->is('c/lena*')],
             ['label' => 'Pellets', 'href' => url('/c/pellets'), 'active' => request()->is('c/pellets*')],
             ['label' => 'Estufas', 'href' => url('/c/estufas'), 'active' => request()->is('c/estufas*')],
+            ['label' => 'Leña', 'href' => url('/c/lena'), 'active' => request()->is('c/lena*')],
             ['label' => 'Briquetas', 'href' => url('/c/briquetas'), 'active' => request()->is('c/briquetas*')],
             ['label' => 'Troncos', 'href' => url('/c/troncos'), 'active' => request()->is('c/troncos*')],
             ['label' => 'Accesorios', 'href' => url('/c/accesorios'), 'active' => request()->is('c/accesorios*')],
@@ -80,7 +80,7 @@
             </button>
 
             <a href="{{ $home }}" class="shrink-0" aria-label="VenaPagar — inicio">
-                <x-ui.logo tone="light" :tagline="$isPs5 ? 'PlayStation 5' : 'Leña · Pellets · Estufas'" />
+                <x-ui.logo tone="light" :tagline="$isPs5 ? 'PlayStation 5' : 'Pellets · Estufas · Leña'" />
             </a>
 
             <form action="{{ $searchUrl }}" method="GET" role="search" class="hidden lg:flex flex-1 max-w-[560px] h-11 rounded-[var(--radius-control)] bg-white overflow-hidden">
@@ -90,7 +90,7 @@
                     type="search"
                     name="q"
                     value="{{ request('q') }}"
-                    placeholder="{{ $isPs5 ? 'Buscar consolas, juegos, mandos o accesorios...' : 'Buscar leña, pellets, estufas o briquetas...' }}"
+                    placeholder="{{ $isPs5 ? 'Buscar consolas, juegos, mandos o accesorios...' : 'Buscar pellets, estufas, leña o briquetas...' }}"
                     class="flex-1 px-4 text-base lg:text-sm text-ink placeholder:text-muted bg-transparent focus:outline-none"
                 >
                 <button type="submit" aria-label="Buscar" class="w-14 bg-primary text-on-primary hover:bg-primary-hover transition-colors inline-flex items-center justify-center cursor-pointer">

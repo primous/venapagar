@@ -15,11 +15,15 @@ class HomeController extends Controller
 {
     public function lena(): View
     {
+        $priorityOrder = ['pellets' => 1, 'estufas' => 2, 'lena' => 3, 'briquetas' => 4, 'troncos' => 5, 'accesorios' => 6];
+
         $categories = Category::query()
             ->forUniverse(Universe::Lena)
             ->active()
             ->withCount(['products' => fn ($q) => $q->active()])
             ->get()
+            ->sortBy(fn (Category $cat) => $priorityOrder[$cat->slug] ?? 99)
+            ->values()
             ->map(fn (Category $cat) => [
                 'name' => $cat->name,
                 'href' => url('/c/'.$cat->slug),
@@ -32,7 +36,7 @@ class HomeController extends Controller
             ->forUniverse(Universe::Lena)
             ->active()
             ->with(['options', 'images', 'badge'])
-            ->whereHas('category', fn ($q) => $q->whereIn('slug', ['lena', 'pellets', 'briquetas']))
+            ->whereHas('category', fn ($q) => $q->whereIn('slug', ['pellets', 'estufas', 'lena', 'briquetas']))
             ->orderByDesc('is_featured')
             ->orderBy('position')
             ->take(5)
@@ -68,14 +72,18 @@ class HomeController extends Controller
             ->map(fn (Faq $f) => ['question' => $f->question, 'answer' => $f->answer])
             ->all();
 
-        // Prefer one product per category for "Lo más pedido", filling up to 6 items when fewer categories have products.
+        // Prefer one product per category for "Lo más pedido", showcasing Pellets & Estufas first.
+        $arrivalsPriority = ['pellets' => 1, 'estufas' => 2, 'briquetas' => 3, 'lena' => 4, 'troncos' => 5, 'accesorios' => 6];
+
         $allLenaArrivals = Product::query()
             ->forUniverse(Universe::Lena)
             ->active()
             ->with(['options', 'images', 'badge', 'category'])
             ->orderByDesc('is_featured')
             ->orderBy('position')
-            ->get();
+            ->get()
+            ->sortBy(fn (Product $p) => $arrivalsPriority[$p->category?->slug] ?? 99)
+            ->values();
 
         $newArrivals = $allLenaArrivals
             ->unique('category_id')
@@ -100,11 +108,12 @@ class HomeController extends Controller
                 ->active()
                 ->with(['options', 'images', 'badge', 'category'])
                 ->where('base_price', '>=', (float) $promo->min_order_amount)
-                ->whereHas('category', fn ($q) => $q->whereIn('slug', ['estufas', 'pellets', 'briquetas', 'lena']))
+                ->whereHas('category', fn ($q) => $q->whereIn('slug', ['pellets', 'estufas', 'briquetas', 'lena']))
                 ->orderByDesc('is_featured')
                 ->orderBy('position')
                 ->get()
                 ->filter(fn (Product $p) => $p->effectiveFromPrice() >= (float) $promo->min_order_amount)
+                ->sortBy(fn (Product $p) => $arrivalsPriority[$p->category?->slug] ?? 99)
                 ->unique('category_id')
                 ->take(4)
                 ->map(function (Product $p) use ($promo) {
@@ -120,7 +129,7 @@ class HomeController extends Controller
         $jsonLd = [
             '@context' => 'https://schema.org',
             '@type' => 'Store',
-            'name' => 'VenaPagar — Leña & Calor',
+            'name' => 'VenaPagar — Pellets, Estufas y Leña',
             'url' => url('/'),
             'priceRange' => '€€',
         ];

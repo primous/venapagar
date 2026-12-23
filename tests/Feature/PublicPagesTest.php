@@ -21,11 +21,15 @@ class PublicPagesTest extends TestCase
 
     public function test_public_pages_return_200_with_correct_universe(): void
     {
-        $this->get('/')
+        $home = $this->get('/')
             ->assertOk()
             ->assertSee('data-universe="lena"', false)
             ->assertSee('AW-18642806044')
+            ->assertSee('Pellets · Estufas · Leña')
+            ->assertSeeInOrder(['/c/pellets', '/c/estufas', '/c/lena'])
             ->assertSee('Calor que dura todo el invierno');
+
+        $this->assertStringContainsString('Menos ceniza, más calor', $home->getContent());
 
         $this->get('/ps5')
             ->assertOk()
