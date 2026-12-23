@@ -24,6 +24,7 @@ class PublicPagesTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('data-universe="lena"', false)
+            ->assertSee('AW-18642806044')
             ->assertSee('Calor que dura todo el invierno');
 
         $this->get('/ps5')
