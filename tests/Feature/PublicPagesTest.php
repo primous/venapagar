@@ -237,7 +237,7 @@ class PublicPagesTest extends TestCase
     {
         $this->seed(RealWoodCatalogSeeder::class);
 
-        $this->assertSame(100, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(115, Product::query()->where('universe', Universe::Lena->value)->count());
         $this->assertSame(65, Product::query()->where('universe', Universe::Ps5->value)->count());
 
         $expected = [
@@ -278,6 +278,21 @@ class PublicPagesTest extends TestCase
             'saco-pellets-enplus-a1-15-kg-carbon-verde' => [3.75, 2, 7],
             'pellet-saco-15-kg-bajo-en-cenizas' => [4.50, 1, 6],
             'saco-15-kg-pellet-de-madera-de-haya' => [18.71, 1, 6],
+            'burpellet-72-sacos' => [380.21, 1, 6],
+            'bioforestal-70-sacos' => [390.00, 1, 6],
+            'cyl-pellet-77-sacos' => [397.96, 1, 6],
+            'pellets-asturias-72-sacos' => [390.00, 1, 6],
+            'naturpellet-70-sacos' => [393.74, 1, 6],
+            'pellet-madera-certificado-enplus-a1-20-sacos' => [90.75, 1, 6],
+            'magnus-pellet-palet-de-20-sacos' => [95.29, 1, 6],
+            'pellets-asturias-palet-de-20-sacos' => [97.68, 1, 6],
+            'cyl-pellet-pellet-certificado-enplus-a1-y-dinplus-palet-30-sacos' => [142.04, 1, 6],
+            'naturpellet-pellet-certificado-enplus-a1-y-dinplus-palet-40-sacos' => [194.33, 1, 6],
+            'magnus-pellet-70-sacos' => [298.44, 1, 6],
+            'huella-verde-palet-de-pellets-77-sacos' => [402.46, 1, 6],
+            'pellet-madera-certificado-enplus-a1-77-sacos' => [396.37, 1, 6],
+            'hq-pellet-pellet-certificado-enplus-a1-palet-65-sacos' => [356.65, 1, 6],
+            'pellet-madera-certificado-enplus-a1-30-sacos' => [136.13, 1, 6],
             'estufa-de-lena-panadero-suerte-8kw' => [1256.25, 1, 7],
             'estufa-de-lena-panadero-iris-8-3kw' => [1125.75, 1, 7],
             'estufa-de-lena-panadero-fenix-7kw' => [948.75, 1, 7],
@@ -388,7 +403,7 @@ class PublicPagesTest extends TestCase
         $this->seed(RealWoodCatalogSeeder::class);
 
         $this->assertDatabaseHas('products', ['id' => $adminProduct->id, 'deleted_at' => null]);
-        $this->assertSame(101, Product::query()->where('universe', Universe::Lena->value)->count());
+        $this->assertSame(116, Product::query()->where('universe', Universe::Lena->value)->count());
     }
 
     public function test_footer_and_all_legal_and_support_pages_are_accessible(): void
