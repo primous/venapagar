@@ -384,6 +384,14 @@ class PublicPagesTest extends TestCase
         // "Lo más pedido" shows one product per category, Troncos included.
         $this->get('/')->assertOk()->assertSee('Leña de encina a granel paletizada')->assertSee('Saco de leña de encina 48 l');
         $this->get('/c/troncos')->assertOk()->assertSee('Leña de encina Garrotes 10 kg');
+
+        // Newly added pellets appear ahead of the older pellet listings on /c/pellets.
+        $this->get('/c/pellets')->assertOk()->assertSeeInOrder([
+            'Burpellet · Palet 72 sacos ENplus A1 y DINplus (1.080 kg)',
+            'VenaPagar · Pellet de madera certificado ENplus A1 (Palet 30 sacos)',
+            'Saco de pellets ENplus A1 Leñas Oliver 15 kg',
+            'Saco de 15 kg de pellet de madera de haya',
+        ]);
     }
 
     public function test_rerunning_real_wood_seeder_keeps_articles_created_in_admin(): void
